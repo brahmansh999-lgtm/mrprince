@@ -4,20 +4,38 @@
   "installCommand": "",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": false,
   "trailingSlash": true,
   "headers": [
-    { "source": "/(.*)\.glb", "headers": [
-      { "key": "Content-Type", "value": "model/gltf-binary" },
-      { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
-    { "source": "/(.*)\.3dm", "headers": [
-      { "key": "Content-Type", "value": "application/octet-stream" },
-      { "key": "Content-Disposition", "value": "attachment" } ] },
-    { "source": "/(.*)\.zip", "headers": [ { "key": "Content-Disposition", "value": "attachment" } ] },
-    { "source": "/(.*)\.md", "headers": [ { "key": "Content-Type", "value": "text/markdown; charset=utf-8" } ] },
-    { "source": "/viewer/sw.js", "headers": [
-      { "key": "Cache-Control", "value": "no-cache" },
-      { "key": "Service-Worker-Allowed", "value": "/" } ] },
-    { "source": "/viewer/manifest.webmanifest", "headers": [ { "key": "Content-Type", "value": "application/manifest+json" } ] }
+    {
+      "source": "/out/(.*)",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/build/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/viewer/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }

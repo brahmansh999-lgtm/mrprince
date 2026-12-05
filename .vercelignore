@@ -1,0 +1,15 @@
+# Upload only what the website needs (plans PDFs, DWG, source models and the pipeline stay off Vercel)
+/*
+!/viewer
+!/out
+!/build
+/build/*
+!/build/FACADE_*.glb
+!/checks
+/checks/*
+!/checks/CHECKS.md
+!/scripts
+!/package.json
+!/vercel.json
+!/ASSUMPTIONS.md
+!/FACADE_ASSUMPTIONS.md

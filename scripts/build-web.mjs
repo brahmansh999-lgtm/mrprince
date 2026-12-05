@@ -7,8 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-rmSync(DIST, { recursive: true, force: true });
+// empty dist/ (retries: OneDrive / a running preview server can briefly lock files on Windows)
 mkdirSync(DIST, { recursive: true });
+for (const f of readdirSync(DIST)) rmSync(join(DIST, f), { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
 
 const copy = rel => {
   const src = join(ROOT, rel);
@@ -30,5 +31,6 @@ copy("FACADE_ASSUMPTIONS.md");
 writeFileSync(join(DIST, "index.html"),
   `<!DOCTYPE html><meta charset="utf-8"><title>Prince Residence</title>
 <meta http-equiv="refresh" content="0; url=viewer/"><link rel="canonical" href="viewer/">
+<link rel="icon" href="viewer/icons/icon-192.png">
 <a href="viewer/">Open the Prince Residence viewer</a>\n`);
 console.log("dist/ ready");
