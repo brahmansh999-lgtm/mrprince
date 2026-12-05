@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Prince Residence – 3D model</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5f8b">
+<meta name="theme-color" content="#8a6a3f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prince Res.">
@@ -12,38 +12,44 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-  :root { --bg:#f4f2ee; --panel:#ffffffee; --ink:#222; --mute:#777; --line:#ddd; --acc:#1f5f8b; }
+  :root { --bg:#e9edf1; --panel:#ffffffde; --ink:#1e2226; --mute:#6c737a; --line:#0000001a; --acc:#8a6a3f; }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui,Segoe UI,Arial,sans-serif; overflow:hidden; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui,"Segoe UI",Arial,sans-serif; overflow:hidden; }
   #c { position:fixed; inset:0; }
-  #panel { position:fixed; top:12px; left:12px; width:280px; max-height:calc(100% - 24px); overflow:auto;
-           background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; box-shadow:0 2px 10px #0001; }
-  h1 { font-size:15px; margin:0 0 2px; } .sub { color:var(--mute); font-size:11px; margin-bottom:10px; }
-  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:14px 0 6px; border-top:1px solid var(--line); padding-top:10px; }
-  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-  button, .btn { font:inherit; border:1px solid #bbb; background:#fff; border-radius:5px; padding:4px 9px; cursor:pointer; color:var(--ink); text-decoration:none; display:inline-block; }
+  #panel { position:fixed; top:14px; left:14px; width:292px; max-height:calc(100% - 28px); overflow:auto;
+           background:var(--panel); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+           border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 8px 30px #0002; transition:transform .25s, opacity .25s; }
+  #panel.closed { transform:translateX(-110%); opacity:0; pointer-events:none; }
+  h1 { font-size:16px; margin:0 0 2px; letter-spacing:.01em; } .sub { color:var(--mute); font-size:11px; margin-bottom:8px; }
+  h2 { font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:14px 0 7px; border-top:1px solid var(--line); padding-top:11px; }
+  .row { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  button, .btn { font:inherit; font-size:12px; border:1px solid #0002; background:#fff; border-radius:999px; padding:4px 11px; cursor:pointer; color:var(--ink); text-decoration:none; display:inline-block; transition:background .15s; }
+  button:hover { background:#f3efe8; }
   button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
-  label.tg { display:flex; align-items:center; gap:6px; padding:2px 0; cursor:pointer; }
-  input[type=range] { width:100%; }
+  label.tg { display:flex; align-items:center; gap:7px; padding:2px 0; cursor:pointer; }
+  input[type=range] { width:100%; accent-color:var(--acc); }
+  input[type=checkbox] { accent-color:var(--acc); }
   .dl a { display:block; padding:3px 0; color:var(--acc); text-decoration:none; } .dl a:hover { text-decoration:underline; }
   .dl small { color:var(--mute); }
-  #info { position:fixed; right:12px; bottom:12px; max-width:340px; background:var(--panel); border:1px solid var(--line);
-          border-radius:8px; padding:8px 12px; font-size:12px; display:none; white-space:pre-wrap; }
+  #info { position:fixed; right:14px; bottom:14px; max-width:340px; background:var(--panel); backdrop-filter:blur(10px); border:1px solid var(--line);
+          border-radius:10px; padding:8px 12px; font-size:12px; display:none; white-space:pre-wrap; box-shadow:0 6px 20px #0002; }
   #hud { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); background:#000a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; display:none; }
   #cross { position:fixed; left:50%; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px; border:1px solid #fff; border-radius:50%; mix-blend-mode:difference; display:none; pointer-events:none; }
   #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--mute); }
+  #panelBtn { position:fixed; top:calc(14px + env(safe-area-inset-top)); right:calc(14px + env(safe-area-inset-right)); z-index:5;
+              background:var(--panel); backdrop-filter:blur(10px); box-shadow:0 4px 14px #0002; }
+  #caption { position:fixed; left:50%; top:16px; transform:translateX(-50%); background:#0007; color:#fff; padding:5px 14px; border-radius:999px;
+             font-size:12px; letter-spacing:.03em; opacity:0; transition:opacity .4s; pointer-events:none; }
   .kv { color:var(--mute); }
   /* ---- phones / tablets */
   #c { touch-action:none; }
-  #panelBtn { display:none; position:fixed; top:calc(10px + env(safe-area-inset-top)); left:calc(10px + env(safe-area-inset-left)); z-index:5;
-              font-size:18px; padding:6px 12px; box-shadow:0 2px 8px #0002; }
   #joy, #lvBtns { display:none; position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:4; }
   #joy { left:calc(24px + env(safe-area-inset-left)); width:120px; height:120px; border-radius:50%; background:#0003; border:2px solid #fff8; touch-action:none; }
   #knob { position:absolute; left:50%; top:50%; width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:#fffc; pointer-events:none; }
   #lvBtns { right:calc(24px + env(safe-area-inset-right)); flex-direction:column; gap:10px; }
   #lvBtns button { font-size:15px; padding:10px 14px; background:#fffd; }
   @media (max-width: 700px), (pointer: coarse) {
-    #panelBtn { display:block; }
+    #panelBtn { left:calc(10px + env(safe-area-inset-left)); right:auto; top:calc(10px + env(safe-area-inset-top)); font-size:16px; padding:6px 12px; }
     #panel { top:calc(56px + env(safe-area-inset-top)); left:calc(8px + env(safe-area-inset-left)); width:min(300px, calc(100% - 16px));
              max-height:calc(100% - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
     #panel.closed { display:none; }
@@ -51,6 +57,7 @@
     label.tg { padding:5px 0; }
     #info { left:8px; right:8px; max-width:none; bottom:calc(8px + env(safe-area-inset-bottom)); }
     #hud { bottom:auto; top:calc(14px + env(safe-area-inset-top)); left:auto; right:10px; transform:none; max-width:60%; }
+    #caption { top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); }
   }
   body.touchwalk #joy { display:block; } body.touchwalk #lvBtns { display:flex; }
 </style>
@@ -61,30 +68,41 @@
 <body>
 <canvas id="c"></canvas>
 <div id="loading">Loading model…</div>
-<button id="panelBtn" aria-label="Menu">☰</button>
+<div id="caption"></div>
+<button id="panelBtn" aria-label="Menu" title="Show / hide the panel (H)">☰ Panel</button>
 <div id="joy"><div id="knob"></div></div>
 <div id="lvBtns"><button id="lvUp">▲ Level</button><button id="lvDn">▼ Level</button></div>
 <div id="panel">
   <h1>Prince Residence</h1>
-  <div class="sub">Plot 1129, Sector-15, Faridabad · Option 4 · built from the GF / FF / SF plan PDFs</div>
+  <div class="sub">Plot 1129, Sector-15, Faridabad · built from the GF / FF / SF plan PDFs</div>
 
-  <h2>Model</h2>
+  <h2>Facade option</h2>
   <div class="row">
     <button id="optBase" class="on">Base</button>
-    <button id="optA">Option A</button>
-    <button id="optB">Option B</button>
-    <button id="optC">Option C</button>
-    <button id="optD">Option D</button>
+    <button id="optA">A</button>
+    <button id="optB">B</button>
+    <button id="optC">C</button>
+    <button id="optD">D</button>
   </div>
   <div class="sub" id="optNote" style="margin-top:6px">Base model from the plans</div>
+
+  <h2>Views</h2>
+  <div class="row" id="views"></div>
+
+  <h2>Look</h2>
+  <div class="row" id="lights"></div>
+  <div class="row" style="margin-top:6px; gap:12px">
+    <label class="tg"><input type="checkbox" id="vegOn" checked> Planting</label>
+    <label class="tg"><input type="checkbox" id="shOn" checked> Shadows</label>
+    <label class="tg"><input type="checkbox" id="ctxOn" checked> Street</label>
+  </div>
 
   <h2>Navigate</h2>
   <div class="row">
     <button id="mOrbit" class="on">Orbit</button>
     <button id="mWalk">Walk (WASD)</button>
   </div>
-  <div class="row" style="margin-top:6px" id="views"></div>
-  <div class="sub" style="margin-top:6px" id="navHelp">Drag to orbit · right-drag to pan · scroll to zoom · click an object for its data</div>
+  <div class="sub" style="margin-top:6px" id="navHelp">Drag to orbit · right-drag to pan · scroll to zoom · click an object for its data · H hides the panel</div>
 
   <h2>Levels</h2>
   <div id="floors"></div>
@@ -106,27 +124,382 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const IN = 0.0254;                                   // model inches -> metres (GLB is metric)
+const P = (x, y) => [x * IN, -y * IN];               // plan inches (x east, y north) -> viewer X, Z
 const ftin = m => { let i = m / IN, s = i < 0 ? "-" : ""; i = Math.abs(i);
   let f = Math.floor(i / 12), r = Math.round((i - f * 12) * 2) / 2; if (r >= 12) { f++; r = 0; }
   return `${s}${f}'-${r}"`; };
+const Q = new URLSearchParams(location.search);      // ?opt=A&view=Street&light=golden (for presentations / screenshots)
 
-// ---------- scene
+// ---------- renderer / scene
 const canvas = document.getElementById("c");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: Q.has("shot") });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = false;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xeef0f2);
-const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 2000);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.6));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-20, 40, 25); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 3000);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8070, 0.35); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 3.0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 260 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
 const orbit = new OrbitControls(camera, canvas);
-orbit.enableDamping = true;
+orbit.enableDamping = true; orbit.maxPolarAngle = Math.PI * 0.495;   // never under the ground
 const walk = new PointerLockControls(camera, document.body);
+const C = new THREE.Vector3(10.7, 6, -19.8);          // plot centre (70' x 130'), ~mid height
+
+// ---------- textures (CC0, Poly Haven - see assets/polyhaven/LICENSE.txt)
+const PH = "assets/polyhaven/";
+const texL = new THREE.TextureLoader();
+function tex(name, srgb) { const t = texL.load(PH + "tex/" + name); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }
+const TX = {
+  grass: tex("leafy_grass_diff_1k.jpg", true), asphalt: tex("asphalt_02_diff_1k.jpg", true), pavers: tex("concrete_pavers_02_diff_1k.jpg", true),
+  leaf: tex("jacaranda_tree_leaves_diff_1k.jpg", true), leafA: tex("jacaranda_tree_leaves_alpha_1k.png", false),
+  leafN: tex("jacaranda_tree_leaves_nor_gl_1k.jpg", false),
+  bark: tex("jacaranda_tree_trunk_diff_1k.jpg", true), barkN: tex("jacaranda_tree_trunk_nor_gl_1k.jpg", false),
+};
+
+// ---------- material helpers: world-space mottling + optional world-planar photo texture (no UVs needed)
+const NOISE = `
+varying vec3 vWP;
+float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
+// planar = { map, size (m per tile) }: the photo texture is projected from above in world space and blended
+// with a rotated, larger copy so the repeat does not show
+function mottle(mat, amp, scale, tint = null, planar = null) {
+  mat.onBeforeCompile = sh => {
+    if (planar) sh.uniforms.uPlanar = { value: planar.map };
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + NOISE + (planar ? "\nuniform sampler2D uPlanar;" : ""))
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        ${planar ? `{ vec2 q = vWP.xz / ${planar.size.toFixed(3)};
+          vec2 q2 = mat2(0.8, -0.6, 0.6, 0.8) * q * 0.43 + 0.37;
+          vec3 t1 = texture2D(uPlanar, q).rgb, t2 = texture2D(uPlanar, q2).rgb;
+          diffuseColor.rgb *= mix(t1, t2, smoothstep(0.3, 0.7, vn(vWP * 0.21))) * 1.15; }` : ""}
+        float n = vn(vWP * ${scale.toFixed(3)}) * 0.55 + vn(vWP * ${(scale * 4.1).toFixed(3)}) * 0.3 + vn(vWP * ${(scale * 17.3).toFixed(3)}) * 0.15;
+        diffuseColor.rgb *= ${(1 - amp).toFixed(3)} + ${(2 * amp).toFixed(3)} * n;
+        ${tint ? `diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${tint}), smoothstep(0.45, 0.8, vn(vWP * ${(scale * 0.37).toFixed(3)})));` : ""}`);
+  };
+  mat.customProgramCacheKey = () => `m${amp}_${scale}_${tint}_${planar ? planar.map.uuid + planar.size : ""}`;
+  mat.needsUpdate = true;
+  return mat;
+}
+function finishMaterial(m, sub) {
+  if (!m.isMeshStandardMaterial) return;
+  m.side = THREE.DoubleSide;
+  if (sub === "Glazing") {
+    Object.assign(m, { roughness: 0.03, metalness: 0.3, opacity: 0.42, transparent: true, envMapIntensity: 1.8, depthWrite: false });
+    m.color.set(0x6f8fa3);
+  } else if (sub === "Frames") {
+    Object.assign(m, { roughness: 0.35, metalness: 0.6 }); m.color.set(0x34302c);
+  } else if (sub === "Water") {
+    Object.assign(m, { roughness: 0.02, metalness: 0.1, opacity: 0.82, transparent: true, envMapIntensity: 1.6 }); m.color.set(0x2a6378);
+  } else if (sub === "Landscape") {
+    Object.assign(m, { roughness: 0.95, metalness: 0 }); m.color.set(0xffffff); mottle(m, 0.12, 0.6, "0.92, 1.0, 0.82", { map: TX.grass, size: 1.6 });
+  } else if (sub === "Soil") {
+    Object.assign(m, { roughness: 1, metalness: 0 }); mottle(m, 0.3, 3.0);
+  } else if (/Driveway|Ramp/.test(sub)) {
+    Object.assign(m, { roughness: 0.8, metalness: 0 }); m.color.set(0xf2efe8); mottle(m, 0.06, 1.2, null, { map: TX.pavers, size: 1.4 });
+  } else if (/Walls|Parapet|Slab|Lift|Shell|Planters|Plinth|Boundary|GuardRoom/.test(sub)) {
+    Object.assign(m, { roughness: 0.82, metalness: 0 }); mottle(m, 0.07, 1.1, "1.03, 0.98, 0.93");
+    if (/Shell|Planters|Plinth/.test(sub)) m.color.set(0xd6bd98);
+    if (/Boundary|GuardRoom/.test(sub)) m.color.set(0xd9d3c7);
+  } else {
+    m.roughness = Math.max(m.roughness ?? 0.8, 0.7); m.metalness = 0;
+  }
+}
+
+// ---------- sky: real HDRI skies (CC0). The sun is found in each HDRI (brightest pixel) and the sky is
+// turned so that it shines from the chosen azimuth; the shadow-casting sun light follows it exactly.
+const LIGHTS = {
+  Day:           { hdr: "kloofendal_48d_partly_cloudy_puresky_2k.hdr", az: 205, I: 2.3, env: 0.42, exp: 0.7, col: 0xfff2e0 },
+  "Golden hour": { hdr: "qwantani_late_afternoon_puresky_2k.hdr",     az: 250, I: 2.4, env: 0.45, exp: 0.8,  col: 0xffc890 },
+  Overcast:      { hdr: "kloofendal_misty_morning_puresky_1k.hdr",     az: 200, I: 0.5, env: 0.9,  exp: 0.85, col: 0xffffff },
+};
+let lightKey = Q.get("light") === "golden" ? "Golden hour" : (LIGHTS[Q.get("light")] ? Q.get("light") : "Day");
+scene.background = new THREE.Color(0xdfe6ec);
+const hdrCache = {}, rgbe = new RGBELoader().setDataType(THREE.FloatType);
+function loadSky(L) {
+  return hdrCache[L.hdr] ||= new Promise(res => rgbe.load(PH + "hdri/" + L.hdr, t => {
+    t.mapping = THREE.EquirectangularReflectionMapping;
+    const { width: W, height: H, data } = t.image;
+    let best = -1, bi = 0, bj = 0; const hz = [0, 0, 0]; let hn = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const k = 4 * (j * W + i), lum = data[k] * 0.2126 + data[k + 1] * 0.7152 + data[k + 2] * 0.0722;
+      // the sun disc can exceed half-float range -> Inf/NaN in the prefiltered environment: clamp it
+      // (the sun's direct light comes from the shadow-casting directional light instead)
+      if (lum > 60) { const f = 60 / lum; data[k] *= f; data[k + 1] *= f; data[k + 2] *= f; }
+      if (lum > best) { best = lum; bi = i; bj = j; }
+      if (Math.abs(j - H * 0.47) < 2) { hz[0] += data[k]; hz[1] += data[k + 1]; hz[2] += data[k + 2]; hn++; }
+    }
+    const el = (0.5 - (bj + 0.5) / H) * Math.PI, ph = ((bi + 0.5) / W - 0.5) * 2 * Math.PI;
+    const env = new THREE.PMREMGenerator(renderer).fromEquirectangular(t).texture;
+    res({ t, env, sunEl: el, sunPh: ph, horizon: new THREE.Color(hz[0] / hn, hz[1] / hn, hz[2] / hn) });
+  }));
+}
+function setLight(k) {
+  lightKey = k; const L = LIGHTS[k];
+  document.querySelectorAll("#lights button").forEach(b => b.classList.toggle("on", b.textContent === k));
+  loadSky(L).then(S => {
+    if (lightKey !== k) return;
+    // world azimuth from north, clockwise (viewer: north = -Z, east = +X); angles measured as atan2(z, x)
+    const a = THREE.MathUtils.degToRad(L.az), want = Math.atan2(-Math.cos(a), Math.sin(a));
+    const rotY = S.sunPh - want;                     // rotating about Y by r maps atan2(z, x) to atan2 - r
+    scene.background = S.t; scene.environment = S.env;
+    scene.backgroundRotation.set(0, rotY, 0); scene.environmentRotation.set(0, rotY, 0);
+    scene.environmentIntensity = L.env; scene.backgroundIntensity = 1.0;
+    const d = new THREE.Vector3(Math.cos(S.sunEl) * Math.cos(want), Math.sin(S.sunEl), Math.cos(S.sunEl) * Math.sin(want));
+    sun.color.set(L.col); sun.intensity = L.I * Math.min(1, 0.35 + Math.sin(S.sunEl));
+    sun.target.position.set(C.x, 0, C.z); sun.position.copy(sun.target.position).addScaledVector(d, 120);
+    sun.shadow.radius = k === "Overcast" ? 10 : 2.5;
+    hemi.intensity = 0.0;
+    renderer.toneMappingExposure = L.exp;
+    const fog = S.horizon.clone().multiplyScalar(1 / Math.max(S.horizon.r, S.horizon.g, S.horizon.b, 1e-3) * 0.9);
+    scene.fog = new THREE.Fog(fog, 250, 1400);
+    sunDirNow.copy(d);
+  });
+}
+const sunDirNow = new THREE.Vector3(0, 1, 0);
+{ const box = document.getElementById("lights");
+  for (const k of Object.keys(LIGHTS)) { const b = document.createElement("button"); b.textContent = k; b.onclick = () => setLight(k); box.appendChild(b); } }
+setLight(lightKey);
+
+// ---------- street context: ground, road, kerbs, footpaths, neighbouring houses (plot = 0..840" x 0..1560")
+const context = new THREE.Group(); scene.add(context);
+const neighbours = new THREE.Group(); context.add(neighbours);
+function flat(w, d, x, z, y, mat) {
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+  g.rotation.x = -Math.PI / 2; g.position.set(x, y, z); g.receiveShadow = true; context.add(g); return g;
+}
+const MAT = {
+  ground: mottle(new THREE.MeshStandardMaterial({ color: 0xb9d29c, roughness: 1 }), 0.12, 0.08, "1.0, 0.95, 0.85", { map: TX.grass, size: 2.2 }),
+  road: mottle(new THREE.MeshStandardMaterial({ color: 0xd8d8d8, roughness: 0.92 }), 0.05, 0.3, null, { map: TX.asphalt, size: 3.5 }),
+  path: mottle(new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.85 }), 0.05, 0.8, null, { map: TX.pavers, size: 1.2 }),
+  kerb: mottle(new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 0.8 }), 0.08, 2.0),
+  paint: new THREE.MeshStandardMaterial({ color: 0xe8e4d8, roughness: 0.7 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x29323a, roughness: 0.12, metalness: 0.4, envMapIntensity: 1.2 }),
+  gate: new THREE.MeshStandardMaterial({ color: 0x3a3a38, roughness: 0.5, metalness: 0.5 }),
+  plaster: [0xe4dfd5, 0xd9d1c3, 0xcfc9bf, 0xe8e2d4, 0xd6cfc2].map(c => mottle(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 }), 0.05, 0.9)),
+};
+{ const ground = new THREE.Mesh(new THREE.CircleGeometry(1500, 96), MAT.ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(C.x, -0.16, C.z); ground.receiveShadow = true; context.add(ground);
+  const L = 400;
+  flat(L, 2.13, C.x, P(0, -54)[1], 0.0, MAT.path);              // 7'-0" footpath along the plot front
+  flat(L, 9.15, C.x, P(0, -276)[1], -0.12, MAT.road);           // 30'-0" road
+  for (let x = -L / 2; x < L / 2; x += 6) flat(3, 0.12, C.x + x, P(0, -276)[1], -0.115, MAT.paint);   // dashed centre line
+  flat(L, 2.13, C.x, P(0, -498)[1], 0.0, MAT.path);             // far footpath
+  for (const y of [-96, -456]) {                                 // kerbs
+    const k = new THREE.Mesh(new THREE.BoxGeometry(L, 0.15, 0.15), MAT.kerb);
+    k.position.set(C.x, -0.06, P(0, y)[1]); k.receiveShadow = k.castShadow = true; context.add(k);
+  }
+}
+// neighbouring houses: G+2 / G+3 plaster blocks with slab bands, windows and boundary walls (context only)
+function house(px0, py0, front, floors, mi) {
+  // px0, py0: plot SW corner (plan inches); plot 840" x 1560"; front = "S" (faces the road to the south) or "N"
+  const W = 840 * IN, D = 1560 * IN, x0 = px0 * IN, z0 = -py0 * IN;      // plot spans X x0..x0+W, Z z0..z0-D
+  const sb = 180 * IN, side = 36 * IN, rear = 120 * IN, fh = 3.35, H = floors * fh + 1.0;
+  const hx0 = x0 + side, hx1 = x0 + W - side;
+  const [hz0, hz1] = front === "S" ? [z0 - sb, z0 - D + rear] : [z0 - D + sb, z0 - rear];   // hz0 = street face
+  const parts = { plaster: NB["p" + (mi % 5)], glass: NB.glass, wall: NB["p" + ((mi + 2) % 5)], gate: NB.gate };
+  const box = (arr, w, h, d, x, y, z) => arr.push(new THREE.BoxGeometry(w, h, d).translate(x, y, z));
+  const cx = (hx0 + hx1) / 2, cz = (hz0 + hz1) / 2, hw = hx1 - hx0, hd = Math.abs(hz1 - hz0);
+  box(parts.plaster, hw, H, hd, cx, H / 2, cz);
+  const sgn = front === "S" ? 1 : -1;                                     // street face normal (+Z = south)
+  for (let f = 1; f <= floors; f++) box(parts.plaster, hw + 0.5, 0.22, hd + 0.5, cx, f * fh, cz);
+  for (let f = 0; f < floors; f++) for (let w = 0; w < 3; w++) {
+    const ww = w === 1 ? 2.6 : 1.5, xx = hx0 + hw * (0.2 + 0.3 * w);
+    box(parts.glass, ww, 1.7, 0.1, xx, f * fh + 1.6, hz0 + sgn * 0.05);
+  }
+  for (let f = 0; f < floors; f++) for (let w = 0; w < 4; w++) {         // side windows
+    box(parts.glass, 0.1, 1.4, 1.4, hx0 - 0.05, f * fh + 1.6, hz0 - sgn * (2 + w * hd / 4));
+    box(parts.glass, 0.1, 1.4, 1.4, hx1 + 0.05, f * fh + 1.6, hz0 - sgn * (2 + w * hd / 4));
+  }
+  const fz = front === "S" ? z0 - 0.12 : z0 - D + 0.12;                   // boundary wall on the road side
+  box(parts.wall, W * 0.62, 1.8, 0.23, x0 + W * 0.31, 0.9, fz);
+  box(parts.gate, W * 0.3, 1.7, 0.08, x0 + W * 0.79, 0.85, fz);
+  box(parts.wall, W * 0.08, 1.8, 0.23, x0 + W * 0.96, 0.9, fz);
+  box(parts.wall, 0.23, 1.8, D, x0 + 0.12, 0.9, z0 - D / 2);
+}
+// one merged mesh per material for the whole neighbourhood (few draw calls)
+const NB = { p0: [], p1: [], p2: [], p3: [], p4: [], glass: [], gate: [] };
+{ let i = 0;
+  for (let x = -4200; x <= 4200; x += 840) {
+    // our row (the plot to the west, x -840, is left as an open lawn so both facade faces stay visible)
+    if (x !== 0 && x !== -840) house(x, 0, "S", 3 + (i % 3 === 1 ? 1 : 0), i++);
+    house(x, 1860, "N", 3 + (i % 4 === 2 ? 1 : 0), i++);                  // row behind (across the rear lane)
+    house(x, -2102, "N", 3 + (i % 3 === 0 ? 1 : 0), i++);                 // across the road
+    house(x, -3962, "S", 3, i++);                                          // row behind that
+  }
+  for (const [k, arr] of Object.entries(NB)) {
+    const m = new THREE.Mesh(mergeGeometries(arr), k === "glass" ? MAT.glass : k === "gate" ? MAT.gate : MAT.plaster[+k[1]]);
+    m.castShadow = m.receiveShadow = true; neighbours.add(m);
+  }
+}
+
+// ---------- planting: real CC0 plant scans (shrubs, fern, Pachira) + street trees built from photo leaf cards
+let seed = 1129;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const v3_ = (x, y, z) => new THREE.Vector3(x, y, z);
+// tapered tube along a smooth curve (branches)
+function tube(pts, r0, r1, radial = 7, segs = 8) {
+  const curve = new THREE.CatmullRomCurve3(pts), fr = curve.computeFrenetFrames(segs, false), len = curve.getLength();
+  const pos = [], nor = [], uv = [], idx = [];
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs, p = curve.getPointAt(t), r = r0 + (r1 - r0) * t, N = fr.normals[i], B = fr.binormals[i];
+    for (let j = 0; j <= radial; j++) {
+      const a = j / radial * Math.PI * 2, n = N.clone().multiplyScalar(Math.cos(a)).addScaledVector(B, Math.sin(a));
+      pos.push(p.x + n.x * r, p.y + n.y * r, p.z + n.z * r); nor.push(n.x, n.y, n.z); uv.push(j / radial, t * len / (Math.PI * 2 * r0) * 0.5);
+    }
+  }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) {
+    const a = i * (radial + 1) + j, b = a + radial + 1; idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+}
+// the three compound leaves in the jacaranda atlas: [u0, u1, v0, v1, stem at u1?]
+const LEAVES = [[0.161, 0.986, 0.531, 0.976, false], [0.0, 0.43, 0.307, 0.678, false], [0.244, 1.0, 0.014, 0.414, true]];
+function card(p, dir, size) {
+  const [u0, u1, v0, v1, flip] = LEAVES[Math.floor(rnd() * 3)], asp = (v1 - v0) / (u1 - u0);
+  const g = new THREE.PlaneGeometry(size, size * asp).translate(size / 2, 0, 0), uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i);
+    uv.setXY(i, flip ? u1 - u * (u1 - u0) : u0 + u * (u1 - u0), v0 + v * (v1 - v0)); }
+  const X = dir.clone().add(v3_((rnd() - 0.5) * 0.9, -0.25 - rnd() * 0.35, (rnd() - 0.5) * 0.9)).normalize();
+  const up = v3_((rnd() - 0.5) * 0.6, 1, (rnd() - 0.5) * 0.6);
+  const Z = new THREE.Vector3().crossVectors(X, up).normalize(), Y = new THREE.Vector3().crossVectors(Z, X);
+  g.applyMatrix4(new THREE.Matrix4().makeBasis(X, Y, Z)); g.rotateX(0);
+  const roll = new THREE.Matrix4().makeRotationAxis(X, (rnd() - 0.5) * 1.4);
+  g.applyMatrix4(roll); g.translate(p.x, p.y, p.z); return g;
+}
+function makeTree(sd, H) {
+  seed = sd;
+  const bark = [], leaves = [];
+  const top = v3_((rnd() - 0.5) * 0.5, H * 0.4, (rnd() - 0.5) * 0.5);
+  bark.push(tube([v3_(0, -0.15, 0), v3_(top.x * 0.2, H * 0.18, top.z * 0.2), top], 0.2 * H / 8, 0.13 * H / 8, 9));
+  const limbs = 5 + Math.floor(rnd() * 2);
+  for (let i = 0; i < limbs; i++) {
+    const a = i / limbs * 6.283 + rnd() * 0.7, tilt = 0.45 + rnd() * 0.5, L = H * (0.36 + rnd() * 0.14);
+    const dir = v3_(Math.sin(tilt) * Math.cos(a), Math.cos(tilt), Math.sin(tilt) * Math.sin(a));
+    const mid = top.clone().addScaledVector(dir, L * 0.5).add(v3_(0, L * 0.12, 0)), end = top.clone().addScaledVector(dir, L);
+    const limb = new THREE.CatmullRomCurve3([top, mid, end]);
+    bark.push(tube([top, mid, end], 0.11 * H / 8, 0.035 * H / 8));
+    for (let k = 0; k < 6; k++) {
+      const p = limb.getPointAt(0.35 + 0.65 * rnd());
+      const a2 = a + (rnd() - 0.5) * 2.0, t2 = 0.4 + rnd() * 0.9, l2 = (0.9 + rnd() * 1.3) * H / 8;
+      const d2 = v3_(Math.sin(t2) * Math.cos(a2), Math.cos(t2), Math.sin(t2) * Math.sin(a2)), e2 = p.clone().addScaledVector(d2, l2);
+      bark.push(tube([p, p.clone().lerp(e2, 0.5).add(v3_(0, 0.12, 0)), e2], 0.03, 0.012, 4, 4));
+      for (let c = 0; c < 16; c++) {
+        const q = p.clone().lerp(e2, 0.35 + 0.65 * rnd()).add(v3_((rnd() - 0.5) * 0.9, (rnd() - 0.3) * 0.7, (rnd() - 0.5) * 0.9));
+        leaves.push(card(q, d2.clone().lerp(dir, 0.3), 0.75 + rnd() * 0.5));
+      }
+    }
+    for (let c = 0; c < 14; c++) leaves.push(card(end.clone().add(v3_((rnd() - 0.5) * 1.4, (rnd() - 0.3) * 1.0, (rnd() - 0.5) * 1.4)), dir, 0.8 + rnd() * 0.5));
+  }
+  return { bark: mergeGeometries(bark), leaves: mergeGeometries(leaves) };
+}
+const VMAT = {
+  leaf: new THREE.MeshStandardMaterial({ map: TX.leaf, alphaMap: TX.leafA, alphaTest: 0.45, normalMap: TX.leafN, roughness: 0.7,
+                                         side: THREE.DoubleSide, color: 0xe8f0d8 }),
+  bark: new THREE.MeshStandardMaterial({ map: TX.bark, normalMap: TX.barkN, roughness: 0.95, color: 0xbfb3a6 }),
+};
+TX.bark.repeat.set(1, 1);
+const TREES = [makeTree(11, 8.5), makeTree(23, 7.5), makeTree(37, 9.0)];
+function instancedParts(parts, items, cast = true) {
+  const g = new THREE.Group(), o = new THREE.Object3D();
+  for (const { geo, mat } of parts) {
+    const m = new THREE.InstancedMesh(geo, mat, Math.max(items.length, 1)); m.count = items.length;
+    items.forEach((it, i) => { o.position.set(...it.p); o.rotation.set(0, it.r ?? rnd() * 6.283, 0); o.scale.setScalar(it.s); o.updateMatrix();
+      m.setMatrixAt(i, o.matrix); m.setColorAt(i, new THREE.Color(1, 1, 1).offsetHSL(0, 0, (rnd() - 0.5) * 0.12)); });
+    m.castShadow = cast; m.receiveShadow = true; m.userData.veg = true; m.frustumCulled = false; g.add(m);
+  }
+  g.userData.veg = true; return g;
+}
+// plant scans: baked to one geometry per material, sat on y = 0 and centred, height normalised to 1 m
+const PLANTS = {};
+const gl = new GLTFLoader();
+const ASSETS = Promise.all(["shrub_02", "shrub_03", "shrub_04", "fern_02", "pachira_aquatica_01"].map(n =>
+  new Promise(res => gl.load(`${PH}models/${n}/${n}_1k.gltf`, g => {
+    g.scene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(g.scene), c = box.getCenter(new THREE.Vector3()), h = box.max.y - box.min.y;
+    const parts = [];
+    g.scene.traverse(o => { if (!o.isMesh) return;
+      const geo = o.geometry.clone().applyMatrix4(o.matrixWorld).translate(-c.x, -box.min.y, -c.z).scale(1 / h, 1 / h, 1 / h);
+      o.material.side = THREE.DoubleSide; if (o.material.alphaTest === 0 && o.material.alphaMap === null && /leaves/.test(o.material.name)) o.material.alphaTest = 0.5;
+      parts.push({ geo, mat: o.material }); });
+    PLANTS[n] = parts; res();
+  }, null, e => { console.warn("plant", n, e); PLANTS[n] = []; res(); }))));
+function samplesOn(meshes, perM2, maxN = 600) {
+  const out = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+  for (const o of meshes) {
+    o.updateWorldMatrix(true, false);
+    const g = o.geometry, p = g.attributes.position, idx = g.index, T = idx ? idx.count / 3 : p.count / 3;
+    for (let t = 0; t < T; t++) {
+      const [i0, i1, i2] = idx ? [idx.getX(3 * t), idx.getX(3 * t + 1), idx.getX(3 * t + 2)] : [3 * t, 3 * t + 1, 3 * t + 2];
+      a.fromBufferAttribute(p, i0).applyMatrix4(o.matrixWorld); b.fromBufferAttribute(p, i1).applyMatrix4(o.matrixWorld);
+      c.fromBufferAttribute(p, i2).applyMatrix4(o.matrixWorld);
+      n.subVectors(b, a).cross(c.clone().sub(a)); const area = n.length() / 2; n.normalize();
+      if (n.y < 0.8) continue;                                  // upward faces only
+      const k = area * perM2; let cnt = Math.floor(k) + (rnd() < k % 1 ? 1 : 0);
+      while (cnt-- > 0 && out.length < maxN) { let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        out.push(a.clone().addScaledVector(b.clone().sub(a), u).addScaledVector(c.clone().sub(a), v)); }
+    }
+  }
+  return out;
+}
+const upRay = new THREE.Raycaster();
+const openSky = (p, objs) => { upRay.set(p.clone().setY(p.y + 0.05), new THREE.Vector3(0, 1, 0)); upRay.far = 80;
+  return upRay.intersectObjects(objs, true).length === 0; };
+const spaced = (pts, d) => { const out = []; for (const p of pts) if (out.every(q => q.distanceTo(p) > d)) out.push(p); return out; };
+const vegetation = new THREE.Group(); scene.add(vegetation);
+function plantSite() {
+  seed = 4242;
+  // 1. garden beds: mixed shrubs + ferns + low ground cover, only where open to the sky
+  const beds = []; model.traverse(o => { if (o.isMesh && /Landscape$/.test(o.material.name)) beds.push(o); });
+  const pts = spaced(samplesOn(beds, 1.4).filter(p => p.y > -0.05 && openSky(p, [model])), 0.55);
+  const big = [], fern = [], low = [], low2 = [];
+  pts.forEach((p, i) => { const it = { p: [p.x, p.y, p.z] };
+    if (i % 7 === 0) big.push({ ...it, s: 0.9 + rnd() * 0.5 }); else if (i % 3 === 0) fern.push({ ...it, s: 0.45 + rnd() * 0.25 });
+    else if (i % 2) low.push({ ...it, s: 0.35 + rnd() * 0.2 }); else low2.push({ ...it, s: 0.3 + rnd() * 0.15 }); });
+  vegetation.add(instancedParts(PLANTS.shrub_02, big), instancedParts(PLANTS.fern_02, fern, false),
+                 instancedParts(PLANTS.shrub_03, low, false), instancedParts(PLANTS.shrub_04, low2, false));
+  // 2. street trees on both footpaths (clear of the gates, the guard room and the street-view camera)
+  const near = [-1500, -1000, -620, 1060, 1440, 1900, 2350], far = [-1500, -1050, 1000, 1400, 1850, 2300];
+  const items = [...near.map(x => [x, -60]), ...far.map(x => [x, -498])].map(([x, y]) => { const [X, Z] = P(x, y); return { p: [X, -0.02, Z], s: 0.85 + rnd() * 0.3 }; });
+  TREES.forEach((T, i) => vegetation.add(instancedParts([{ geo: T.bark, mat: VMAT.bark }, { geo: T.leaves, mat: VMAT.leaf }],
+    items.filter((_, j) => j % 3 === i))));
+  // 3. two trees in the rear lawn (north-west), where the plan has open garden
+  const rear = [[60, 1250], [60, 1480]].map(([x, y]) => { const [X, Z] = P(x, y); return { p: [X, -0.02, Z], s: 0.75 }; })
+    .filter(it => openSky(v3_(...it.p), [model]));
+  vegetation.add(instancedParts([{ geo: TREES[1].bark, mat: VMAT.bark }, { geo: TREES[1].leaves, mat: VMAT.leaf }], rear));
+  vegetation.visible = vegOn.checked;
+}
+function plantFacade(f) {
+  // facade planter troughs: ferns and low trailing shrubs, with one small Pachira per planter
+  seed = 777;
+  const soil = []; f.traverse(o => { if (o.isMesh && /Soil$/.test(o.material.name)) soil.push(o); });
+  if (!soil.length) return;
+  const g = new THREE.Group(); g.userData.veg = true; g.name = "planting";
+  const pts = spaced(samplesOn(soil, 6), 0.4), fern = [], low = [], tree = [];
+  spaced(pts, 6).slice(0, 4).forEach(p => tree.push({ p: [p.x, p.y - 0.06, p.z], s: 1.1 + rnd() * 0.3 }));
+  pts.forEach((p, i) => (i % 2 ? fern : low).push({ p: [p.x, p.y - 0.04, p.z], s: i % 2 ? 0.5 + rnd() * 0.2 : 0.4 + rnd() * 0.15 }));
+  g.add(instancedParts(PLANTS.fern_02, fern, false), instancedParts(PLANTS.shrub_03, low, false), instancedParts(PLANTS.pachira_aquatica_01, tree));
+  g.visible = vegOn.checked; f.add(g);
+}
 
 // ---------- groups by level (material name = layer, e.g. "GF_Walls", "CORE_Lift", "SITE_Water")
 const LEVELS = [["GF", "Ground floor  ±0'-0\""], ["FF", "First floor  +20'-0\""], ["SF", "Second floor  +35'-0\""],
@@ -144,13 +517,16 @@ new GLTFLoader().load("../out/Prince_Residence.glb", g => {
     const lv = lay.split("_")[0], sub = lay.split("_").slice(1).join("_");
     o.userData.layer = lay.replace("_", "::");
     (byLevel[lv] ||= []).push(o); (bySub[sub] ||= []).push(o);
-    if (o.material.transparent) { o.material.depthWrite = false; o.renderOrder = 2; }
-    o.material.side = THREE.DoubleSide;
+    finishMaterial(o.material, sub);
+    if (o.material.transparent) o.renderOrder = 2;
+    o.castShadow = !/Glazing|Rooms|Water/.test(sub); o.receiveShadow = true;
     if (/Slab|Rooms|Stairs|Driveway|Landscape|Water|Parapet|GuardRoom|Lift/.test(sub)) walkable.push(o);
     if (/Walls|Glazing|Frames|Parapet|Boundary|GuardRoom|Gates|Lift/.test(sub)) solid.push(o);
   });
-  buildFloorUI(); setView("Axo");
+  buildFloorUI(); ASSETS.then(plantSite);
+  setView(Q.get("view") && VIEWS[Q.get("view")] ? Q.get("view") : "SW axo", true);
   document.getElementById("loading").remove();
+  if (Q.get("opt")) showOption(Q.get("opt").toUpperCase());
 }, xhr => { document.getElementById("loading").textContent = `Loading model… ${Math.round(100 * xhr.loaded / (xhr.total || 2.2e6))}%`; },
    err => { document.getElementById("loading").textContent = "Could not load ../out/Prince_Residence.glb – run  python run.py  first, and serve the project folder (python serve.py)."; console.error(err); });
 
@@ -166,7 +542,7 @@ let facade = null;                                   // the facade currently sho
 const optBase = document.getElementById("optBase"), optNote = document.getElementById("optNote");
 // with a facade on, the base walls / parapets / slab edges / lift core take the facade stone, so the
 // skin and the building read as one material; Base restores the original layer colours
-const STONE = new THREE.Color(232 / 255, 214 / 255, 186 / 255).convertSRGBToLinear();
+const STONE = new THREE.Color(0xd6bd98);
 function tintBase(on) {
   if (!model) return;
   model.traverse(o => {
@@ -187,20 +563,30 @@ function showOption(k) {
   facade = facades[k] || null;
   tintBase(!!facade);
   if (k === "base") { optNote.textContent = "Base model from the plans"; return; }
-  if (facades[k]) { optNote.textContent = OPTS[k] + " (massing: no fins / LED / stone texture yet)"; return; }
+  if (facades[k]) { optNote.textContent = OPTS[k] + " (massing: no fins / LED yet)"; return; }
   if (loading[k]) return;
   loading[k] = true; optNote.textContent = "Loading Facade Option " + k + "…";
   new GLTFLoader().load(`../build/FACADE_${k}.glb`, g => {
     const f = g.scene;
     f.traverse(o => { if (!o.isMesh) return;
-      o.userData.layer = (o.material.name || "FACADE_Shell").replace("_", "::");
-      o.material.side = THREE.DoubleSide; });
+      const lay = o.material.name || "FACADE_Shell";
+      o.userData.layer = lay.replace("_", "::");
+      finishMaterial(o.material, lay.split("_").slice(1).join("_"));
+      o.castShadow = true; o.receiveShadow = true; });
+    ASSETS.then(() => plantFacade(f));
     f.visible = false; scene.add(f); facades[k] = f; loading[k] = false;
     showOption(wanted);
   }, null, err => { loading[k] = false; optNote.textContent = `Could not load ../build/FACADE_${k}.glb - build that option first.`; console.error(err); });
 }
 optBase.onclick = () => showOption("base");
 for (const x in OPTS) document.getElementById("opt" + x).onclick = () => showOption(x);
+
+// ---------- look toggles
+const vegOn = document.getElementById("vegOn"), shOn = document.getElementById("shOn"), ctxOn = document.getElementById("ctxOn");
+vegOn.onchange = () => { vegetation.visible = vegOn.checked;
+  for (const x in facades) { const p = facades[x].getObjectByName("planting"); if (p) p.visible = vegOn.checked; } };
+shOn.onchange = () => { sun.castShadow = shOn.checked; };
+ctxOn.onchange = () => { context.visible = ctxOn.checked; };
 
 function buildFloorUI() {
   const box = document.getElementById("floors");
@@ -239,13 +625,39 @@ const levelVisible = o => { const k = o.userData.layer.split("::")[0];
   const cbs = [...document.querySelectorAll("#floors label input")]; const keys = LEVELS.filter(([kk]) => byLevel[kk]).map(x => x[0]);
   const i = keys.indexOf(k); return i < 0 || cbs[i].checked; };
 
-// ---------- views
-const C = new THREE.Vector3(10.7, 6, -19.8);          // plot centre (70' x 130'), ~mid height
-const VIEWS = { Axo: [[-28, 38, 12], C], Front: [[10.7, 9, 32], [10.7, 7, -19.8]], Top: [[10.7, 75, -19.79], [10.7, 0, -19.8]],
-                Rear: [[10.7, 12, -72], [10.7, 7, -19.8]] };
+// ---------- set views (camera position, target, lens); metres, viewer axes (X east, Y up, Z south)
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const VIEWS = {
+  "SW axo":      [v3(-30, 30, 14), v3(10.7, 5, -16), 45, "South-west aerial"],
+  "Street":      [v3(10.4, 1.65, 12.6), v3(10.4, 7.2, -8), 50, "Street view from across the road (eye level 5'-5\")"],
+  "Entrance":    [v3(11.6, 1.65, -0.7), v3(10.2, 5.4, -6.6), 68, "Inside the gate, looking up at the entrance portal"],
+  "SW corner":   [v3(-9, 1.65, 11.5), v3(3, 7, -9), 55, "Street corner, south-west (both facade faces)"],
+  "Front":       [v3(10.7, 8.5, 44), v3(10.7, 7.5, -8), 30, "South elevation (long lens, neighbours hidden)", true],
+  "West":        [v3(-42, 8.5, -20), v3(2, 7.5, -20), 32, "West elevation (long lens, neighbours hidden)", true],
+  "SE aerial":   [v3(40, 26, 22), v3(10.7, 5, -14), 45, "South-east aerial"],
+  "Bird's eye":  [v3(-26, 62, 30), v3(10.7, 2, -19.8), 40, "High aerial, roof gardens and site"],
+  "Top":         [v3(10.7, 85, -19.79), v3(10.7, 0, -19.8), 45, "Plan view"],
+  "Rear":        [v3(10.7, 12, -72), v3(10.7, 7, -19.8), 45, "North (rear)"],
+};
 const vbox = document.getElementById("views");
 for (const k of Object.keys(VIEWS)) { const b = document.createElement("button"); b.textContent = k; b.onclick = () => setView(k); vbox.appendChild(b); }
-function setView(k) { setMode("orbit"); const [p, t] = VIEWS[k]; camera.position.set(...p); orbit.target.set(...t); orbit.update(); }
+let tween = null;
+const caption = document.getElementById("caption"); let capT = 0;
+function setView(k, instant = false) {
+  setMode("orbit"); const [p, t, fov, cap, hideN] = VIEWS[k]; neighbours.visible = !hideN;
+  vbox.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.textContent === k));
+  caption.textContent = cap; caption.style.opacity = 1; clearTimeout(capT); capT = setTimeout(() => caption.style.opacity = 0, 2600);
+  if (instant) { camera.position.copy(p); orbit.target.copy(t); camera.fov = fov; camera.updateProjectionMatrix(); orbit.update(); return; }
+  tween = { t0: performance.now(), d: 1100, p0: camera.position.clone(), q0: orbit.target.clone(), f0: camera.fov, p, t, fov };
+}
+function stepTween() {
+  if (!tween) return;
+  const u = Math.min(1, (performance.now() - tween.t0) / tween.d), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  camera.position.lerpVectors(tween.p0, tween.p, e); orbit.target.lerpVectors(tween.q0, tween.t, e);
+  camera.fov = tween.f0 + (tween.fov - tween.f0) * e; camera.updateProjectionMatrix();
+  if (u >= 1) tween = null;
+}
+orbit.addEventListener("start", () => { tween = null; if (!neighbours.visible && camera.position.distanceTo(C) < 40) neighbours.visible = true; vbox.querySelectorAll("button").forEach(b => b.classList.remove("on")); });
 
 // ---------- section
 const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 48 * IN);
@@ -258,6 +670,13 @@ for (const [k, h] of [["GF", 48], ["FF", 288], ["SF", 468]]) {
   b.onclick = () => { sec.value = h; secOn.checked = true; updSec(); setView("Top"); };
   secOn.parentElement.parentElement.insertBefore(b, sec);
 }
+
+// ---------- panel toggle
+// collapsible panel (H key / ☰ button); starts closed on phones so the model is visible
+const panel = document.getElementById("panel");
+document.getElementById("panelBtn").onclick = () => panel.classList.toggle("closed");
+if (matchMedia("(max-width: 700px)").matches) panel.classList.add("closed");
+if (Q.has("clean")) { panel.classList.add("closed"); document.getElementById("panelBtn").style.display = "none"; }
 
 // ---------- walk mode
 const EYE = 63 * IN, RADIUS = 0.28, STEP = 0.45, keys = {};
@@ -277,6 +696,7 @@ function setMode(m) {
   document.getElementById("cross").style.display = m === "walk" ? "block" : "none";
   if (m === "walk") {
     // start in front of the main entrance, looking north into the foyer
+    tween = null; camera.fov = 60; camera.updateProjectionMatrix();
     camera.position.set(509 * IN, EYE, -250 * IN); camera.rotation.set(0, 0, 0); camera.lookAt(509 * IN, EYE, -600 * IN);
     if (TOUCH) { document.body.classList.add("touchwalk"); document.getElementById("panel").classList.add("closed"); }
     else walk.lock();
@@ -307,13 +727,10 @@ if (TOUCH) {
   document.getElementById("lvUp").onclick = () => jumpLevel(1);
   document.getElementById("lvDn").onclick = () => jumpLevel(-1);
 }
-// collapsible panel on small screens (starts closed on phones so the model is visible)
-const panel = document.getElementById("panel");
-document.getElementById("panelBtn").onclick = () => panel.classList.toggle("closed");
-if (matchMedia("(max-width: 700px)").matches) panel.classList.add("closed");
 walk.addEventListener("unlock", () => { if (mode === "walk") { /* paused */ } });
 canvas.addEventListener("click", () => { if (mode === "walk" && !TOUCH && !walk.isLocked) walk.lock(); });
 addEventListener("keydown", e => { keys[e.code] = true;
+  if (e.code === "KeyH" && mode !== "walk") panel.classList.toggle("closed");
   if (mode === "walk" && (e.code === "Space" || e.code === "KeyC")) jumpLevel(e.code === "Space" ? 1 : -1); });
 addEventListener("keyup", e => keys[e.code] = false);
 const LV = [0, 240, 420, 600].map(v => v * IN);
@@ -370,7 +787,7 @@ canvas.addEventListener("pointerup", e => {
   const p = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
   ray.setFromCamera(p, camera); ray.far = Infinity;
   let hits = ray.intersectObjects([...model.children, ...(facade && facade.visible ? [facade] : [])], true)
-                .filter(h => h.object.visible).sort((a, b) => a.distance - b.distance);
+                .filter(h => h.object.visible && !h.object.userData.veg).sort((a, b) => a.distance - b.distance);
   if (secOn.checked) hits = hits.filter(h => h.point.y <= plane.constant + 1e-4);
   if (!hits.length) { info.style.display = "none"; return; }
   const o = hits[0].object, ex = { ...(o.parent?.userData || {}), ...(o.userData || {}) };
@@ -392,15 +809,14 @@ fetch("manifest.json").then(r => r.json()).then(m => {
 }).catch(() => { document.getElementById("dl").innerHTML =
   `<a href="../out/Prince_Residence.3dm" download>⬇ Rhino model (.3dm)</a><a href="../out/Prince_Residence.glb" download>⬇ glTF model (.glb)</a>`; });
 
-// installable app / offline (needs https or localhost)
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW", e));
-
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
+  stepTween();
   if (mode === "walk") stepWalk(dt); else orbit.update();
   renderer.render(scene, camera);
 });
+if ("serviceWorker" in navigator && !Q.has("shot")) navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW", e));
 </script>
 </body>
 </html>

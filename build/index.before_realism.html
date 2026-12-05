@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prince Residence – 3D model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f8b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prince Res.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root { --bg:#f4f2ee; --panel:#ffffffee; --ink:#222; --mute:#777; --line:#ddd; --acc:#1f5f8b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui,Segoe UI,Arial,sans-serif; overflow:hidden; }
+  #c { position:fixed; inset:0; }
+  #panel { position:fixed; top:12px; left:12px; width:280px; max-height:calc(100% - 24px); overflow:auto;
+           background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; box-shadow:0 2px 10px #0001; }
+  h1 { font-size:15px; margin:0 0 2px; } .sub { color:var(--mute); font-size:11px; margin-bottom:10px; }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:14px 0 6px; border-top:1px solid var(--line); padding-top:10px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  button, .btn { font:inherit; border:1px solid #bbb; background:#fff; border-radius:5px; padding:4px 9px; cursor:pointer; color:var(--ink); text-decoration:none; display:inline-block; }
+  button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  label.tg { display:flex; align-items:center; gap:6px; padding:2px 0; cursor:pointer; }
+  input[type=range] { width:100%; }
+  .dl a { display:block; padding:3px 0; color:var(--acc); text-decoration:none; } .dl a:hover { text-decoration:underline; }
+  .dl small { color:var(--mute); }
+  #info { position:fixed; right:12px; bottom:12px; max-width:340px; background:var(--panel); border:1px solid var(--line);
+          border-radius:8px; padding:8px 12px; font-size:12px; display:none; white-space:pre-wrap; }
+  #hud { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); background:#000a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; display:none; }
+  #cross { position:fixed; left:50%; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px; border:1px solid #fff; border-radius:50%; mix-blend-mode:difference; display:none; pointer-events:none; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--mute); }
+  .kv { color:var(--mute); }
+  /* ---- phones / tablets */
+  #c { touch-action:none; }
+  #panelBtn { display:none; position:fixed; top:calc(10px + env(safe-area-inset-top)); left:calc(10px + env(safe-area-inset-left)); z-index:5;
+              font-size:18px; padding:6px 12px; box-shadow:0 2px 8px #0002; }
+  #joy, #lvBtns { display:none; position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:4; }
+  #joy { left:calc(24px + env(safe-area-inset-left)); width:120px; height:120px; border-radius:50%; background:#0003; border:2px solid #fff8; touch-action:none; }
+  #knob { position:absolute; left:50%; top:50%; width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:#fffc; pointer-events:none; }
+  #lvBtns { right:calc(24px + env(safe-area-inset-right)); flex-direction:column; gap:10px; }
+  #lvBtns button { font-size:15px; padding:10px 14px; background:#fffd; }
+  @media (max-width: 700px), (pointer: coarse) {
+    #panelBtn { display:block; }
+    #panel { top:calc(56px + env(safe-area-inset-top)); left:calc(8px + env(safe-area-inset-left)); width:min(300px, calc(100% - 16px));
+             max-height:calc(100% - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+    #panel.closed { display:none; }
+    button, .btn { padding:7px 11px; }
+    label.tg { padding:5px 0; }
+    #info { left:8px; right:8px; max-width:none; bottom:calc(8px + env(safe-area-inset-bottom)); }
+    #hud { bottom:auto; top:calc(14px + env(safe-area-inset-top)); left:auto; right:10px; transform:none; max-width:60%; }
+  }
+  body.touchwalk #joy { display:block; } body.touchwalk #lvBtns { display:flex; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">Loading model…</div>
+<button id="panelBtn" aria-label="Menu">☰</button>
+<div id="joy"><div id="knob"></div></div>
+<div id="lvBtns"><button id="lvUp">▲ Level</button><button id="lvDn">▼ Level</button></div>
+<div id="panel">
+  <h1>Prince Residence</h1>
+  <div class="sub">Plot 1129, Sector-15, Faridabad · Option 4 · built from the GF / FF / SF plan PDFs</div>
+
+  <h2>Model</h2>
+  <div class="row">
+    <button id="optBase" class="on">Base</button>
+    <button id="optA">Option A</button>
+    <button id="optB">Option B</button>
+    <button id="optC">Option C</button>
+    <button id="optD">Option D</button>
+  </div>
+  <div class="sub" id="optNote" style="margin-top:6px">Base model from the plans</div>
+
+  <h2>Navigate</h2>
+  <div class="row">
+    <button id="mOrbit" class="on">Orbit</button>
+    <button id="mWalk">Walk (WASD)</button>
+  </div>
+  <div class="row" style="margin-top:6px" id="views"></div>
+  <div class="sub" style="margin-top:6px" id="navHelp">Drag to orbit · right-drag to pan · scroll to zoom · click an object for its data</div>
+
+  <h2>Levels</h2>
+  <div id="floors"></div>
+
+  <h2>Section</h2>
+  <label class="tg"><input type="checkbox" id="secOn"> Horizontal section cut</label>
+  <input type="range" id="sec" min="-24" max="720" step="1" value="48">
+  <div class="sub">Cut height: <b id="secVal"></b> above GF FFL</div>
+
+  <h2>Download</h2>
+  <div class="dl" id="dl"><small>loading list…</small></div>
+</div>
+<div id="info"></div>
+<div id="hud">W A S D move · mouse look · Shift run · Space/C up/down level jump · Esc exit</div>
+<div id="cross"></div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const IN = 0.0254;                                   // model inches -> metres (GLB is metric)
+const ftin = m => { let i = m / IN, s = i < 0 ? "-" : ""; i = Math.abs(i);
+  let f = Math.floor(i / 12), r = Math.round((i - f * 12) * 2) / 2; if (r >= 12) { f++; r = 0; }
+  return `${s}${f}'-${r}"`; };
+
+// ---------- scene
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = false;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeef0f2);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 2000);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-20, 40, 25); scene.add(sun);
+const orbit = new OrbitControls(camera, canvas);
+orbit.enableDamping = true;
+const walk = new PointerLockControls(camera, document.body);
+
+// ---------- groups by level (material name = layer, e.g. "GF_Walls", "CORE_Lift", "SITE_Water")
+const LEVELS = [["GF", "Ground floor  ±0'-0\""], ["FF", "First floor  +20'-0\""], ["SF", "Second floor  +35'-0\""],
+                ["ROOF", "Roof  +50'-0\""], ["CORE", "Lift core / spiral stair"], ["SITE", "Site"]];
+const SUBS = ["Glazing", "Frames", "Rooms"];
+const byLevel = {}, bySub = {};
+const walkable = [], solid = [];
+let model;
+
+new GLTFLoader().load("../out/Prince_Residence.glb", g => {
+  model = g.scene; scene.add(model);
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    const lay = (o.material && o.material.name) || "";
+    const lv = lay.split("_")[0], sub = lay.split("_").slice(1).join("_");
+    o.userData.layer = lay.replace("_", "::");
+    (byLevel[lv] ||= []).push(o); (bySub[sub] ||= []).push(o);
+    if (o.material.transparent) { o.material.depthWrite = false; o.renderOrder = 2; }
+    o.material.side = THREE.DoubleSide;
+    if (/Slab|Rooms|Stairs|Driveway|Landscape|Water|Parapet|GuardRoom|Lift/.test(sub)) walkable.push(o);
+    if (/Walls|Glazing|Frames|Parapet|Boundary|GuardRoom|Gates|Lift/.test(sub)) solid.push(o);
+  });
+  buildFloorUI(); setView("Axo");
+  document.getElementById("loading").remove();
+}, xhr => { document.getElementById("loading").textContent = `Loading model… ${Math.round(100 * xhr.loaded / (xhr.total || 2.2e6))}%`; },
+   err => { document.getElementById("loading").textContent = "Could not load ../out/Prince_Residence.glb – run  python run.py  first, and serve the project folder (python serve.py)."; console.error(err); });
+
+// ---------- facade options (Base / A-D); each facade GLB is a viewer asset built by the facade pipeline
+const OPTS = {
+  A: "Option A - Sails: C-sail, long diagonal, double-height portal; west ovals",
+  B: "Option B - Waves: two long out-of-phase stone waves round both faces",
+  C: "Option C - Corner cascade: one dominant SW sail, ribbons fanning down from it",
+  D: "Option D - Veil: carved stone screen with staggered lens rhythm above FF",
+};
+const facades = {}, loading = {};
+let facade = null;                                   // the facade currently shown (used by picking)
+const optBase = document.getElementById("optBase"), optNote = document.getElementById("optNote");
+// with a facade on, the base walls / parapets / slab edges / lift core take the facade stone, so the
+// skin and the building read as one material; Base restores the original layer colours
+const STONE = new THREE.Color(232 / 255, 214 / 255, 186 / 255).convertSRGBToLinear();
+function tintBase(on) {
+  if (!model) return;
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    const lay = o.material.name || "", lv = lay.split("_")[0], sub = lay.split("_").slice(1).join("_");
+    if (lv === "SITE" || !/^(Walls|Parapet|Slab|Lift)$/.test(sub)) return;
+    const m = o.material;
+    if (!m.userData.baseColor) m.userData.baseColor = m.color.clone();
+    m.color.copy(on ? STONE : m.userData.baseColor);
+  });
+}
+let wanted = "base";
+function showOption(k) {
+  wanted = k;
+  optBase.classList.toggle("on", k === "base");
+  for (const x in OPTS) document.getElementById("opt" + x).classList.toggle("on", k === x);
+  for (const x in facades) facades[x].visible = (x === k);
+  facade = facades[k] || null;
+  tintBase(!!facade);
+  if (k === "base") { optNote.textContent = "Base model from the plans"; return; }
+  if (facades[k]) { optNote.textContent = OPTS[k] + " (massing: no fins / LED / stone texture yet)"; return; }
+  if (loading[k]) return;
+  loading[k] = true; optNote.textContent = "Loading Facade Option " + k + "…";
+  new GLTFLoader().load(`../build/FACADE_${k}.glb`, g => {
+    const f = g.scene;
+    f.traverse(o => { if (!o.isMesh) return;
+      o.userData.layer = (o.material.name || "FACADE_Shell").replace("_", "::");
+      o.material.side = THREE.DoubleSide; });
+    f.visible = false; scene.add(f); facades[k] = f; loading[k] = false;
+    showOption(wanted);
+  }, null, err => { loading[k] = false; optNote.textContent = `Could not load ../build/FACADE_${k}.glb - build that option first.`; console.error(err); });
+}
+optBase.onclick = () => showOption("base");
+for (const x in OPTS) document.getElementById("opt" + x).onclick = () => showOption(x);
+
+function buildFloorUI() {
+  const box = document.getElementById("floors");
+  for (const [k, name] of LEVELS) {
+    if (!byLevel[k]) continue;
+    const l = document.createElement("label"); l.className = "tg";
+    l.innerHTML = `<input type="checkbox" checked> ${name} <span class="kv">(${byLevel[k].length})</span>`;
+    l.querySelector("input").onchange = e => { byLevel[k].forEach(o => o.visible = e.target.checked && subVisible(o)); };
+    box.appendChild(l);
+  }
+  const r = document.createElement("div"); r.className = "row"; r.style.marginTop = "6px";
+  for (const s of SUBS) {
+    const b = document.createElement("button"); b.textContent = s; b.className = "on";
+    b.onclick = () => { b.classList.toggle("on"); hiddenSubs[s] = !b.classList.contains("on");
+      (bySub[s] || []).forEach(o => o.visible = !hiddenSubs[s] && levelVisible(o)); };
+    r.appendChild(b);
+  }
+  box.appendChild(r);
+  const only = document.createElement("div"); only.className = "row"; only.style.marginTop = "6px";
+  only.innerHTML = `<span class="kv">Isolate:</span>`;
+  for (const [k] of LEVELS) if (byLevel[k] && k !== "CORE") {
+    const b = document.createElement("button"); b.textContent = k;
+    b.onclick = () => { [...box.querySelectorAll("label input")].forEach((cb, i) => {
+        const key = LEVELS.filter(([kk]) => byLevel[kk])[i][0];
+        cb.checked = key === k || key === "CORE" || (k !== "SITE" && key === "SITE" && k === "GF");
+        cb.dispatchEvent(new Event("change")); }); };
+    only.appendChild(b);
+  }
+  const all = document.createElement("button"); all.textContent = "All";
+  all.onclick = () => box.querySelectorAll("label input").forEach(cb => { cb.checked = true; cb.dispatchEvent(new Event("change")); });
+  only.appendChild(all); box.appendChild(only);
+}
+const hiddenSubs = {};
+const subVisible = o => !hiddenSubs[o.userData.layer.split("::")[1]];
+const levelVisible = o => { const k = o.userData.layer.split("::")[0];
+  const cbs = [...document.querySelectorAll("#floors label input")]; const keys = LEVELS.filter(([kk]) => byLevel[kk]).map(x => x[0]);
+  const i = keys.indexOf(k); return i < 0 || cbs[i].checked; };
+
+// ---------- views
+const C = new THREE.Vector3(10.7, 6, -19.8);          // plot centre (70' x 130'), ~mid height
+const VIEWS = { Axo: [[-28, 38, 12], C], Front: [[10.7, 9, 32], [10.7, 7, -19.8]], Top: [[10.7, 75, -19.79], [10.7, 0, -19.8]],
+                Rear: [[10.7, 12, -72], [10.7, 7, -19.8]] };
+const vbox = document.getElementById("views");
+for (const k of Object.keys(VIEWS)) { const b = document.createElement("button"); b.textContent = k; b.onclick = () => setView(k); vbox.appendChild(b); }
+function setView(k) { setMode("orbit"); const [p, t] = VIEWS[k]; camera.position.set(...p); orbit.target.set(...t); orbit.update(); }
+
+// ---------- section
+const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 48 * IN);
+const sec = document.getElementById("sec"), secOn = document.getElementById("secOn"), secVal = document.getElementById("secVal");
+function updSec() { plane.constant = (+sec.value) * IN; secVal.textContent = ftin(+sec.value * IN);
+  renderer.clippingPlanes = secOn.checked ? [plane] : []; }
+sec.oninput = () => { secOn.checked = true; updSec(); }; secOn.onchange = updSec; updSec();
+for (const [k, h] of [["GF", 48], ["FF", 288], ["SF", 468]]) {
+  const b = document.createElement("button"); b.textContent = `Plan ${k}`;
+  b.onclick = () => { sec.value = h; secOn.checked = true; updSec(); setView("Top"); };
+  secOn.parentElement.parentElement.insertBefore(b, sec);
+}
+
+// ---------- walk mode
+const EYE = 63 * IN, RADIUS = 0.28, STEP = 0.45, keys = {};
+let mode = "orbit", vy = 0;
+// phones/tablets have no pointer lock: walk with an on-screen joystick, drag the view to look
+const TOUCH = matchMedia("(pointer: coarse)").matches || !("pointerLockElement" in document);
+const walking = () => walk.isLocked || (TOUCH && mode === "walk");
+const joy = { x: 0, y: 0 };
+const mOrbit = document.getElementById("mOrbit"), mWalk = document.getElementById("mWalk");
+mOrbit.onclick = () => setMode("orbit");
+mWalk.onclick = () => setMode("walk");
+function setMode(m) {
+  if (m === mode) return;
+  mode = m; mOrbit.classList.toggle("on", m === "orbit"); mWalk.classList.toggle("on", m === "walk");
+  orbit.enabled = m === "orbit";
+  document.getElementById("hud").style.display = m === "walk" ? "block" : "none";
+  document.getElementById("cross").style.display = m === "walk" ? "block" : "none";
+  if (m === "walk") {
+    // start in front of the main entrance, looking north into the foyer
+    camera.position.set(509 * IN, EYE, -250 * IN); camera.rotation.set(0, 0, 0); camera.lookAt(509 * IN, EYE, -600 * IN);
+    if (TOUCH) { document.body.classList.add("touchwalk"); document.getElementById("panel").classList.add("closed"); }
+    else walk.lock();
+  } else { document.body.classList.remove("touchwalk"); joy.x = joy.y = 0; if (walk.isLocked) walk.unlock(); }
+}
+if (TOUCH) {
+  document.getElementById("hud").textContent = "Left stick: move · drag: look · ▲▼: change level · Orbit button to exit";
+  mWalk.textContent = "Walk";
+  // joystick
+  const pad = document.getElementById("joy"), knob = document.getElementById("knob"); let jid = null;
+  const jmove = e => { const r = pad.getBoundingClientRect(), R = r.width / 2;
+    let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R; const d = Math.hypot(dx, dy);
+    if (d > R) { dx *= R / d; dy *= R / d; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`; joy.x = dx / R; joy.y = -dy / R; };
+  pad.addEventListener("pointerdown", e => { jid = e.pointerId; pad.setPointerCapture(jid); jmove(e); });
+  pad.addEventListener("pointermove", e => { if (e.pointerId === jid) jmove(e); });
+  const jend = e => { if (e.pointerId !== jid) return; jid = null; joy.x = joy.y = 0; knob.style.transform = ""; };
+  pad.addEventListener("pointerup", jend); pad.addEventListener("pointercancel", jend);
+  // drag to look
+  const eul = new THREE.Euler(0, 0, 0, "YXZ"); let lid = null, lx = 0, ly = 0;
+  canvas.addEventListener("pointerdown", e => { if (mode !== "walk") return; lid = e.pointerId; lx = e.clientX; ly = e.clientY; });
+  canvas.addEventListener("pointermove", e => { if (mode !== "walk" || e.pointerId !== lid) return;
+    eul.setFromQuaternion(camera.quaternion);
+    eul.y -= (e.clientX - lx) * 0.005; eul.x = Math.max(-1.4, Math.min(1.4, eul.x - (e.clientY - ly) * 0.005));
+    camera.quaternion.setFromEuler(eul); lx = e.clientX; ly = e.clientY; });
+  const lend = e => { if (e.pointerId === lid) lid = null; };
+  canvas.addEventListener("pointerup", lend); canvas.addEventListener("pointercancel", lend);
+  document.getElementById("lvUp").onclick = () => jumpLevel(1);
+  document.getElementById("lvDn").onclick = () => jumpLevel(-1);
+}
+// collapsible panel on small screens (starts closed on phones so the model is visible)
+const panel = document.getElementById("panel");
+document.getElementById("panelBtn").onclick = () => panel.classList.toggle("closed");
+if (matchMedia("(max-width: 700px)").matches) panel.classList.add("closed");
+walk.addEventListener("unlock", () => { if (mode === "walk") { /* paused */ } });
+canvas.addEventListener("click", () => { if (mode === "walk" && !TOUCH && !walk.isLocked) walk.lock(); });
+addEventListener("keydown", e => { keys[e.code] = true;
+  if (mode === "walk" && (e.code === "Space" || e.code === "KeyC")) jumpLevel(e.code === "Space" ? 1 : -1); });
+addEventListener("keyup", e => keys[e.code] = false);
+const LV = [0, 240, 420, 600].map(v => v * IN);
+function jumpLevel(d) {         // move to the next level's floor at the same XY if there is one
+  const feet = camera.position.y - EYE; let i = LV.findIndex(v => Math.abs(v - feet) < 1.0); if (i < 0) i = 0;
+  const j = Math.min(LV.length - 1, Math.max(0, i + d)); camera.position.y = LV[j] + EYE + 0.3; vy = 0;
+}
+const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+const vis = arr => arr.filter(o => o.visible);
+function groundAt(p, from) {
+  ray.set(new THREE.Vector3(p.x, from, p.z), down); ray.far = 60;
+  const h = ray.intersectObjects(vis(walkable), false)[0]; return h ? h.point.y : null;
+}
+function blocked(p, dir, dist) {
+  for (const h of [STEP + 0.05, 1.2]) {
+    ray.set(new THREE.Vector3(p.x, p.y - EYE + h, p.z), dir); ray.far = dist + RADIUS;
+    if (ray.intersectObjects(vis(solid), false).length) return true;
+  }
+  return false;
+}
+const clock = new THREE.Clock();
+function stepWalk(dt) {
+  if (!walking()) return;
+  const jm = Math.min(1, Math.hypot(joy.x, joy.y));
+  const sp = (keys.ShiftLeft || keys.ShiftRight || jm > 0.9 ? 3.2 : 1.5) * dt;
+  const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize();
+  const r = new THREE.Vector3().crossVectors(f, camera.up).normalize();
+  const mv = new THREE.Vector3();
+  if (keys.KeyW || keys.ArrowUp) mv.add(f); if (keys.KeyS || keys.ArrowDown) mv.sub(f);
+  if (keys.KeyD || keys.ArrowRight) mv.add(r); if (keys.KeyA || keys.ArrowLeft) mv.sub(r);
+  if (jm > 0.15) mv.addScaledVector(f, joy.y).addScaledVector(r, joy.x);
+  if (mv.lengthSq()) {
+    mv.normalize().multiplyScalar(sp * (jm > 0.15 && !Object.values(keys).some(Boolean) ? Math.max(jm, 0.4) : 1));
+    // slide along walls: try full move, then each axis
+    for (const v of [mv, new THREE.Vector3(mv.x, 0, 0), new THREE.Vector3(0, 0, mv.z)]) {
+      if (!v.lengthSq()) continue;
+      if (!blocked(camera.position, v.clone().normalize(), v.length())) { camera.position.add(v); break; }
+    }
+  }
+  // floor follow: highest walkable surface below knee height; fall otherwise
+  const feet = camera.position.y - EYE;
+  const g = groundAt(camera.position, feet + STEP);
+  if (g !== null && g > feet - 0.02) { camera.position.y = g + EYE; vy = 0; }
+  else { vy -= 9.8 * dt; camera.position.y += vy * dt;
+         if (g !== null && camera.position.y - EYE < g) { camera.position.y = g + EYE; vy = 0; }
+         if (camera.position.y < -5) { camera.position.y = EYE; vy = 0; } }
+}
+
+// ---------- pick (orbit mode)
+const info = document.getElementById("info"), mouse = new THREE.Vector2();
+canvas.addEventListener("pointerdown", e => { mouse.set(e.clientX, e.clientY); });
+canvas.addEventListener("pointerup", e => {
+  if (mode !== "orbit" || Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y) > 4 || !model) return;
+  const p = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1);
+  ray.setFromCamera(p, camera); ray.far = Infinity;
+  let hits = ray.intersectObjects([...model.children, ...(facade && facade.visible ? [facade] : [])], true)
+                .filter(h => h.object.visible).sort((a, b) => a.distance - b.distance);
+  if (secOn.checked) hits = hits.filter(h => h.point.y <= plane.constant + 1e-4);
+  if (!hits.length) { info.style.display = "none"; return; }
+  const o = hits[0].object, ex = { ...(o.parent?.userData || {}), ...(o.userData || {}) };
+  const bb = new THREE.Box3().setFromObject(o);
+  let t = `${o.name}\nlayer  ${o.userData.layer}\nbottom ${ftin(bb.min.y)}   top ${ftin(bb.max.y)}`;
+  for (const [k, v] of Object.entries(ex)) if (!["layer", "name"].includes(k) && typeof v !== "object")
+    t += `\n${k}  ${["width", "sill", "head", "height", "riser", "depth"].includes(k) ? ftin(+v * IN) : v}`;
+  info.textContent = t; info.style.display = "block";
+});
+
+// ---------- downloads (manifest written by run.py)
+fetch("manifest.json").then(r => r.json()).then(m => {
+  const d = document.getElementById("dl"); d.innerHTML = "";
+  for (const f of m.downloads) {
+    const a = document.createElement("a"); a.href = f.href; a.download = ""; a.innerHTML = `⬇ ${f.label} <small>${f.size} · ${f.for}</small>`;
+    d.appendChild(a);
+  }
+  if (m.built) { const s = document.createElement("div"); s.className = "sub"; s.style.marginTop = "6px"; s.textContent = `Built ${m.built}`; d.appendChild(s); }
+}).catch(() => { document.getElementById("dl").innerHTML =
+  `<a href="../out/Prince_Residence.3dm" download>⬇ Rhino model (.3dm)</a><a href="../out/Prince_Residence.glb" download>⬇ glTF model (.glb)</a>`; });
+
+// installable app / offline (needs https or localhost)
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW", e));
+
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (mode === "walk") stepWalk(dt); else orbit.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

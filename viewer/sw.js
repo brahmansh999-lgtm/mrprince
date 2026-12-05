@@ -4,7 +4,7 @@ const CACHE = "prince-viewer-v1";
 const SHELL = ["./", "./index.html", "./manifest.json", "./manifest.webmanifest",
   "./vendor/three/three.module.js", "./vendor/three/addons/controls/OrbitControls.js",
   "./vendor/three/addons/controls/PointerLockControls.js", "./vendor/three/addons/loaders/GLTFLoader.js",
-  "./vendor/three/addons/utils/BufferGeometryUtils.js", "./icons/icon-192.png", "../out/Prince_Residence.glb"];
+  "./vendor/three/addons/utils/BufferGeometryUtils.js", "./vendor/three/addons/loaders/RGBELoader.js", "./icons/icon-192.png", "../out/Prince_Residence.glb"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting()));

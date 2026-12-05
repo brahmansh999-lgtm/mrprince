@@ -1,0 +1,5 @@
+All files in this folder are from Poly Haven (https://polyhaven.com) and are licensed CC0 (public domain).
+No attribution is required. Used for the viewer's sky (HDRI), ground textures, plant scans and leaf/bark textures.
+Fetched with a small script; asset names: kloofendal_48d_partly_cloudy_puresky, qwantani_late_afternoon_puresky,
+kloofendal_misty_morning_puresky, leafy_grass, asphalt_02, concrete_pavers_02, shrub_02, shrub_03, shrub_04,
+fern_02, pachira_aquatica_01, jacaranda_tree (leaf + trunk textures only).
