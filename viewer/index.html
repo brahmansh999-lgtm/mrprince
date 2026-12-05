@@ -334,8 +334,10 @@ function house(px0, py0, front, floors, mi) {
   box(parts.wall, 0.23, 1.8, D, x0 + 0.12, 0.9, z0 - D / 2);
 }
 // one merged mesh per material for the whole neighbourhood (few draw calls)
+// SHOW_NEIGHBOURS: neighbouring houses switched off on request (road, footpaths, trees stay); set true to bring them back
+const SHOW_NEIGHBOURS = false;
 const NB = { p0: [], p1: [], p2: [], p3: [], p4: [], glass: [], gate: [] };
-{ let i = 0;
+if (SHOW_NEIGHBOURS) { let i = 0;
   for (let x = -4200; x <= 4200; x += 840) {
     // our row (the plot to the west, x -840, is left as an open lawn so both facade faces stay visible)
     if (x !== 0 && x !== -840) house(x, 0, "S", 3 + (i % 3 === 1 ? 1 : 0), i++);
@@ -632,8 +634,8 @@ const VIEWS = {
   "Street":      [v3(10.4, 1.65, 12.6), v3(10.4, 7.2, -8), 50, "Street view from across the road (eye level 5'-5\")"],
   "Entrance":    [v3(11.6, 1.65, -0.7), v3(10.2, 5.4, -6.6), 68, "Inside the gate, looking up at the entrance portal"],
   "SW corner":   [v3(-9, 1.65, 11.5), v3(3, 7, -9), 55, "Street corner, south-west (both facade faces)"],
-  "Front":       [v3(10.7, 8.5, 44), v3(10.7, 7.5, -8), 30, "South elevation (long lens, neighbours hidden)", true],
-  "West":        [v3(-42, 8.5, -20), v3(2, 7.5, -20), 32, "West elevation (long lens, neighbours hidden)", true],
+  "Front":       [v3(10.7, 8.5, 44), v3(10.7, 7.5, -8), 30, "South elevation (long lens)", true],
+  "West":        [v3(-42, 8.5, -20), v3(2, 7.5, -20), 32, "West elevation (long lens)", true],
   "SE aerial":   [v3(40, 26, 22), v3(10.7, 5, -14), 45, "South-east aerial"],
   "Bird's eye":  [v3(-26, 62, 30), v3(10.7, 2, -19.8), 40, "High aerial, roof gardens and site"],
   "Top":         [v3(10.7, 85, -19.79), v3(10.7, 0, -19.8), 45, "Plan view"],
