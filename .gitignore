@@ -1,0 +1,16 @@
+# Python environment and caches (recreate with: py -3 -m venv .venv && .venv\Scripts\pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# AutoCAD backup / lock files and plot logs
+*.bak
+*.dwl
+*.dwl2
+hardcopy.log
+plot.log
+
+# Web build output (created by scripts/build-web.mjs, on Vercel or locally)
+dist/
+.vercel/
+node_modules/

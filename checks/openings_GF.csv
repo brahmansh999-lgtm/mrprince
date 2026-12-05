@@ -1,0 +1,78 @@
+id,floor,type,width,height,sill,head,shape,rooms,external
+GF-001,GF,opening,"3'-0 1/4""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | LIFT,
+GF-002,GF,opening,"3'-5""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,
+GF-003,GF,opening,"3'-5 1/2""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,
+GF-004,GF,opening,"3'-6""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | PARENTS BEDROOM | WALK-IN WARDROBE,
+GF-005,GF,door,"4'-5 7/8""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA,
+GF-006,GF,door,"8'-0""","8'-0""","0'-0""","8'-0""",straight,P.D.R. DRY LANDSCAPE ENTRANCE FOYER,
+GF-007,GF,opening,"13'-0""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | DOUBLE HTD. DRAWING ROOM | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,
+GF-008,GF,door,"4'-0""","8'-0""","0'-0""","8'-0""",straight,PARENTS BEDROOM | DRY LANDSCAPE LOBBY AREA,
+GF-009,GF,opening,"8'-0""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY | PARENTS BEDROOM | STORE,
+GF-010,GF,opening,"3'-5""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY | STORE,
+GF-011,GF,door,"3'-7 7/8""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY | DECORATIVE KITCHEN SERVICE COUNTER,
+GF-012,GF,opening,"3'-0 1/8""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,
+GF-013,GF,door,"3'-0""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,
+GF-014,GF,opening,"9'-3 7/8""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | PUJA ROOM | DOUBLE HTD. DRAWING ROOM,
+GF-015,GF,glazed_door,"3'-2 1/4""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,
+GF-016,GF,glazed_door,"3'-2 1/2""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,
+GF-017,GF,glazed_door,"2'-6""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,
+GF-018,GF,glazed_door,"2'-6""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | DRY LANDSCAPE,
+GF-019,GF,glazed_door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,DINING AREA,
+GF-020,GF,glazed_door,"4'-0 1/2""","8'-0""","0'-0""","8'-0""",straight,DOUBLE HTD. DRAWING ROOM,
+GF-021,GF,glazed_door,"3'-9 5/8""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | DOUBLE HTD. DRAWING ROOM | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,
+GF-022,GF,glazed_door,"3'-2 1/2""","8'-0""","0'-0""","8'-0""",straight,P.D.R. DRY LANDSCAPE ENTRANCE FOYER | FAMILY LOUNGE,
+GF-023,GF,glazed_door,"3'-8 1/2""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | LIFT | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,
+GF-024,GF,glazed_door,"4'-11""","8'-0""","0'-0""","8'-0""",straight,DECORATIVE KITCHEN SERVICE COUNTER,
+GF-025,GF,glazed_door,"4'-5""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,
+GF-026,GF,glazed_door,"4'-2 1/4""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | OPEN TO SKY COURTYARD,
+GF-027,GF,glazed_door,"3'-1 1/8""","8'-0""","0'-0""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,
+GF-028,GF,glazed_door,"5'-2 3/4""","8'-0""","0'-0""","8'-0""",straight,PARENTS BEDROOM,
+GF-029,GF,window (full height),"39'-8""","19'-6""","0'-0""","19'-6""",arc,PUJA ROOM | DOUBLE HTD. DRAWING ROOM,True
+GF-030,GF,window (full height),"1'-0 1/2""","19'-6""","0'-0""","19'-6""",arc,DOUBLE HTD. DRAWING ROOM,True
+GF-031,GF,window,"23'-7 1/2""","7'-6""","0'-6""","8'-0""",arc,P.D.R. DRY LANDSCAPE ENTRANCE FOYER | FAMILY LOUNGE,True
+GF-032,GF,window,"22'-9 7/8""","7'-6""","0'-6""","8'-0""",arc,DRY LANDSCAPE LOBBY AREA | DINING AREA,True
+GF-033,GF,window,"1'-8 1/2""","7'-6""","0'-6""","8'-0""",arc,DECORATIVE KITCHEN SERVICE COUNTER | DINING AREA,True
+GF-034,GF,window (full height),"17'-9""","19'-6""","0'-0""","19'-6""",arc,DRY LANDSCAPE LOBBY AREA | PUJA ROOM | DOUBLE HTD. DRAWING ROOM,True
+GF-035,GF,window (full height),"0'-11 3/4""","19'-6""","0'-0""","19'-6""",straight,DOUBLE HTD. DRAWING ROOM,True
+GF-036,GF,glass_partition,"20'-3 3/4""","8'-0""","0'-0""","8'-0""",straight,DOUBLE HTD. DRAWING ROOM | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,False
+GF-037,GF,sliding_door,"0'-4 1/2""","8'-0""","0'-0""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | DOUBLE HTD. DRAWING ROOM | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,False
+GF-038,GF,window,"4'-0 5/8""","7'-6""","0'-6""","8'-0""",straight,FAMILY LOUNGE,True
+GF-039,GF,glass_partition,"3'-4 1/2""","8'-0""","0'-0""","8'-0""",straight,P.D.R. DRY LANDSCAPE ENTRANCE FOYER | FAMILY LOUNGE,False
+GF-040,GF,glass_partition,"3'-4 1/2""","8'-0""","0'-0""","8'-0""",straight,P.D.R. DRY LANDSCAPE ENTRANCE FOYER | FAMILY LOUNGE,False
+GF-041,GF,window_kitchen,"4'-6 5/8""","4'-6""","3'-6""","8'-0""",straight,DECORATIVE KITCHEN SERVICE COUNTER,True
+GF-042,GF,window_kitchen,"0'-5 1/2""","4'-6""","3'-6""","8'-0""",straight,DECORATIVE KITCHEN SERVICE COUNTER,True
+GF-043,GF,window,"1'-8 1/2""","7'-6""","0'-6""","8'-0""",straight,DECORATIVE KITCHEN SERVICE COUNTER | DINING AREA,True
+GF-044,GF,window_kitchen,"4'-6 5/8""","4'-6""","3'-6""","8'-0""",straight,DECORATIVE KITCHEN SERVICE COUNTER,True
+GF-045,GF,window_kitchen,"22'-6 1/4""","4'-6""","3'-6""","8'-0""",straight,PARENTS BEDROOM | DECORATIVE KITCHEN SERVICE COUNTER | DRY LANDSCAPE LOBBY AREA | DINING AREA,True
+GF-046,GF,window,"23'-1 3/4""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | OPEN TO SKY COURTYARD,True
+GF-047,GF,sliding_door,"7'-4 1/4""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,False
+GF-048,GF,glass_partition,"3'-1 7/8""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | PARENTS BEDROOM | WALK-IN WARDROBE,False
+GF-049,GF,window,"23'-1 3/4""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | OPEN TO SKY COURTYARD,True
+GF-050,GF,window,"0'-5 1/2""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE LOBBY AREA | OPEN TO SKY COURTYARD,True
+GF-051,GF,window_kitchen,"2'-1 5/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY | PARENTS BEDROOM,True
+GF-052,GF,glass_partition,"2'-1 1/2""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | PARENTS BEDROOM,False
+GF-053,GF,glass_partition,"2'-1 1/2""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | PARENTS BEDROOM,False
+GF-054,GF,window_toilet,"5'-4 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True
+GF-055,GF,window,"2'-9 1/2""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE,True
+GF-056,GF,window_kitchen,"0'-5 3/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-057,GF,window_kitchen,"3'-8 1/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-058,GF,window_kitchen,"3'-8 1/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-059,GF,window_kitchen,"2'-1""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-060,GF,window_kitchen,"2'-1""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-061,GF,window_kitchen,"2'-4 1/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-062,GF,window_kitchen,"5'-1 5/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY,True
+GF-063,GF,window_kitchen,"1'-10 5/8""","4'-6""","3'-6""","8'-0""",straight,WASHING MAIN KITCHEN UTILITY | PARENTS BEDROOM,True
+GF-064,GF,window,"0'-5 1/2""","7'-6""","0'-6""","8'-0""",straight,PARENTS BEDROOM,True
+GF-065,GF,window,"10'-11 1/4""","7'-6""","0'-6""","8'-0""",straight,PARENTS BEDROOM,True
+GF-066,GF,window,"10'-11 1/4""","7'-6""","0'-6""","8'-0""",straight,PARENTS BEDROOM,True
+GF-067,GF,window,"2'-2 1/2""","7'-6""","0'-6""","8'-0""",straight,,True
+GF-068,GF,window,"2'-2 1/2""","7'-6""","0'-6""","8'-0""",straight,,True
+GF-069,GF,window,"2'-2 1/2""","7'-6""","0'-6""","8'-0""",straight,,True
+GF-070,GF,window,"2'-11""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE,True
+GF-071,GF,window_toilet,"2'-11""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True
+GF-072,GF,window_toilet,"2'-11""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True
+GF-073,GF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,True
+GF-074,GF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,True
+GF-075,GF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,True
+GF-076,GF,glass_partition,"2'-10 5/8""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,False
+GF-077,GF,glass_partition,"9'-5 7/8""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE | PARENTS BEDROOM,False

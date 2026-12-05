@@ -1,0 +1,358 @@
+{
+ "calibration": [
+  {
+   "floor": "GF",
+   "axis": "N-S",
+   "k": 11.45459290250833,
+   "n": 6,
+   "rms": 0.344925916050863,
+   "max": 0.42673757900774945
+  },
+  {
+   "floor": "GF",
+   "axis": "E-W",
+   "k": 11.452104049517592,
+   "n": 8,
+   "rms": 0.27830479847730716,
+   "max": 0.3624468217389847
+  },
+  {
+   "floor": "FF",
+   "axis": "N-S",
+   "k": 11.434553369064357,
+   "n": 6,
+   "rms": 0.2209571426753522,
+   "max": 0.34014116060762944
+  },
+  {
+   "floor": "FF",
+   "axis": "E-W",
+   "k": 11.422827033868966,
+   "n": 6,
+   "rms": 0.5337333574202998,
+   "max": 1.083064186569544
+  },
+  {
+   "floor": "SF",
+   "axis": "N-S",
+   "k": 11.428724945945996,
+   "n": 7,
+   "rms": 0.12247578132830805,
+   "max": 0.19015399665022414
+  },
+  {
+   "floor": "SF",
+   "axis": "E-W",
+   "k": 11.437277769870782,
+   "n": 4,
+   "rms": 0.05000463454938928,
+   "max": 0.09544709473136948
+  }
+ ],
+ "overlay": {
+  "GF": {
+   "floor": "GF",
+   "cut_z": 48.0,
+   "n_pdf_pts": 8973,
+   "pdf_to_model_max": 0.22488424052688605,
+   "pdf_to_model_p99": 7.499204170341048e-14,
+   "model_to_pdf_max": 1.7744486509364496e-13,
+   "pdf_wall_edges_max": 0.18742973766532844,
+   "area_pdf_sqft": 202.45774744605984,
+   "area_expected_sqft": 205.51632343184872,
+   "area_model_sqft": 205.51646978599524,
+   "n_sillwalls_in_cut": 6,
+   "pass": true
+  },
+  "FF": {
+   "floor": "FF",
+   "cut_z": 288.0,
+   "n_pdf_pts": 11226,
+   "pdf_to_model_max": 1.96714342930855e-13,
+   "pdf_to_model_p99": 2.872488634469846e-14,
+   "model_to_pdf_max": 1.7393991329370056e-13,
+   "pdf_wall_edges_max": 1.3561399046784472e-13,
+   "area_pdf_sqft": 225.87529950851786,
+   "area_expected_sqft": 235.2581437184067,
+   "area_model_sqft": 235.25814371840676,
+   "n_sillwalls_in_cut": 19,
+   "pass": true
+  },
+  "SF": {
+   "floor": "SF",
+   "cut_z": 468.0,
+   "n_pdf_pts": 6290,
+   "pdf_to_model_max": 1.316539892810925e-13,
+   "pdf_to_model_p99": 5.248536436856952e-14,
+   "model_to_pdf_max": 1.2985684201734784e-13,
+   "pdf_wall_edges_max": 1.4989351771418958e-13,
+   "area_pdf_sqft": 135.50271039720124,
+   "area_expected_sqft": 143.8586122924985,
+   "area_model_sqft": 143.85861229249846,
+   "n_sillwalls_in_cut": 4,
+   "pass": true
+  }
+ },
+ "core_alignment": [
+  {
+   "element": "Lift shaft (inside face)",
+   "measure": "SW corner X",
+   "GF": "747.30",
+   "FF": "747.30",
+   "SF": "747.30",
+   "spread_in": 0.0,
+   "result": "OK"
+  },
+  {
+   "element": "Lift shaft (inside face)",
+   "measure": "SW corner Y",
+   "GF": "618.31",
+   "FF": "618.31",
+   "SF": "618.31",
+   "spread_in": 0.0,
+   "result": "OK"
+  },
+  {
+   "element": "Lift shaft (inside face)",
+   "measure": "NE corner X",
+   "GF": "831.10",
+   "FF": "831.10",
+   "SF": "831.10",
+   "spread_in": 0.0,
+   "result": "OK"
+  },
+  {
+   "element": "Lift shaft (inside face)",
+   "measure": "NE corner Y",
+   "GF": "701.93",
+   "FF": "701.93",
+   "SF": "701.93",
+   "spread_in": 0.0,
+   "result": "OK"
+  },
+  {
+   "element": "Main curved stair centre",
+   "measure": "X",
+   "GF": "597.47",
+   "FF": "597.08",
+   "SF": "597.09",
+   "spread_in": 0.3857793651425254,
+   "result": "drawn 0.39\" apart on the sheets; modelled once (aligned in 3D)"
+  },
+  {
+   "element": "Main curved stair centre",
+   "measure": "Y",
+   "GF": "851.16",
+   "FF": "851.15",
+   "SF": "851.14",
+   "spread_in": 0.011567140376541829,
+   "result": "OK"
+  },
+  {
+   "element": "Rear spiral stair centre",
+   "measure": "X",
+   "GF": "380.25",
+   "FF": "379.79",
+   "SF": "379.75",
+   "spread_in": 0.5010534346704958,
+   "result": "drawn 0.50\" apart on the sheets; modelled once (aligned in 3D)"
+  },
+  {
+   "element": "Rear spiral stair centre",
+   "measure": "Y",
+   "GF": "1515.01",
+   "FF": "1515.75",
+   "SF": "1515.87",
+   "spread_in": 0.8590458222240613,
+   "result": "drawn 0.86\" apart on the sheets; modelled once (aligned in 3D)"
+  }
+ ],
+ "opening_counts": [
+  {
+   "floor": "GF",
+   "pdf_door_swings": 23,
+   "model_doors": 19,
+   "pdf_glass_pieces": 49,
+   "model_glazed_openings": 49,
+   "pdf_wall_gaps": 14,
+   "model_openings_total": 77,
+   "openings_without_solids": [],
+   "by_type": {
+    "opening": 9,
+    "door": 5,
+    "glazed_door": 14,
+    "window": 20,
+    "glass_partition": 8,
+    "sliding_door": 2,
+    "window_kitchen": 13,
+    "window_toilet": 6
+   }
+  },
+  {
+   "floor": "FF",
+   "pdf_door_swings": 23,
+   "model_doors": 13,
+   "pdf_glass_pieces": 65,
+   "model_glazed_openings": 65,
+   "pdf_wall_gaps": 17,
+   "model_openings_total": 90,
+   "openings_without_solids": [],
+   "by_type": {
+    "opening": 12,
+    "door": 5,
+    "glazed_door": 8,
+    "window": 30,
+    "glass_partition": 7,
+    "window_toilet": 19,
+    "sliding_door": 3,
+    "window_kitchen": 6
+   }
+  },
+  {
+   "floor": "SF",
+   "pdf_door_swings": 15,
+   "model_doors": 14,
+   "pdf_glass_pieces": 46,
+   "model_glazed_openings": 46,
+   "pdf_wall_gaps": 26,
+   "model_openings_total": 77,
+   "openings_without_solids": [],
+   "by_type": {
+    "door": 8,
+    "opening": 17,
+    "glazed_door": 6,
+    "window": 25,
+    "window_toilet": 4,
+    "sliding_door": 1,
+    "glass_partition": 16
+   }
+  }
+ ],
+ "slab_levels": [
+  {
+   "slab": "GF_SLAB",
+   "level": "GF",
+   "expected_top": "0'-0\"",
+   "model_top": "0'-0\"",
+   "thickness": "0'-6\"",
+   "area_sqft": 5527.4,
+   "result": "OK"
+  },
+  {
+   "slab": "FF_SLAB",
+   "level": "FF",
+   "expected_top": "20'-0\"",
+   "model_top": "20'-0\"",
+   "thickness": "0'-6\"",
+   "area_sqft": 3952.9,
+   "result": "OK"
+  },
+  {
+   "slab": "SF_SLAB",
+   "level": "SF",
+   "expected_top": "35'-0\"",
+   "model_top": "35'-0\"",
+   "thickness": "0'-6\"",
+   "area_sqft": 5042.9,
+   "result": "OK"
+  },
+  {
+   "slab": "ROOF_SLAB",
+   "level": "ROOF",
+   "expected_top": "50'-0\"",
+   "model_top": "50'-0\"",
+   "thickness": "0'-6\"",
+   "area_sqft": 2802.6,
+   "result": "OK"
+  },
+  {
+   "slab": "ROOF_SLAB_2",
+   "level": "ROOF",
+   "expected_top": "50'-0\"",
+   "model_top": "50'-0\"",
+   "thickness": "0'-6\"",
+   "area_sqft": 2802.6,
+   "result": "OK"
+  }
+ ],
+ "readback": {
+  "objects": 1566,
+  "invalid": 0,
+  "not_closed": 0,
+  "layers": 37,
+  "groups": 39,
+  "units": "UnitSystem.Inches"
+ },
+ "stairs": [
+  {
+   "stair": "Main curved stair GF->FF",
+   "rise": 240.0,
+   "risers": 34,
+   "riser": 7.0588235294117645,
+   "treads": 33,
+   "tread_walkline": 10.0,
+   "sweep_drawn_deg": 165.1472843061416,
+   "sweep_used_deg": 179.99880684682824,
+   "width": 41.98987145459936,
+   "r_in": 84.0480230041256,
+   "r_out": 126.03789445872495
+  },
+  {
+   "stair": "Main curved stair FF->SF",
+   "rise": 180.0,
+   "risers": 26,
+   "riser": 6.923076923076923,
+   "treads": 25,
+   "tread_walkline": 12.110881127651664,
+   "sweep_drawn_deg": 165.1472843061416,
+   "sweep_used_deg": 165.1472843061416,
+   "width": 41.98987145459936,
+   "r_in": 84.0480230041256,
+   "r_out": 126.03789445872495
+  },
+  {
+   "stair": "Rear spiral stair GF->FF",
+   "rise": 240.0,
+   "risers": 34,
+   "riser": 7.0588235294117645,
+   "treads": 33,
+   "tread_walkline": 10.103867437208338,
+   "sweep_drawn_deg": NaN,
+   "sweep_used_deg": 989.9999999999999,
+   "width": 30.59393072744674,
+   "r_in": 4.0,
+   "r_out": 34.59393072744674
+  },
+  {
+   "stair": "Rear spiral stair FF->SF",
+   "rise": 180.0,
+   "risers": 26,
+   "riser": 6.923076923076923,
+   "treads": 25,
+   "tread_walkline": 10.103867437208338,
+   "sweep_drawn_deg": NaN,
+   "sweep_used_deg": 750.0,
+   "width": 30.59393072744674,
+   "r_in": 4.0,
+   "r_out": 34.59393072744674
+  },
+  {
+   "stair": "SF straight stair to roof",
+   "rise": 180.0,
+   "risers": 24,
+   "riser": 7.5,
+   "treads": 23,
+   "tread_walkline": 12.491376828617264,
+   "sweep_drawn_deg": NaN,
+   "sweep_used_deg": NaN,
+   "width": 79.5941304524099,
+   "r_in": 0,
+   "r_out": 0
+  }
+ ],
+ "room_audit_flags": {
+  "GF": 23,
+  "FF": 18,
+  "SF": 7
+ }
+}

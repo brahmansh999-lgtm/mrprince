@@ -1,0 +1,258 @@
+# Prince Residence - FACADE OPTION A - parametric inputs
+# ---------------------------------------------------------------------------------------
+# UNITS: inches, same as config.yaml. Write lengths as ft-in strings ("2'-6\"") or plain
+# numbers (inches). Levels are NOT repeated here - they come from config.yaml
+# (GF 0'-0", FF +20'-0", SF +35'-0", roof +50'-0").
+#
+# HOW A BAND IS DESCRIBED
+#   Every ribbon of the shell is a smooth sweep of a rounded section along a spine curve.
+#   The spine is drawn IN ELEVATION as control points:
+#       [X, Z, H, D]     or     [X, Z, H, D, OFF]
+#     X    position along the facade (front: X east from the SW plot corner)
+#     Z    height of the band centreline
+#     H    band height as seen in elevation (the visible width of the ribbon)
+#     D    band depth in plan (the skin thickness, front face to back face)
+#     OFF  how far the band centre sits in front of (+) or behind (-) the plan base line;
+#          omitted = the band's `offset` value
+#   H = 0 at the first or last point makes a pointed tip (the sails).
+#   The base line in plan is the FF wavy balcony edge traced from First Floor.pdf, so the
+#   shell follows the drawn curves. A band can instead sit on a straight line `y: <value>`.
+#   Spines are interpolated with C2 cubic splines; sections are lofted with smoothing, so
+#   each ribbon is one smooth surface (no kinks along its length).
+# ---------------------------------------------------------------------------------------
+
+option: "Facade Option A"
+
+shell:
+  edge_radius: "5\""            # soft fillet on every ribbon edge (100-150 mm brief)
+  section_points: 40            # points around each section (smoothness of the round edges)
+  sections_per_100in: 4         # loft sections along a spine (density)
+  ground_cut: 0                 # everything below this Z is trimmed (ribbons dive into the ground)
+  mesh_tolerance: "0.25\""      # tessellation chord tolerance for the viewer / renders
+
+peaks:                          # the sail tips. +17 to +19 m brief -> 56'-6" and 61'-6"
+  front_left: "56'-6\""         # 17.22 m  (SW corner)
+  front_right: "61'-6\""        # 18.75 m  (SE corner, taller)
+  west_north: "58'-0\""         # 17.68 m  (NW end of the long west side)
+
+rules:
+  drive_headroom: "10'-0\""     # nothing lower than this over the west driveway (X < 10'-9")
+  drive_x_max: "10'-9\""
+  plot_margin: "2\""            # shell stays this far inside the plot lines
+  clear_window: "4'-0\""        # hard clearance in front of every window (no shell inside)
+  clear_door: "6'-0\""          # ... in front of every door / sliding door / entrance
+  view_depth: "30'-0\""         # screening is reported for shell parts within this distance
+  max_cantilever: "9'-10\""     # ~3 m: anything further from a slab edge is flagged
+
+# ---------------------------------------------------------------------------------------
+# FRONT (SOUTH) ELEVATION - massing study
+# ---------------------------------------------------------------------------------------
+front:
+  base: FF_balcony_edge          # plan base line (lower envelope of the FF wavy balcony edge)
+  y_max: 262                     # bands never recede behind this line (the edge wraps north
+  y_soft: 24                     #   round the drum at the west end); soft blend radius
+  #
+  # Elevation zones the plans leave free for solid shell (see FACADE_ASSUMPTIONS.md):
+  #   drum (X 11'-2" to 35'-2")  : double-height glass 0 to 34'-4"  -> only the FF balcony
+  #                                 edge band and everything above the SF slab
+  #   entrance (X 38'-8"-46'-6") : GF door 0-8'-0", FF sliding 20'-0"-28'-0" -> headers only
+  #   east (X 49'-9"-69'-10")   : lounge glass 0-8'-0", FF toilet windows ~25'-28'
+  #   west drive (X < 10'-9")    : 10'-0" headroom
+  bands:
+
+    # Left sail: broad wedge at the SW corner, from above the drive to the left peak.
+    sail_W:
+      layer: Shell
+      y: 262
+      pts:
+        - [124, 132, 0, 16]
+        - [112, 210, 46, 24]
+        - [ 92, 330, 92, 26]
+        - [ 72, 460, 104, 26]
+        - [ 56, 580, 76, 24]
+        - [ 44, peak_front_left, 0, 12]
+
+    # Crown: skyline ribbon from peak to peak, dipping over the roof garden.
+    crown:
+      layer: Shell
+      offset: 10
+      pts:
+        - [ 48, 630, 30, 18]
+        - [150, 568, 96, 20]
+        - [290, 572, 76, 20]
+        - [440, 576, 70, 20]
+        - [580, 588, 74, 20]
+        - [690, 626, 84, 20]
+        - [770, 686, 60, 18]
+        - [816, peak_front_right, 0, 10]
+
+    # SF band: along the SF terrace edge (front rim of the roof garden), dips to form the
+    # top of the entrance arch (in the FF header zone), then rises east into the right sail.
+    sf_band:
+      layer: Shell
+      offset: 10
+      pts:
+        - [ 60, 486, 60, 22]
+        - [170, 470, 104, 24]
+        - [300, 452, 70, 24]
+        - [430, 440, 52, 24]
+        - [540, 394, 90, 24]
+        - [640, 440, 100, 24]
+        - [720, 540, 110, 24]
+        - [784, 624, 74, 22]
+        - [808, 690, 24, 14]
+
+    # FF band (west): the FF balcony edge round the drum, curling down into the left leg
+    # of the entrance arch (lands on the pier between the drum glass and the front door).
+    ff_band_W:
+      layer: Shell
+      offset: 12
+      pts:
+        - [118, 232, 34, 22]
+        - [220, 240, 48, 26]
+        - [330, 238, 50, 26, 16]
+        - [404, 230, 46, 24, 28]
+        - [446, 176, 34, 22, 44]
+        - [454, 80, 32, 22, 46]
+        - [452, -16, 38, 24, 46]
+
+    # Entrance arch, right side: from the SF band down past the FF sliding door into the
+    # east FF planter.
+    portal_E:
+      layer: Shell
+      offset: 12
+      pts:
+        - [612, 420, 40, 22]
+        - [646, 360, 48, 24]
+        - [652, 300, 44, 24]
+        - [668, 248, 40, 24]
+
+    # FF band (east): the cantilevered planter ledge on the FF balcony bulge.
+    ff_band_E:
+      layer: Shell
+      offset: 18
+      pts:
+        - [600, 236, 34, 22]
+        - [680, 232, 50, 26]
+        - [760, 230, 56, 28]
+        - [810, 236, 44, 24]
+
+    # Right sail: lands on the plinth at the SE corner (well in front of the lounge glass),
+    # sweeps up past the east planter to the right (taller) peak.
+    sail_E:
+      layer: Shell
+      offset: 14
+      pts:
+        - [820, -16, 30, 24, 72]
+        - [814, 70, 34, 24, 62]
+        - [802, 150, 44, 24, 40]
+        - [794, 240, 58, 24, 20]
+        - [790, 340, 82, 26]
+        - [788, 460, 90, 26]
+        - [798, 590, 70, 24]
+        - [816, peak_front_right, 0, 10]
+
+  planters:                       # troughs cut into a band, soil surface inside
+    ff_W:
+      band: ff_band_W
+      x: [170, 400]                # X range along the band
+      depth: "2'-6\""              # outer depth front-to-back (600-900 mm brief)
+      height: "2'-0\""             # rim height above the band centreline
+      wall: "4\""
+      soil_drop: "3\""             # soil surface below the rim
+    ff_E:
+      band: ff_band_E
+      x: [640, 800]
+      depth: "3'-0\""
+      height: "2'-0\""
+      wall: "4\""
+      soil_drop: "3\""
+    sf_W:
+      band: sf_band
+      x: [160, 420]
+      depth: "2'-6\""
+      height: "2'-0\""
+      wall: "4\""
+      soil_drop: "3\""
+
+  plinth:                          # low stone planter band along the street side of the facade
+    height: "2'-6\""
+    depth: "2'-0\""
+    offset: 72                        # in front of the base line
+    runs: [[170, 410], [620, 830]] # X ranges (gap for the drive and the entrance steps)
+
+  steps:                           # steps up to the entrance foyer (LVL +1'-6" inside)
+    x: [452, 590]
+    risers: 3
+    riser: "6\""
+    tread: "1'-0\""
+    y_door: 300                    # line of the main entrance doors
+
+# ---------------------------------------------------------------------------------------
+# SKIN (stage 1b): one continuous blended skin over the SOUTH and WEST faces.
+# Positions along the skin are `s` = inches measured along the guide line from the SE end
+# of the front, round the SW corner, up the west side (see build/_skin_development.png and
+# the landmarks printed in build/FACADE_A_meta.json).
+# ---------------------------------------------------------------------------------------
+skin:
+  start: [836, 186]              # SE end of the front (plan point)
+  via:   [60, 470]               # the skin passes the SW corner (drum)
+  end:   [122, 1496]             # NW end of the west side
+  gap: "6\""                     # guide line sits this far outside the building envelope
+  back_overlap: "1\""            # skin's back face runs 1" into the envelope (no slit)
+  plan_smoothing: "30\""         # rounds notches in the guide line
+  depth_out: "1'-4\""            # skin face stands this far proud of the guide
+  edge_radius: "6\""             # rounded edges on every rim (100-150 mm brief)
+  blend_radius: "18\""           # smooth blend where ribbons / planters meet the skin
+  ground: 0
+  resolution: "2.5\""            # meshing grid
+  max_triangles: 450000
+  # lenses from plan openings
+  lens_margin_s: "10\""          # clear margin round each opening, along the skin
+  lens_margin_z: "8\""           # ... and vertically
+  lens_merge_gap: "1'-0\""      # openings on one floor closer than this share a lens
+  lens_tilt: {GF: 0, FF: 4, SF: -5}
+  lens_max_distance: "12'-0\""  # openings further behind the skin get designed lenses instead
+  setback_distance: "3'-0\""     # openings further than this behind the skin (balcony/terrace):
+  setback_guard: "3'-6\""        #   keep a guard-height parapet in front ...
+  setback_extra_top: "2'-0\""    #   ... and open the lens higher for the view
+  skyline: [[0, 560], [24, peak_front_right], [200, 640], [430, 560], [700, 600], [930, peak_front_left],
+            [1250, 600], [1500, 590], [1880, 660], [2070, peak_west_north], [2149, 420]]
+  cusps: [24, 930, 2070]
+  # designed lenses [s0, s1, z0, z1, tilt deg, taper]: the roof-garden ovals over the SF terraces
+  feature_lenses:
+    - [270, 690, 488, 534, -3, 1.8]      # front: roof garden over the SF lobby glazing
+    - [1840, 2050, 480, 536, 4, 1.8]     # west: SF terrace north
+  # ribbons proud of the skin, smoothly blended. Each is a smooth curve drawn on the unrolled
+  # elevation:  pts [s, z, H, proud]  (H = ribbon width, proud = stands out from the skin face;
+  # H 0 at an end = pointed tip).  Ribbons may run in any direction.
+  bands:
+    ff_band:                             # FF slab edge / balcony guard, right round both faces
+      pts: [[-20, 250, 30, 8], [150, 258, 46, 12], [520, 258, 48, 12], [900, 262, 44, 12],
+            [1150, 248, 26, 10], [1420, 236, 6, 8], [1950, 236, 6, 8], [2170, 242, 18, 8]]
+    sf_band:                             # SF terrace edge (front) / SF slab edge (west)
+      pts: [[-20, 430, 40, 10], [200, 440, 52, 12], [620, 442, 54, 12], [950, 448, 50, 12],
+            [1250, 430, 36, 10], [1440, 411, 12, 8], [1790, 411, 12, 8], [1960, 432, 30, 10], [2170, 442, 40, 10]]
+    crown:                               # skyline ribbon (z = drop below the skyline)
+      follow_skyline: true
+      pts: [[-20, 0, 26, 10], [300, 0, 40, 14], [930, 0, 30, 12], [1500, 0, 40, 14], [2170, 0, 28, 10]]
+    portal_W:                            # entrance arch, left leg: lands between the door and the drum
+      pts: [[424, -12, 34, 14], [421, 110, 30, 14], [430, 200, 36, 14], [476, 254, 36, 14]]
+    portal_E:                            # entrance arch, right leg
+      pts: [[294, -12, 34, 14], [296, 110, 30, 14], [288, 200, 36, 14], [244, 254, 36, 14]]
+    sweep_W:                             # west: diagonal sweep from the FF band up to the SF band
+      pts: [[1170, 252, 10, 8], [1300, 300, 34, 12], [1480, 370, 40, 12], [1700, 410, 14, 10]]
+  planters:                              # ledges with a soil trough, blended into the skin
+    # FF front planter breaks for the son's bedroom glass doors (FF-047/048, s 283-431) - plan wins
+    ff_front_a: {s: [160, 250],  rim: "23'-6\"", depth: "2'-6\"", height: "2'-6\"", wall: "4\"", soil_drop: "3\""}
+    ff_front_b: {s: [470, 900],  rim: "23'-6\"", depth: "2'-6\"", height: "2'-6\"", wall: "4\"", soil_drop: "3\""}
+    sf_front:   {s: [120, 880],  rim: "38'-6\"", depth: "2'-6\"", height: "2'-6\"", wall: "4\"", soil_drop: "3\""}
+    ff_west:    {s: [1180, 1600], rim: "23'-6\"", depth: "2'-0\"", height: "2'-0\"", wall: "4\"", soil_drop: "3\""}
+  decks:                         # balcony / terrace slabs drawn on the plans (not in the base
+    FF: "0'-5\""                 #   model): deck thickness, top = FFL; kept inside the 8" slab zone
+    SF: "0'-5\""                 #   so it never drops in front of the glass heads below
+  carve_tolerance: "1'-0\""      # plan wins: the skin is carved clear of every real opening out to
+                                 #   rules.clear_window / clear_door + this margin (smoothing allowance)
+  drive_zones:                   # west driveway + turning platform: 10'-0" headroom
+    - [[0, 0], [108, 0], [108, 1560], [0, 1560]]   # skin may stand 1'-8" off the west wall at GF
+    - [[15, 690], [210, 690], [210, 960], [15, 960]]

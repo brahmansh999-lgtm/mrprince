@@ -1,0 +1,91 @@
+id,floor,type,width,height,sill,head,shape,rooms,external
+FF-001,FF,opening,"3'-0 1/4""","8'-0""","0'-0""","8'-0""",straight,LIFT,
+FF-002,FF,opening,"3'-5""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,
+FF-003,FF,opening,"3'-5""","8'-0""","0'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,
+FF-004,FF,opening,"3'-5 1/2""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,
+FF-005,FF,door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,
+FF-006,FF,door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | WALK-IN WARDROBE | TOILET BATH TUB,
+FF-007,FF,opening,"4'-2 5/8""","8'-0""","0'-0""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,
+FF-008,FF,opening,"4'-5""","8'-0""","0'-0""","8'-0""",straight,STUDY,
+FF-009,FF,opening,"8'-0 1/8""","8'-0""","0'-0""","8'-0""",straight,WALK-IN WARDROBE | PANTRY | OPEN TO SKY CUTOUT,
+FF-010,FF,door,"4'-0""","8'-0""","0'-0""","8'-0""",straight,,
+FF-011,FF,opening,"3'-11 3/4""","8'-0""","0'-0""","8'-0""",straight,TOILET WALK-IN,
+FF-012,FF,opening,"3'-6""","8'-0""","0'-0""","8'-0""",straight,TOILET WALK-IN,
+FF-013,FF,opening,"3'-11 3/4""","8'-0""","0'-0""","8'-0""",straight,TOILET WALK-IN,
+FF-014,FF,opening,"8'-4 3/8""","8'-0""","0'-0""","8'-0""",straight,TOILET WALK-IN | STUDY,
+FF-015,FF,door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,PANTRY,
+FF-016,FF,opening,"9'-5 1/8""","8'-0""","0'-0""","8'-0""",straight,DRAWING ROOM CUTOUT,
+FF-017,FF,door,"3'-9""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM,
+FF-018,FF,glazed_door,"2'-6""","8'-0""","0'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,
+FF-019,FF,glazed_door,"2'-6""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,
+FF-020,FF,glazed_door,"2'-6""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | DRY LANDSCAPE,
+FF-021,FF,glazed_door,"2'-6""","8'-0""","0'-0""","8'-0""",straight,TOILET BATH TUB,
+FF-022,FF,glazed_door,"5'-1 3/8""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | TOILET BATH TUB,
+FF-023,FF,glazed_door,"4'-2 5/8""","8'-0""","0'-0""","8'-0""",straight,STUDY,
+FF-024,FF,glazed_door,"4'-5""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,
+FF-025,FF,glazed_door,"5'-2 3/4""","8'-0""","0'-0""","8'-0""",straight,,
+FF-026,FF,window (full height),"44'-8 1/8""","14'-6""","0'-0""","14'-6""",arc,DRAWING ROOM CUTOUT,True
+FF-027,FF,window (full height),"17'-9""","14'-6""","0'-0""","14'-6""",arc,DRAWING ROOM CUTOUT,True
+FF-028,FF,window,"27'-11 7/8""","7'-6""","0'-6""","8'-0""",arc,STUDY,True
+FF-029,FF,window,"2'-2 3/8""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-030,FF,window,"2'-2 3/8""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-031,FF,window,"2'-2 3/8""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-032,FF,glass_partition,"2'-7 5/8""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | TOILET BATH TUB,False
+FF-033,FF,window_toilet,"5'-4 1/2""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | DRY LANDSCAPE,True
+FF-034,FF,window,"2'-11""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE,True
+FF-035,FF,window_toilet,"2'-11""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,True
+FF-036,FF,window_toilet,"2'-11""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,True
+FF-037,FF,glass_partition,"5'-7 1/2""","8'-0""","0'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER,False
+FF-038,FF,window_toilet,"2'-7 7/8""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,True
+FF-039,FF,glass_partition,"0'-3""","8'-0""","0'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER,False
+FF-040,FF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER,True
+FF-041,FF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER,True
+FF-042,FF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,TOILET BATH TUB | SHOWER,True
+FF-043,FF,window,"21'-11 1/8""","7'-6""","0'-6""","8'-0""",straight,SON'S BEDROOM | DRAWING ROOM CUTOUT,True
+FF-044,FF,window,"21'-9 1/4""","7'-6""","0'-6""","8'-0""",straight,SON'S BEDROOM | DRAWING ROOM CUTOUT,True
+FF-045,FF,window,"21'-6 1/8""","7'-6""","0'-6""","8'-0""",straight,SON'S BEDROOM | DRAWING ROOM CUTOUT,True
+FF-046,FF,glass_partition,"0'-5 3/8""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | TOILET BATH TUB,False
+FF-047,FF,glass_partition,"11'-8""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | DRAWING ROOM CUTOUT,False
+FF-048,FF,glass_partition,"11'-8""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | DRAWING ROOM CUTOUT,False
+FF-049,FF,sliding_door,"14'-11 1/8""","8'-0""","0'-0""","8'-0""",straight,SON'S BEDROOM | WALK-IN WARDROBE | TOILET BATH TUB,False
+FF-050,FF,window,"3'-11""","7'-6""","0'-6""","8'-0""",straight,STUDY,True
+FF-051,FF,window,"3'-11""","7'-6""","0'-6""","8'-0""",straight,STUDY,True
+FF-052,FF,window,"3'-11""","7'-6""","0'-6""","8'-0""",straight,STUDY,True
+FF-053,FF,window_toilet,"1'-10 5/8""","3'-0""","5'-0""","8'-0""",straight,TOILET WALK-IN,True
+FF-054,FF,window,"14'-10 5/8""","7'-6""","0'-6""","8'-0""",straight,STUDY,True
+FF-055,FF,window,"6'-9""","7'-6""","0'-6""","8'-0""",straight,STUDY,True
+FF-056,FF,window,"0'-5""","7'-6""","0'-6""","8'-0""",straight,STUDY,True
+FF-057,FF,window_toilet,"2'-1 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET,True
+FF-058,FF,sliding_door,"7'-4 1/4""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,False
+FF-059,FF,window,"3'-1 7/8""","7'-6""","0'-6""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,True
+FF-060,FF,window_kitchen,"19'-10 1/2""","4'-6""","3'-6""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,True
+FF-061,FF,window_kitchen,"19'-10 1/2""","4'-6""","3'-6""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,True
+FF-062,FF,window_kitchen,"19'-10 1/2""","4'-6""","3'-6""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,True
+FF-063,FF,window_kitchen,"3'-8 5/8""","4'-6""","3'-6""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,True
+FF-064,FF,window_kitchen,"3'-8 5/8""","4'-6""","3'-6""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,True
+FF-065,FF,window_kitchen,"3'-8 5/8""","4'-6""","3'-6""","8'-0""",straight,PANTRY | OPEN TO SKY CUTOUT,True
+FF-066,FF,window,"5'-6 7/8""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-067,FF,window,"5'-6 7/8""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-068,FF,window_toilet,"7'-1 3/4""","3'-0""","5'-0""","8'-0""",straight,TOILET WALK-IN,True
+FF-069,FF,window_toilet,"7'-1 3/4""","3'-0""","5'-0""","8'-0""",straight,TOILET WALK-IN,True
+FF-070,FF,window,"12'-6""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-071,FF,window,"12'-6""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-072,FF,sliding_door,"0'-5 1/2""","8'-0""","0'-0""","8'-0""",straight,,True
+FF-073,FF,window,"10'-11 1/4""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-074,FF,window,"10'-11 1/4""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-075,FF,window_toilet,"2'-1 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET,True
+FF-076,FF,window_toilet,"5'-4 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True
+FF-077,FF,window,"2'-9 1/2""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE,True
+FF-078,FF,window,"5'-6 7/8""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-079,FF,window,"12'-6""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-080,FF,window,"2'-2 1/2""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-081,FF,window,"2'-2 1/2""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-082,FF,window,"2'-2 1/2""","7'-6""","0'-6""","8'-0""",straight,,True
+FF-083,FF,window,"2'-11""","7'-6""","0'-6""","8'-0""",straight,DRY LANDSCAPE,True
+FF-084,FF,window_toilet,"2'-11""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True
+FF-085,FF,window_toilet,"2'-11""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True
+FF-086,FF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,True
+FF-087,FF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,True
+FF-088,FF,window_toilet,"2'-11 1/2""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,True
+FF-089,FF,glass_partition,"2'-10 5/8""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER,False
+FF-090,FF,window_toilet,"9'-5 7/8""","3'-0""","5'-0""","8'-0""",straight,BATH TUB TOILET | SHOWER | DRY LANDSCAPE,True

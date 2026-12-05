@@ -1,0 +1,44 @@
+# Facade Option B - Waves
+# Overlay on facade_params.yaml (Option A): only the keys below change; everything else
+# (plans, clearance rules, stand-off, decks, drive headroom, planters) is inherited.
+# Build:  set FACADE_OPTION=B  then run  facade_skin.py / facade_export.py / facade_render.py both / facade_checks.py front|left
+#
+# Design intent: horizontal flow. Two long stone waves (FF and SF) roll round the SW corner and along the
+# whole west side, out of phase so they pinch together and open into lenses between them; a gently
+# undulating crown; short S-shaped posts tie the waves at the entrance, the corners and the north end.
+# Calmer and longer than A - the house reads as one continuous moving band.
+
+peaks:
+  front_right: "57'-0\""
+  front_left: "56'-0\""
+  west_north: "56'-6\""
+skin:
+  skyline: [[0, 640], [24, 684], [250, 612], [520, 650], [780, 604], [960, 672], [1180, 612], [1420, 648],
+            [1660, 604], [1900, 646], [2070, 678], [2149, 560]]
+  cusps: [24, 960, 2070]
+  upper_shell: null
+  design_lenses: []
+  feature_lenses: []
+  bands:
+    _replace: true
+    wave_FF:                             # FF wave: rolls along both faces around the balcony line
+      pts: [[-20, 262, 60, 12], [115, 288, 74, 12], [250, 262, 60, 12], [385, 236, 46, 12], [520, 262, 60, 12], [655, 288, 74, 12], [790, 262, 60, 12], [925, 236, 46, 12], [1060, 262, 60, 12], [1195, 288, 74, 12], [1330, 262, 60, 12], [1465, 236, 46, 12], [1600, 262, 60, 12], [1735, 288, 74, 12], [1870, 262, 60, 12], [2005, 236, 46, 12], [2140, 262, 60, 12]]
+    wave_SF:                             # SF wave: out of phase with the FF wave -> lenses between them
+      pts: [[-20, 455, 70, 12], [115, 417, 86, 12], [250, 455, 70, 12], [385, 493, 54, 12], [520, 455, 70, 12], [655, 417, 86, 12], [790, 455, 70, 12], [925, 493, 54, 12], [1060, 455, 70, 12], [1195, 417, 86, 12], [1330, 455, 70, 12], [1465, 493, 54, 12], [1600, 455, 70, 12], [1735, 417, 86, 12], [1870, 455, 70, 12], [2005, 493, 54, 12], [2140, 455, 70, 12]]
+    crown:
+      follow_skyline: true
+      pts: [[-20, 0, 80, 12], [2170, 0, 80, 12]]
+    post_SE:                             # SE end: S-post from the ground into the crown
+      pts: [[70, -12, 64, 12], [60, 150, 70, 12], [80, 330, 80, 12], [70, 520, 90, 12], [40, 640, 90, 12]]
+    portal_E:                            # entrance: two S-posts frame the door and rise into the SF wave
+      pts: [[262, -12, 58, 12], [262, 160, 60, 12], [285, 300, 64, 12], [300, 450, 70, 12]]
+    portal_W:
+      pts: [[596, -12, 58, 12], [590, 160, 60, 12], [570, 300, 64, 12], [555, 450, 70, 12]]
+    post_SW:                             # SW corner: post from the FF wave up into the corner peak
+      pts: [[960, 262, 70, 12], [975, 420, 90, 12], [965, 600, 90, 12]]
+    post_W:                              # west: short S-ties between the waves
+      pts: [[1430, 262, 50, 12], [1445, 360, 56, 12], [1430, 455, 50, 12]]
+    post_W2:
+      pts: [[1700, 262, 50, 12], [1690, 360, 56, 12], [1705, 455, 50, 12]]
+    north_sail:                          # north end: post from the ground into the crown
+      pts: [[2110, -12, 56, 12], [2110, 150, 64, 12], [2100, 330, 76, 12], [2090, 520, 90, 12], [2070, 640, 90, 12]]

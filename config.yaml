@@ -1,0 +1,68 @@
+# Prince Residence – model parameters
+# UNITS: model base unit = INCHES. Write lengths as feet-inches strings ("7'-0\"", "1'-6\"")
+# or plain numbers (inches). Rhino/SketchUp files are written in inches, displayed ft-in.
+
+project:
+  name: Proposed Residence for Mr. Prince
+  site: Plot No. 1129, Sector-15, Urban Estate, Faridabad
+  drawings: Atrey & Associates, Option 4, 09-10-26
+
+sheets:
+  GF: "Ground Floor.pdf"
+  FF: "First Floor.pdf"
+  SF: "Second Floor.pdf"
+
+plot:
+  width: "70'-0\""      # E-W (page Y axis)
+  depth: "130'-0\""     # N-S (page X axis); road/front on the south
+
+levels:                 # finished floor levels (agreed: rounded imperial)
+  GF: "0'-0\""
+  FF: "20'-0\""
+  SF: "35'-0\""
+  ROOF: "50'-0\""       # top of roof slab
+
+slab_thickness: "6\""
+parapet_height: "3'-3\""
+plinth: "0\""
+raised_platform: "1'-6\""        # LVL +1'-6" rooms on GF
+
+doors:                          # user: ALL door openings 8'-0" high
+  head_GF: "8'-0\""
+  head_upper: "8'-0\""
+  head_main_entrance: "8'-0\""
+windows:                        # user: sill 6", head 8'-0"
+  sill: "6\""
+  head: "8'-0\""
+  kitchen_sill: "3'-6\""          # assumed (above worktop) - see ASSUMPTIONS.md
+  kitchen_head: "8'-0\""
+  toilet_sill: "5'-0\""           # assumed (privacy) - see ASSUMPTIONS.md
+  toilet_head: "8'-0\""
+frame_width: "2\""
+glass_thickness: "0.375\""
+
+site:
+  boundary_wall_height: "6'-0\""
+  water_body_depth: "1'-0\""
+
+lift:
+  size: "7'-0\""
+  overrun: "5'-0\""
+
+stairs:
+  target_riser: "7\""            # riser count = round(floor-to-floor / target)
+  min_tread: "10\""              # measured on the walkline (curved stairs)
+  max_riser: "7.5\""
+  waist_slab: "6\""             # RCC waist slab under the SF -> roof straight flight (measured square to the pitch)
+
+# glazing that runs full height (sill 0, head = underside of slab above) – double-height spaces
+full_height_glazing_rooms: ["DRAWING ROOM", "DRAWING ROOM CUTOUT"]
+
+# doors in a full-height glass wall: the zone above the door head is a glazed transom (not a
+# solid header). GF-020 = entrance door into the double-height drawing room.
+glazed_transom_openings: ["GF-020"]
+
+tolerances:
+  scale_residual: "1\""
+  overlay: "1\""
+  core_alignment: "0.375\""

@@ -1,0 +1,14 @@
+{
+ "floor": "SF",
+ "cut_z": 468.0,
+ "n_pdf_pts": 6290,
+ "pdf_to_model_max": 1.316539892810925e-13,
+ "pdf_to_model_p99": 5.248536436856952e-14,
+ "model_to_pdf_max": 1.2985684201734784e-13,
+ "pdf_wall_edges_max": 1.4989351771418958e-13,
+ "area_pdf_sqft": 135.50271039720124,
+ "area_expected_sqft": 143.8586122924985,
+ "area_model_sqft": 143.85861229249846,
+ "n_sillwalls_in_cut": 4,
+ "pass": true
+}

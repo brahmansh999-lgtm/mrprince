@@ -1,0 +1,43 @@
+# Facade Option C - Corner cascade
+# Overlay on facade_params.yaml (Option A): only the keys below change; everything else
+# (plans, clearance rules, stand-off, decks, drive headroom, planters) is inherited.
+# Build:  set FACADE_OPTION=C  then run  facade_skin.py / facade_export.py / facade_render.py both / facade_checks.py front|left
+#
+# Design intent: one dominant sail at the SW corner (62'-0\", 18.9 m) - the street corner - with ribbons
+# fanning out of it and cascading down: on the front towards the SE end and the entrance, on the
+# west towards the north end. The ends of the house stay low and quiet; all the energy is at the corner.
+
+peaks:
+  front_right: "56'-0\""
+  front_left: "62'-0\""
+  west_north: "56'-0\""
+skin:
+  skyline: [[0, 610], [24, 672], [260, 600], [620, 640], [985, 744], [1350, 640], [1750, 600], [2070, 672], [2149, 560]]
+  cusps: [24, 985, 2070]
+  upper_shell: null
+  design_lenses: []
+  feature_lenses: []
+  bands:
+    _replace: true
+    corner_sail:                         # the dominant sail on the SW corner, peak down to the FF band
+      pts: [[985, 735, 120, 12], [985, 620, 210, 12], [990, 470, 220, 12], [985, 330, 170, 12], [980, 262, 120, 12]]
+    fan_front_1:                         # highest fan: corner peak -> SE end, lands on the ground at the SE
+      pts: [[960, 690, 90, 12], [760, 600, 96, 12], [520, 500, 96, 12], [300, 380, 92, 12], [140, 220, 84, 12],
+            [70, 90, 70, 12], [55, -12, 60, 12]]
+    fan_front_2:                         # middle fan: corner -> lands left of the entrance (portal leg)
+      pts: [[950, 560, 80, 12], [800, 440, 86, 12], [660, 300, 80, 12], [600, 150, 64, 12], [596, -12, 58, 12]]
+    fan_front_3:                         # low fan: the FF balcony line, corner -> SE end
+      pts: [[960, 262, 64, 12], [700, 262, 58, 12], [420, 266, 56, 12], [150, 262, 52, 12], [-20, 258, 48, 12]]
+    portal_E:                            # entrance right leg, rising into the high fan
+      pts: [[262, -12, 58, 12], [262, 160, 60, 12], [280, 300, 66, 12], [300, 380, 70, 12]]
+    fan_west_1:                          # west: corner peak -> long descent to the north end at SF/roof
+      pts: [[1010, 690, 90, 12], [1250, 600, 96, 12], [1550, 520, 90, 12], [1850, 470, 80, 12], [2149, 440, 70, 12]]
+    fan_west_2:                          # west: corner -> FF band
+      pts: [[1000, 560, 80, 12], [1150, 400, 84, 12], [1330, 290, 70, 12], [1500, 262, 56, 12], [2170, 262, 56, 12]]
+    crown:
+      follow_skyline: true
+      pts: [[-20, 0, 70, 12], [985, 0, 110, 12], [2170, 0, 70, 12]]
+    post_SE:                             # SE end post, ground to the low crown
+      pts: [[40, 250, 70, 12], [40, 450, 80, 12], [40, 620, 80, 12]]
+    north_sail:                          # north end post, ground to the crown
+      pts: [[2110, -12, 56, 12], [2110, 200, 64, 12], [2100, 440, 76, 12], [2080, 620, 90, 12]]

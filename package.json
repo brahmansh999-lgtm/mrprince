@@ -1,0 +1,12 @@
+{
+  "name": "prince-residence-viewer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prince Residence 3D model viewer (static site + installable PWA)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "preview": "node scripts/build-web.mjs && npx --yes serve dist"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,78 @@
+id,floor,type,width,height,sill,head,shape,rooms,external
+SF-001,SF,door,"2'-9""","8'-0""","0'-0""","8'-0""",straight,SHOWER,
+SF-002,SF,opening,"3'-0""","8'-0""","0'-0""","8'-0""",straight,,
+SF-003,SF,opening,"3'-0 1/4""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LIFT,
+SF-004,SF,opening,"3'-1 3/4""","8'-0""","0'-0""","8'-0""",straight,PDR,
+SF-005,SF,opening,"3'-5 5/8""","8'-0""","0'-0""","8'-0""",straight,PANTRY | LANDSCAPE,
+SF-006,SF,door,"6'-3 7/8""","8'-0""","0'-0""","8'-0""",straight,TERRACE | SERVANT RM | SERVANT RM,
+SF-007,SF,door,"6'-3 7/8""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM | SERVANT RM,
+SF-008,SF,opening,"16'-1 1/2""","8'-0""","0'-0""","8'-0""",straight,LIBRARY,
+SF-009,SF,opening,"20'-1 1/2""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LANDSCAPE | CUTOUT,
+SF-010,SF,opening,"2'-3""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM,
+SF-011,SF,opening,"7'-0 1/8""","8'-0""","0'-0""","8'-0""",straight,TERRACE | SERVANT RM,
+SF-012,SF,opening,"7'-0""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM | SERVANT RM,
+SF-013,SF,opening,"7'-0""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM | SERVANT RM,
+SF-014,SF,opening,"7'-0""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM,
+SF-015,SF,opening,"2'-3""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM,
+SF-016,SF,opening,"5'-6""","8'-0""","0'-0""","8'-0""",straight,SERVANT RM | SHOWER,
+SF-017,SF,door,"2'-9""","8'-0""","0'-0""","8'-0""",straight,SHOWER,
+SF-018,SF,opening,"5'-9""","8'-0""","0'-0""","8'-0""",straight,SHOWER,
+SF-019,SF,opening,"1'-5 7/8""","8'-0""","0'-0""","8'-0""",straight,,
+SF-020,SF,door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,PANTRY,
+SF-021,SF,door,"3'-6 1/8""","8'-0""","0'-0""","8'-0""",straight,GYM | PANTRY | CUTOUT LOBBY,
+SF-022,SF,opening,"5'-8 1/2""","8'-0""","0'-0""","8'-0""",straight,GYM | PANTRY | CUTOUT LOBBY | LANDSCAPE,
+SF-023,SF,door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LANDSCAPE,
+SF-024,SF,opening,"8'-6 1/8""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | PDR,
+SF-025,SF,door,"4'-0""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | PDR,
+SF-026,SF,glazed_door,"4'-0""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY,
+SF-027,SF,glazed_door,"3'-6""","8'-0""","0'-0""","8'-0""",straight,LIBRARY,
+SF-028,SF,glazed_door,"4'-1 1/4""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LIBRARY,
+SF-029,SF,glazed_door,"4'-5 5/8""","8'-0""","0'-0""","8'-0""",straight,GYM | CUTOUT LOBBY,
+SF-030,SF,glazed_door,"4'-1 1/8""","8'-0""","0'-0""","8'-0""",straight,GYM | CUTOUT LOBBY,
+SF-031,SF,glazed_door,"4'-3 7/8""","8'-0""","0'-0""","8'-0""",straight,TERRACE | GYM,
+SF-032,SF,window,"6'-0 1/2""","7'-6""","0'-6""","8'-0""",arc,CUTOUT LOBBY,True
+SF-033,SF,window_toilet,"10'-2 5/8""","3'-0""","5'-0""","8'-0""",arc,CUTOUT LOBBY | PDR,True
+SF-034,SF,window,"16'-7 5/8""","7'-6""","0'-6""","8'-0""",arc,CUTOUT LOBBY | LIBRARY,True
+SF-035,SF,window_toilet,"10'-4""","3'-0""","5'-0""","8'-0""",arc,CUTOUT LOBBY | PDR,True
+SF-036,SF,window,"6'-1 1/2""","7'-6""","0'-6""","8'-0""",arc,CUTOUT LOBBY,True
+SF-037,SF,window,"26'-0 7/8""","7'-6""","0'-6""","8'-0""",arc,LIBRARY,True
+SF-038,SF,window,"0'-11 1/4""","7'-6""","0'-6""","8'-0""",arc,CUTOUT LOBBY | LIBRARY,True
+SF-039,SF,window,"0'-10 3/8""","7'-6""","0'-6""","8'-0""",straight,CUTOUT LOBBY | LIBRARY,True
+SF-040,SF,sliding_door,"8'-3 1/2""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LIBRARY,True
+SF-041,SF,glass_partition,"8'-10""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LIBRARY,False
+SF-042,SF,window,"6'-0 5/8""","7'-6""","0'-6""","8'-0""",straight,CUTOUT LOBBY | LIBRARY,True
+SF-043,SF,glass_partition,"19'-10 1/2""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LANDSCAPE | CUTOUT,False
+SF-044,SF,glass_partition,"19'-7 1/2""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LANDSCAPE | CUTOUT,False
+SF-045,SF,glass_partition,"19'-10 1/2""","8'-0""","0'-0""","8'-0""",straight,CUTOUT LOBBY | LANDSCAPE | CUTOUT,False
+SF-046,SF,window,"7'-0""","7'-6""","0'-6""","8'-0""",straight,CUTOUT LOBBY | LANDSCAPE | CUTOUT,True
+SF-047,SF,window_toilet,"2'-7 5/8""","3'-0""","5'-0""","8'-0""",straight,PDR,True
+SF-048,SF,window_toilet,"2'-7 5/8""","3'-0""","5'-0""","8'-0""",straight,PDR,True
+SF-049,SF,glass_partition,"2'-7 5/8""","8'-0""","0'-0""","8'-0""",straight,PDR,False
+SF-050,SF,glass_partition,"8'-3 1/8""","8'-0""","0'-0""","8'-0""",straight,LIFT | PDR,False
+SF-051,SF,window,"16'-1 1/2""","7'-6""","0'-6""","8'-0""",straight,LIBRARY,True
+SF-052,SF,window,"16'-1 1/2""","7'-6""","0'-6""","8'-0""",straight,LIBRARY,True
+SF-053,SF,window,"6'-0 5/8""","7'-6""","0'-6""","8'-0""",straight,CUTOUT LOBBY | LIBRARY,True
+SF-054,SF,glass_partition,"0'-5 1/2""","8'-0""","0'-0""","8'-0""",straight,GYM | CUTOUT LOBBY,False
+SF-055,SF,glass_partition,"13'-9 1/4""","8'-0""","0'-0""","8'-0""",straight,GYM | CUTOUT LOBBY,False
+SF-056,SF,glass_partition,"13'-9 1/4""","8'-0""","0'-0""","8'-0""",straight,GYM | CUTOUT LOBBY,False
+SF-057,SF,glass_partition,"3'-5 5/8""","8'-0""","0'-0""","8'-0""",straight,PANTRY | LANDSCAPE,False
+SF-058,SF,glass_partition,"3'-5 5/8""","8'-0""","0'-0""","8'-0""",straight,PANTRY | LANDSCAPE,False
+SF-059,SF,window,"3'-0""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-060,SF,window,"16'-1 1/2""","7'-6""","0'-6""","8'-0""",straight,LIBRARY,True
+SF-061,SF,glass_partition,"18'-9 1/4""","8'-0""","0'-0""","8'-0""",straight,TERRACE | GYM,False
+SF-062,SF,glass_partition,"18'-9 1/4""","8'-0""","0'-0""","8'-0""",straight,TERRACE | GYM,False
+SF-063,SF,glass_partition,"0'-5 1/2""","8'-0""","0'-0""","8'-0""",straight,GYM | CUTOUT LOBBY,False
+SF-064,SF,window,"11'-3""","7'-6""","0'-6""","8'-0""",straight,TERRACE | GYM,True
+SF-065,SF,glass_partition,"0'-5 1/2""","8'-0""","0'-0""","8'-0""",straight,TERRACE | GYM,False
+SF-066,SF,window,"11'-3""","7'-6""","0'-6""","8'-0""",straight,TERRACE | GYM,True
+SF-067,SF,glass_partition,"3'-5 5/8""","8'-0""","0'-0""","8'-0""",straight,PANTRY | LANDSCAPE,False
+SF-068,SF,window,"2'-11 3/4""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-069,SF,window,"2'-11 3/4""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-070,SF,window,"3'-0""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-071,SF,window,"3'-0""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-072,SF,window,"2'-11 3/4""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-073,SF,window,"3'-0 7/8""","7'-6""","0'-6""","8'-0""",straight,SERVANT RM,True
+SF-074,SF,window,"3'-0 3/4""","7'-6""","0'-6""","8'-0""",straight,TERRACE | SERVANT RM,True
+SF-075,SF,window,"5'-11 3/4""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-076,SF,window,"5'-11 3/4""","7'-6""","0'-6""","8'-0""",straight,,True
+SF-077,SF,window,"5'-11 3/4""","7'-6""","0'-6""","8'-0""",straight,,True

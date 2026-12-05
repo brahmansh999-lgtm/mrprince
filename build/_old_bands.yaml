@@ -1,0 +1,17 @@
+  bands:
+    ff_band:                             # FF slab edge / balcony guard, right round both faces
+      pts: [[-20, 250, 30, 8], [150, 258, 46, 12], [520, 258, 48, 12], [900, 262, 44, 12],
+            [1150, 248, 26, 10], [1420, 236, 6, 8], [1950, 236, 6, 8], [2170, 242, 18, 8]]
+    sf_band:                             # front: long diagonal rising from the right sail to the left peak; west: SF edge
+      pts: [[-20, 400, 48, 10], [150, 404, 60, 12], [450, 432, 64, 12], [750, 478, 60, 12],
+            [930, 515, 54, 12], [1100, 492, 46, 10], [1250, 440, 38, 10],
+            [1440, 411, 12, 8], [1790, 411, 12, 8], [1960, 432, 30, 10], [2170, 442, 40, 10]]
+    crown:                               # skyline ribbon (z = drop below the skyline)
+      follow_skyline: true
+      pts: [[-20, 0, 26, 10], [300, 0, 40, 14], [930, 0, 30, 12], [1500, 0, 40, 14], [2170, 0, 28, 10]]
+    portal_W:                            # entrance portal, left leg: rises to the diagonal (double height)
+      pts: [[424, -12, 40, 14], [421, 110, 36, 14], [432, 260, 40, 14], [470, 380, 46, 14], [520, 440, 50, 14]]
+    portal_E:                            # entrance arch, right leg
+      pts: [[294, -12, 40, 14], [296, 110, 36, 14], [290, 260, 40, 14], [270, 340, 46, 14], [230, 410, 50, 14]]
+    sweep_W:                             # west: diagonal sweep from the FF band up to the SF band
+      pts: [[1170, 252, 10, 8], [1300, 300, 34, 12], [1480, 370, 40, 12], [1700, 410, 14, 10]]

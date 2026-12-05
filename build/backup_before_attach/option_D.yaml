@@ -1,0 +1,53 @@
+# Facade Option D - Veil
+# Overlay on facade_params.yaml (Option A): only the keys below change; everything else
+# (plans, clearance rules, stand-off, decks, drive headroom, planters) is inherited.
+# Build:  set FACADE_OPTION=D  then run  facade_skin.py / facade_export.py / facade_render.py both / facade_checks.py front|left
+#
+# Design intent: a calmer, more private skin. Above the FF balcony line both faces are one continuous stone
+# veil perforated by two staggered rows of pointed lenses (the brief's lens recesses, repeated as a
+# rhythm); below it the house is open behind a few sculpted legs at the entrance and the corners.
+# Thinner rims, lower flare: it reads as one quiet, carved screen rather than separate gestures.
+
+peaks:
+  front_right: "57'-0\""
+  front_left: "57'-6\""
+  west_north: "56'-0\""
+skin:
+  skyline: [[0, 620], [24, 684], [300, 630], [600, 650], [930, 690], [1300, 640], [1700, 630], [2070, 672], [2149, 560]]
+  cusps: [24, 930, 2070]
+  upper_shell: {s: -100, z: "21'-6\""}  # both faces: solid veil above the FF balcony line
+  rim_depth: "0'-4\""
+  rim_width: "1'-0\""
+  flare: "0'-9\""
+  feature_lenses: []
+  design_lenses:                 # two staggered rows of pointed lenses, alternating tilt
+    - [175, 405, 288, 412, -5, 1.6]
+    - [445, 675, 288, 412, 5, 1.6]
+    - [715, 945, 288, 412, -5, 1.6]
+    - [985, 1215, 288, 412, 5, 1.6]
+    - [1255, 1485, 288, 412, -5, 1.6]
+    - [1525, 1755, 288, 412, 5, 1.6]
+    - [1795, 2025, 288, 412, -5, 1.6]
+    - [40, 290, 440, 566, -5, 1.6]
+    - [330, 580, 440, 566, 5, 1.6]
+    - [620, 870, 440, 566, -5, 1.6]
+    - [1200, 1450, 440, 566, -5, 1.6]
+    - [1490, 1740, 440, 566, 5, 1.6]
+    - [1780, 2030, 440, 566, -5, 1.6]
+  bands:
+    _replace: true
+    ff_band:                             # thick bottom edge of the veil = the FF balcony line
+      pts: [[-20, 262, 56, 12], [2170, 262, 56, 12]]
+    crown:
+      follow_skyline: true
+      pts: [[-20, 0, 60, 12], [2170, 0, 60, 12]]
+    leg_SE:                              # sculpted legs below the veil: SE end
+      pts: [[70, -12, 60, 12], [60, 120, 64, 12], [80, 262, 80, 12]]
+    portal_E:                            # entrance pair
+      pts: [[262, -12, 56, 12], [265, 120, 60, 12], [290, 262, 80, 12]]
+    portal_W:
+      pts: [[596, -12, 56, 12], [592, 120, 60, 12], [570, 262, 80, 12]]
+    leg_SW:                              # SW corner: post from the FF line into the veil (drive below)
+      pts: [[985, 262, 90, 12], [985, 400, 110, 12], [985, 560, 110, 12]]
+    north_leg:
+      pts: [[2110, -12, 56, 12], [2110, 120, 60, 12], [2100, 262, 76, 12]]
