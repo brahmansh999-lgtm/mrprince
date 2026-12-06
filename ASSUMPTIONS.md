@@ -54,6 +54,11 @@ Every value below is a named input in `config.yaml` unless marked *(code)*. Chan
 - **SF slab:** FF outline ∪ SF outline, minus the SF voids (main-stair well, courtyard), the lift and the spiral-stair well. The SF terraces are therefore the roof of the FF.
 - **Roof slab:** SF outline minus the courtyard and lift, plus a 3'-6" landing at the top of the SF → roof stair.
 - **Voids:** found by flood-filling from each `CUTOUT` / `OPEN TO SKY` label inside the drawn walls, glass and edge lines. The courtyard stays open to the sky through all levels.
+- **Cutouts have no slab (06-12-26 review):** every `CUTOUT` / `OPEN TO SKY` region on the FF and SF sheets is a void through the full slab, with no floor finish. Checked by overlaying the slabs on each PDF:
+  - FF: drawing-room drum, the west cutout between the study and the drum (now including the wedge over the GF puja room), the stair cutout, and the open-to-sky courtyard.
+  - SF: the stair cutout and the courtyard.
+- **Gaps that are not openings (config `not_openings`):** FF-016, the 9" gap between the wall stub and the drum inside the west cutout. It was read as a doorway, which built a header across the void and stopped the void fill (slab was left over the puja room).
+- **Duplicate glass lines (config `duplicate_openings`):** FF-043 / FF-045 are the outer lines of one FF glass screen, FF-044, between the drum and the west cutout. FF-044 is modelled once, full height (`full_height_openings`), on top of the GF drawing-room / puja wall.
 - **Parapets:** 4½" × 3'-3" on every slab edge that is open to the outside (FF and SF terraces, roof).
 
 ## 5. Stairs

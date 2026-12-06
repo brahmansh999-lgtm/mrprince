@@ -1,22 +1,22 @@
 {
- "built": "06 Dec 2026 07:58",
+ "built": "06 Dec 2026 08:18",
  "downloads": [
   {
    "label": "Rhino model (.3dm, inches, layered)",
    "href": "../out/Prince_Residence.3dm",
-   "size": "3.6 MB",
+   "size": "3.4 MB",
    "for": "design team, engineers & consultants"
   },
   {
    "label": "glTF model (.glb, metres)",
    "href": "../out/Prince_Residence.glb",
-   "size": "1.9 MB",
+   "size": "1.8 MB",
    "for": "web / AR / other 3D tools"
   },
   {
    "label": "Check reports (.zip)",
    "href": "../out/Prince_Residence_checks.zip",
-   "size": "14.2 MB",
+   "size": "14.3 MB",
    "for": "QA: overlays, room audit, openings schedule"
   },
   {

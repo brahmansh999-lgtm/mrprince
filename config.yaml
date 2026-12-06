@@ -67,6 +67,17 @@ full_height_glazing_rooms: ["DRAWING ROOM", "DRAWING ROOM CUTOUT"]
 continuous_glazing_openings: ["GF-029", "GF-030", "GF-034", "FF-026", "FF-027", "GF-032", "FF-028"]
 glass_slab_setback: "3\""        # FF slab edge stops this far inside the glass line
 
+# gaps the plan reader takes for an opening but that are not one (no header, frame or glass is
+# built, and the slab void floods through them). FF-016: the 9" gap between the wall stub and the
+# drum inside the FF drawing-room CUTOUT (First Floor.pdf) - open void, not a doorway.
+not_openings: ["FF-016"]
+# extra lines of one opening read as openings of their own: dropped (no flood-through).
+# FF-043 / FF-045: outer lines of the FF glass screen FF-044 between the drum and the west cutout.
+duplicate_openings: ["FF-043", "FF-045"]
+# single openings that run full height (sill 0, head = underside of slab above)
+# FF-044: FF glass screen over the GF drawing-room / puja wall, between two double-height voids
+full_height_openings: ["FF-044"]
+
 # doors in a full-height glass wall: the zone above the door head is a glazed transom (not a
 # solid header). GF-020 = entrance door into the double-height drawing room.
 glazed_transom_openings: ["GF-020"]

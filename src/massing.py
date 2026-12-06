@@ -29,7 +29,7 @@ COURTYARD_RAW = (967, 806)          # OPEN TO SKY label (FF sheet) – same poin
 SPIRAL_CLEAR = 2.0                  # clearance around the spiral stair well
 
 
-def floor_regions(F, xf):
+def floor_regions(F, xf, clear=()):
     """Envelope + voids for one sheet, in model inches (cached)."""
     cache = BUILD / f"{F}_regions.json"
     if cache.exists():
@@ -38,7 +38,7 @@ def floor_regions(F, xf):
         return mk(d["foot"]), mk(d["voids"]), d["log"]
     res = extract(F)
     foot, _, _ = envelope(res)
-    V, log = voids_flood(res, foot)
+    V, log = voids_flood(res, foot, clear=clear)
     footm, Vm = xf.geom(foot), xf.geom(V) if not V.is_empty else Polygon()
     cache.write_text(json.dumps(dict(foot=[ring_list(P) for P in polys_of(footm)],
                                      voids=[ring_list(P) for P in polys_of(Vm)], log=log)))
@@ -101,7 +101,10 @@ def main():
     xf = XF(gp["xform"]["x0"], gp["xform"]["y0"], *gp["scale_ptft"])
     foot, V, log = {}, {}, {}
     for F in ("GF", "FF", "SF"):
-        foot[F], V[F], log[F] = floor_regions(F, xf)
+        # gaps in config `not_openings` (model inches) -> raw sheet points, cleared for the flood
+        raw = lambda q: ((q[1] / xf.sy) + xf.x0, (q[0] / xf.sx) + xf.y0)
+        clear = [Polygon([raw(q) for q in o["poly"]["outer"]]) for o in plans[F].get("not_openings", [])]
+        foot[F], V[F], log[F] = floor_regions(F, xf, clear)
         foot[F] = building_outline(plans[F])
     meta = json.loads((BUILD / "stairs_meta.json").read_text())
     court_pt = Point(xf.p(COURTYARD_RAW))

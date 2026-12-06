@@ -126,7 +126,7 @@ def voids(res, foot):
     return V.intersection(foot)
 
 
-def flood_region(res, seed, extra=(), ppt=3.0, seal=1.2, max_sqft=2500):
+def flood_region(res, seed, extra=(), ppt=3.0, seal=1.2, max_sqft=2500, clear=()):
     """Raster flood fill from `seed` (raw pt) bounded by walls, glass, openings and all
     non-diagonal architectural lines (thickened by `seal` pt). Returns polygon or None."""
     import numpy as np
@@ -149,6 +149,8 @@ def flood_region(res, seed, extra=(), ppt=3.0, seal=1.2, max_sqft=2500):
         ax.add_patch(patch_from_polygon(P, facecolor="k", edgecolor="k", lw=lw))
     for l in extra:
         ax.plot(*l.xy, color="k", lw=lw)
+    for P in clear:      # gaps that are not openings: open them back up (no seal line either)
+        ax.add_patch(patch_from_polygon(P.buffer(seal), facecolor="w", edgecolor="w", lw=0))
     fig.canvas.draw()
     img = np.asarray(fig.canvas.buffer_rgba())[:, :, 0] < 128
     free = ~img
@@ -180,7 +182,7 @@ def flood_region(res, seed, extra=(), ppt=3.0, seal=1.2, max_sqft=2500):
     return unary_union(polys).simplify(0.3) if polys else None
 
 
-def voids_flood(res, foot):
+def voids_flood(res, foot, clear=()):
     from walls import edge_lines
     lines = []
     for e in edge_lines(res["sheet"]):
@@ -197,7 +199,7 @@ def voids_flood(res, foot):
     for t in T:
         if any(o.contains(Point(t["cx"], t["cy"])) for o in out):
             continue
-        v = flood_region(res, (t["cx"], t["cy"]), lines)
+        v = flood_region(res, (t["cx"], t["cy"]), lines, clear=clear)
         log.append((t["text"], (round(t["cx"]), round(t["cy"])), getattr(flood_region, "why", "") if v is None else round(v.area / 131.2, 1)))
         if v is not None:
             out.append(v)

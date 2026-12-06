@@ -51,7 +51,7 @@ Flags are expected where a label describes a part of an irregular / curved / ope
 | Floor | PDF door swings | Model door leaves | PDF glass pieces | Model glazed openings | PDF wall gaps | Model openings | Openings without solids |
 |---|---|---|---|---|---|---|---|
 | GF | 23 | 19 | 49 | 49 | 14 | 77 | none |
-| FF | 23 | 13 | 65 | 65 | 17 | 90 | none |
+| FF | 23 | 13 | 65 | 63 | 17 | 87 | none |
 | SF | 15 | 14 | 46 | 46 | 26 | 77 | none |
 
 Door swings that fall in a glazed opening become glazed doors; a swing can share a gap with a fixed pane, so the two door columns need not match one-to-one. Full schedule: `openings_<F>.csv`.
@@ -61,7 +61,8 @@ Door swings that fall in a glazed opening become glazed doors; a swing can share
 | Slab | Level | Expected top | Model top | Thickness | Area (sq ft) | Result |
 |---|---|---|---|---|---|---|
 | GF_SLAB | GF | 0'-0" | 0'-0" | 0'-6" | 5527.4 | OK |
-| FF_SLAB | FF | 20'-0" | 20'-0" | 0'-6" | 3876.8 | OK |
+| FF_SLAB | FF | 20'-0" | 20'-0" | 0'-6" | 3777.7 | OK |
+| FF_SLAB_2 | FF | 20'-0" | 20'-0" | 0'-6" | 3777.7 | OK |
 | SF_SLAB | SF | 35'-0" | 35'-0" | 0'-6" | 5042.9 | OK |
 | ROOF_SLAB | ROOF | 50'-0" | 50'-0" | 0'-6" | 2802.6 | OK |
 | ROOF_SLAB_2 | ROOF | 50'-0" | 50'-0" | 0'-6" | 2802.6 | OK |
@@ -78,9 +79,9 @@ Door swings that fall in a glazed opening become glazed doors; a swing can share
 
 ## 7. Rhino file readback (rhino3dm)
 
-- objects: 1555
+- objects: 1535
 - invalid: 0
 - not_closed: 0
 - layers: 37
-- groups: 39
+- groups: 35
 - units: UnitSystem.Inches

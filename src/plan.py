@@ -226,8 +226,14 @@ def build_plan(floor, scale=None, origin=None):
     for r in rooms:
         if r["name"].startswith("LIFT"):
             lift = r["poly"]["outer"]
+    # config `not_openings`: gaps that are not openings (e.g. inside a slab cutout). Kept aside
+    # (IDs of the rest unchanged) so massing can let the slab void flood through them.
+    skip = set(CFG.get("not_openings", []))
+    not_openings = [o for o in openings if o["id"] in skip]
+    dup = set(CFG.get("duplicate_openings", []))
+    openings = [o for o in openings if o["id"] not in skip | dup]
     out = dict(floor=floor, xform=xf.as_dict(), scale_ptft=scale, plot=plot, walls=walls,
-               openings=openings, rooms=rooms, lift=lift,
+               openings=openings, not_openings=not_openings, rooms=rooms, lift=lift,
                footprint=[ring_list(xf.geom(P)) for P in polys_of(footprint)])
     return out, res, xf
 

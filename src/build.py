@@ -117,7 +117,7 @@ def full_height_ids():
             P = Polygon(o["poly"]["outer"])
             if o["type"].startswith("window") and P.intersection(U).area > 0.5 * P.area:
                 ids.add(o["id"])
-    return ids | continuous_ids()
+    return ids | continuous_ids() | set(CFG.get("full_height_openings", []))
 
 
 def continuous_ids():
@@ -197,6 +197,8 @@ def build_floor(plan):
 
     # rooms: floor finish surfaces + raised platforms
     for r in plan["rooms"]:
+        if F != "GF" and any(k in r["name"].upper() for k in ("CUTOUT", "OPEN TO")):
+            continue        # slab cutouts / open to sky: no floor (the void is double height)
         nm = f"{F}_" + "_".join(r["name"].replace(".", "").split())
         lvl = r["level"]
         if lvl > 0:

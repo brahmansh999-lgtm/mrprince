@@ -2,13 +2,13 @@
  "floor": "FF",
  "cut_z": 288.0,
  "n_pdf_pts": 11226,
- "pdf_to_model_max": 1.96714342930855e-13,
- "pdf_to_model_p99": 2.872488634469846e-14,
- "model_to_pdf_max": 1.7393991329370056e-13,
+ "pdf_to_model_max": 1.7258100772109274e-13,
+ "pdf_to_model_p99": 3.0484504594818133e-14,
+ "model_to_pdf_max": 1.775246648062509e-13,
  "pdf_wall_edges_max": 1.3561399046784472e-13,
  "area_pdf_sqft": 225.87529950851786,
  "area_expected_sqft": 235.2581437184067,
- "area_model_sqft": 235.25814371840676,
+ "area_model_sqft": 235.2581437184067,
  "n_sillwalls_in_cut": 19,
  "pass": true
 }
