@@ -73,14 +73,19 @@ glass_slab_setback: "3\""        # FF slab edge stops this far inside the glass 
 not_openings: ["FF-016"]
 # extra lines of one opening read as openings of their own: dropped (no flood-through).
 # FF-043 / FF-045: outer lines of the FF glass screen FF-044 between the drum and the west cutout.
-duplicate_openings: ["FF-043", "FF-045"]
+# SF-032 / SF-039: second readings of the SF lobby strip windows SF-036 / SF-038.
+duplicate_openings: ["FF-043", "FF-045", "SF-032", "SF-039"]
 # single openings that run full height (sill 0, head = underside of slab above)
 # FF-044: FF glass screen over the GF drawing-room / puja wall, between two double-height voids
-full_height_openings: ["FF-044"]
+# SF-034 / SF-036 / SF-038: curved SF lobby wall behind the drum terrace - architect's mark-up
+#   06-12-26 ("I" = full height, "G" = glazing): full-height glass, SF floor to the roof slab.
+#   The PDR toilet windows on the same wall (SF-033 / SF-035) keep their 5'-0" privacy sill.
+full_height_openings: ["FF-044", "SF-034", "SF-036", "SF-038"]
 
 # doors in a full-height glass wall: the zone above the door head is a glazed transom (not a
 # solid header). GF-020 = entrance door into the double-height drawing room.
-glazed_transom_openings: ["GF-020"]
+# SF-026 = glazed door in the full-height glazed SF lobby wall behind the drum terrace.
+glazed_transom_openings: ["GF-020", "SF-026"]
 
 tolerances:
   scale_residual: "1\""

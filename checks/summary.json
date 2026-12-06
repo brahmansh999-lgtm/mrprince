@@ -213,16 +213,16 @@
    "pdf_door_swings": 15,
    "model_doors": 14,
    "pdf_glass_pieces": 46,
-   "model_glazed_openings": 46,
+   "model_glazed_openings": 44,
    "pdf_wall_gaps": 26,
-   "model_openings_total": 77,
+   "model_openings_total": 75,
    "openings_without_solids": [],
    "by_type": {
     "door": 8,
     "opening": 17,
     "glazed_door": 6,
-    "window": 25,
     "window_toilet": 4,
+    "window": 23,
     "sliding_door": 1,
     "glass_partition": 16
    }
@@ -285,7 +285,7 @@
   }
  ],
  "readback": {
-  "objects": 1535,
+  "objects": 1519,
   "invalid": 0,
   "not_closed": 0,
   "layers": 37,
@@ -312,7 +312,7 @@
    "risers": 26,
    "riser": 6.923076923076923,
    "treads": 25,
-   "tread_walkline": 12.110881127651663,
+   "tread_walkline": 12.110881127651664,
    "sweep_drawn_deg": 165.1472843061416,
    "sweep_used_deg": 165.1472843061416,
    "width": 41.98987145459936,
@@ -325,12 +325,12 @@
    "risers": 34,
    "riser": 7.0588235294117645,
    "treads": 33,
-   "tread_walkline": 10.103867437208095,
+   "tread_walkline": 10.103867437208338,
    "sweep_drawn_deg": NaN,
    "sweep_used_deg": 989.9999999999999,
-   "width": 30.593930727445816,
+   "width": 30.59393072744674,
    "r_in": 4.0,
-   "r_out": 34.593930727445816
+   "r_out": 34.59393072744674
   },
   {
    "stair": "Rear spiral stair FF->SF",
@@ -338,12 +338,12 @@
    "risers": 26,
    "riser": 6.923076923076923,
    "treads": 25,
-   "tread_walkline": 10.103867437208095,
+   "tread_walkline": 10.103867437208338,
    "sweep_drawn_deg": NaN,
    "sweep_used_deg": 750.0,
-   "width": 30.593930727445816,
+   "width": 30.59393072744674,
    "r_in": 4.0,
-   "r_out": 34.593930727445816
+   "r_out": 34.59393072744674
   },
   {
    "stair": "SF straight stair to roof",

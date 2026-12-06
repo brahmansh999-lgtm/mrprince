@@ -52,7 +52,7 @@ Flags are expected where a label describes a part of an irregular / curved / ope
 |---|---|---|---|---|---|---|---|
 | GF | 23 | 19 | 49 | 49 | 14 | 77 | none |
 | FF | 23 | 13 | 65 | 63 | 17 | 87 | none |
-| SF | 15 | 14 | 46 | 46 | 26 | 77 | none |
+| SF | 15 | 14 | 46 | 44 | 26 | 75 | none |
 
 Door swings that fall in a glazed opening become glazed doors; a swing can share a gap with a fixed pane, so the two door columns need not match one-to-one. Full schedule: `openings_<F>.csv`.
 
@@ -79,7 +79,7 @@ Door swings that fall in a glazed opening become glazed doors; a swing can share
 
 ## 7. Rhino file readback (rhino3dm)
 
-- objects: 1535
+- objects: 1519
 - invalid: 0
 - not_closed: 0
 - layers: 37
