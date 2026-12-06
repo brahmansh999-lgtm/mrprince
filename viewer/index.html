@@ -83,6 +83,8 @@
     <button id="optB">B</button>
     <button id="optC">C</button>
     <button id="optD">D</button>
+    <button id="optE">E</button>
+    <button id="optF">F</button>
   </div>
   <div class="sub" id="optNote" style="margin-top:6px">Base model from the plans</div>
 
@@ -532,12 +534,14 @@ new GLTFLoader().load("../out/Prince_Residence.glb", g => {
 }, xhr => { document.getElementById("loading").textContent = `Loading model… ${Math.round(100 * xhr.loaded / (xhr.total || 2.2e6))}%`; },
    err => { document.getElementById("loading").textContent = "Could not load ../out/Prince_Residence.glb – run  python run.py  first, and serve the project folder (python serve.py)."; console.error(err); });
 
-// ---------- facade options (Base / A-D); each facade GLB is a viewer asset built by the facade pipeline
+// ---------- facade options (Base / A-F); each facade GLB is a viewer asset built by the facade pipeline
 const OPTS = {
   A: "Option A - Sails: C-sail, long diagonal, double-height portal; west ovals",
   B: "Option B - Waves: two long out-of-phase stone waves round both faces",
   C: "Option C - Corner cascade: one dominant SW sail, ribbons fanning down from it",
   D: "Option D - Veil: carved stone screen with staggered lens rhythm above FF",
+  E: "Option E - Cascade wrap: C's diagonals carry on over the SF terrace and wrap the SF walls",
+  F: "Option F - Wave wrap: B's waves, the upper wave a belt on the SF walls, ties wrap over the terrace",
 };
 const facades = {}, loading = {};
 let facade = null;                                   // the facade currently shown (used by picking)

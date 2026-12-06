@@ -1,0 +1,57 @@
+# Facade Option E - Cascade wrap (after Option C)
+# Overlay on facade_params.yaml (Option A): only the keys below change.
+# Build:  set FACADE_OPTION=E  then run  facade_skin.py / facade_export.py / facade_checks.py front|left
+#
+# FRONT ONLY (architect 06-12-26): south face only, nothing on the west side; no shell on the terraces
+# or slabs - the ribbons stop at the SF floor line on the FF face and carry on on the SF walls.
+# Design intent: the shell is not a screen standing at the FF balcony line. Diagonal ribbons, as in
+# the Option C cascade, rise from the FF band up the FF face to the SF floor line, then carry on,
+# lined up, on the actual SF walls behind (the SE block, the curved lobby glass behind the drum) into a
+# crown on the SF parapet - so the house itself is wrapped, not screened.
+# Elevation coordinates: s along the FF line from the SE end (0) round the SW drum (~985) to the NW end
+# (2149; front ends at the SW corner, s ~1000); z above GF. SF floor +35'-0" (420), roof +50'-0" (600).
+# SF walls on the front: behind s 40-380 (SE block) and 480-980 (curved lobby glass).
+
+peaks:
+  front_right: "54'-0\""
+  front_left: "55'-0\""
+  west_north: "55'-0\""
+skin:
+  min_piece_cuft: 30               # wrap: short crown / belt pieces on the SF walls are real parts, keep them
+  wrap:
+    x_min: 330                    # SF walls west of X 27'-6" (the west end of the lobby curve) face the side: left bare
+    reach: "56'-0\""              # deepest SF wall the wrap reaches (lobby glass behind the drum ~52')
+    ff_cap: "0\""                 # FF-face skin stops at the SF floor line (no stubs over the parapet)
+    cap_round: "8\""              # rounded top there
+  skyline: [[0, 644], [40, 648], [380, 650], [640, 704], [960, 652], [1420, 648], [1760, 664], [2070, 660], [2149, 560]]
+  cusps: [2070]
+  upper_shell: null
+  design_lenses: []
+  feature_lenses: []
+  planters: {_replace: true}
+  bands:
+    _replace: true
+    ff_band:                              # FF balcony band, the datum every ribbon springs from
+      pts: [[-20, 262, 54, 12], [400, 262, 58, 12], [985, 262, 64, 12], [1040, 262, 40, 12]]
+    fan_SE_1:                             # SE block: diagonals climb the FF face to the terrace parapet, then carry on up the SF block wall
+      pts: [[430, 262, 60, 12], [340, 360, 64, 12], [270, 440, 70, 12], [180, 540, 74, 12], [90, 650, 80, 12]]
+    fan_SE_2:
+      pts: [[250, 262, 54, 12], [185, 350, 58, 12], [130, 430, 62, 12], [80, 520, 64, 12], [55, 620, 66, 12]]
+    fan_drum_1:                           # drum: from the SW corner up the drum face, then on up the lobby glass
+      pts: [[985, 262, 72, 12], [905, 360, 80, 12], [830, 440, 86, 12], [730, 545, 90, 12], [640, 660, 92, 12]]
+    fan_drum_2:
+      pts: [[880, 262, 56, 12], [790, 350, 62, 12], [700, 440, 66, 12], [610, 540, 70, 12], [540, 640, 70, 12]]
+    crown_SE:                             # crown on the SF parapet of the SE block
+      follow_skyline: true
+      pts: [[40, 0, 70, 12], [380, 0, 70, 12]]
+    crown_drum:                           # crown on top of the curved lobby wall
+      follow_skyline: true
+      pts: [[500, 0, 70, 12], [960, 0, 80, 12]]
+    portal_E:                             # entrance legs: ground to the FF band
+      pts: [[262, -12, 58, 12], [262, 140, 60, 12], [262, 262, 60, 12]]
+    portal_W:
+      pts: [[596, -12, 58, 12], [596, 140, 60, 12], [596, 262, 60, 12]]
+    post_SE:
+      pts: [[40, -12, 60, 12], [40, 140, 62, 12], [40, 262, 62, 12]]
+    corner_leg:                           # SW corner: the sail of C becomes a leg from the ground into the band
+      pts: [[985, -12, 0, 12], [985, 60, 50, 12], [985, 180, 90, 12], [985, 262, 110, 12]]

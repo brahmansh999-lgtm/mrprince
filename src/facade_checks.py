@@ -15,6 +15,7 @@
     python facade_checks.py front
 """
 import csv, json, math, sys
+from pathlib import Path
 
 import numpy as np
 from shapely.geometry import Point, Polygon
@@ -239,7 +240,10 @@ def main(side="front"):
     md += ["", f"Naked-edge (open) parts: **{open_parts}**. Every part is a manifold3d solid (closed, oriented, no self-intersections).", ""]
     (OPT_CHECKS / f"FACADE_CHECKS_{side}.md").write_text("\n".join(md), encoding="utf-8")
     from facade_render import openings_overlay
-    openings_overlay(rows, side)
+    try:
+        openings_overlay(rows, side)
+    except FileNotFoundError as e:                   # no ortho render yet (facade_render.py needs OpenGL)
+        print(f"  (no openings overlay: {Path(e.filename).name} not rendered - run facade_render.py {side})")
     print(f"{side}: {len(rows)} openings, BLOCKED {nb}, SCREENED {ns}; open parts {open_parts}")
     for r in rows:
         if r["status"] != "CLEAR":

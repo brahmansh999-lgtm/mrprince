@@ -98,6 +98,20 @@ Feedback: the shell "protrudes out weirdly" - it read as a separate cage standin
 Backups of the stage-1c params: `build/backup_before_attach/`.
 | D6 | **Base model change (asked for by the user):** entrance door GF-020 gets a glazed transom (8'-0" to 19'-6") in place of the solid header strip | The door sits in the double-height drawing-room glass wall (GF-029); the solid 4'-0" header read as a stray wall. This is set by `config.yaml -> glazed_transom_openings`, built in `src/build.py`. Backups are in `build/backup_before_transom/`. |
 
+## Stage 2 - Options E and F: the shell wraps the actual SF walls (front only, 06-12-26)
+
+Brief: two more options, after B and C. The FF shell should carry on and wrap the real SF walls, not
+fill the facade like a flat screen. It covers the front (south) face only, with nothing on the west side.
+There is no shell on the terraces or slabs.
+
+| # | Rule | Parameter |
+|---|---|---|
+| W1 | **Two skins on real walls.** On the FF line the skin stops at the SF floor line, with an 8" rounded top. Above that it lies on the actual SF walls (SF walls + glazing + enclosed rooms, closed; terraces excluded), from the SF floor up to the skyline. Nothing lies on a terrace, slab or parapet. | `skin.wrap.ff_cap`, `cap_round` |
+| W2 | **Lined up as seen from the street.** On an SF wall a ribbon takes the elevation coordinate of the FF line straight in front of it (same plan X). Each SF part therefore sits directly above its FF ribbon in the front view, and the bands read as one wrap over the stepped house. | `skin.wrap.front_s_max` |
+| W3 | **Front only.** An SF wall carries the shell only if all of these hold: it faces the street (outward normal within ~70 deg of south), it stands behind a front terrace, it is within 56'-0" of the front line, and it is east of X 27'-6". West of that, the west end of the lobby curve faces the side and stays bare. Bands stop at the SW corner (s ~1000). | `skin.wrap.facing`, `reach`, `x_min` |
+| W4 | E = **Cascade wrap** (after C). Diagonal ribbons rise from the FF band and carry on up the SE block and the curved lobby glass into a crown on the SF parapet. F = **Wave wrap** (after B). The FF wave stays; the upper wave becomes a belt on the SF walls; S-ties climb from the FF wave through the belt into the crown. | `options/option_E.yaml`, `option_F.yaml` |
+| W5 | As in Stage 1f, the shell is kept whole and clear zones are only reported. Ribbons on the SF lobby glass show as BLOCKED / SCREENED in `checks/option_E|F/FACADE_CHECKS_*.md`. The openings overlay PNGs need `facade_render.py` (OpenGL) and are not generated in this environment. | |
+
 ## Stage 1f - full facade coverage restored (all options A-D, 06-12-26 review)
 
 Review comment: after Stage 1e the shell "doesn't cover the full facade". The trim removed the FF band and

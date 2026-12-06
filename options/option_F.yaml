@@ -1,0 +1,58 @@
+# Facade Option F - Wave wrap (after Option B)
+# Overlay on facade_params.yaml (Option A): only the keys below change.
+# Build:  set FACADE_OPTION=F  then run  facade_skin.py / facade_export.py / facade_checks.py front|left
+#
+# FRONT ONLY (architect 06-12-26): south face only, nothing on the west side; no shell on the terraces
+# or slabs - the ribbons stop at the SF floor line on the FF face and carry on on the SF walls.
+# Design intent: Option B's two out-of-phase waves, but the upper wave no longer hangs in front of the
+# SF terrace: it is a belt on the actual SF walls (SE block, curved lobby glass). S-shaped ties run from
+# the FF wave up the FF face to the SF floor line and carry on, lined up, up the SF walls through
+# the belt into the crown on the SF parapet.
+peaks:
+  front_right: "54'-0\""
+  front_left: "55'-0\""
+  west_north: "55'-0\""
+skin:
+  min_piece_cuft: 30               # wrap: short crown / belt pieces on the SF walls are real parts, keep them
+  wrap:
+    x_min: 330                    # SF walls west of X 27'-6" (the west end of the lobby curve) face the side: left bare
+    reach: "56'-0\""
+    ff_cap: "0\""
+    cap_round: "8\""
+  skyline: [[0, 644], [40, 650], [250, 644], [520, 656], [780, 646], [960, 660], [1420, 646], [1660, 656],
+            [1900, 648], [2070, 662], [2149, 560]]
+  cusps: [2070]
+  upper_shell: null
+  design_lenses: []
+  feature_lenses: []
+  planters: {_replace: true}
+  bands:
+    _replace: true
+    wave_FF:                              # FF wave on the FF facade (as Option B), front only
+      pts: [[-20, 262, 60, 12], [115, 288, 74, 12], [250, 262, 60, 12], [385, 236, 46, 12], [520, 262, 60, 12], [655, 288, 74, 12], [790, 262, 60, 12], [925, 236, 46, 12], [1040, 258, 40, 12]]
+    belt_SE:                              # upper wave as a belt on the SF walls, out of phase with the FF wave
+      pts: [[50, 480, 60, 12], [115, 455, 70, 12], [250, 485, 60, 12], [370, 505, 52, 12]]
+    belt_drum:
+      pts: [[500, 490, 56, 12], [655, 460, 70, 12], [790, 485, 60, 12], [950, 505, 52, 12]]
+    tie_SE_1:                             # S-ties: FF wave -> up the FF face to the parapet -> on up the SF wall -> crown
+      pts: [[115, 288, 50, 12], [135, 360, 56, 12], [115, 440, 56, 12], [100, 520, 52, 12], [120, 640, 60, 12]]
+    tie_SE_2:
+      pts: [[320, 250, 50, 12], [300, 340, 56, 12], [320, 440, 56, 12], [335, 540, 52, 12], [315, 640, 60, 12]]
+    tie_drum_1:
+      pts: [[655, 288, 52, 12], [680, 360, 58, 12], [655, 440, 60, 12], [640, 520, 54, 12], [660, 650, 62, 12]]
+    tie_drum_2:
+      pts: [[880, 250, 50, 12], [860, 340, 56, 12], [880, 440, 58, 12], [895, 530, 52, 12], [875, 650, 60, 12]]
+    crown_SE:
+      follow_skyline: true
+      pts: [[40, 0, 76, 12], [380, 0, 76, 12]]
+    crown_drum:
+      follow_skyline: true
+      pts: [[500, 0, 76, 12], [960, 0, 80, 12]]
+    post_SE:                              # posts from the ground into the FF wave (as Option B)
+      pts: [[70, -12, 64, 12], [60, 150, 70, 12], [80, 262, 72, 12]]
+    portal_E:
+      pts: [[262, -12, 58, 12], [262, 160, 60, 12], [270, 262, 62, 12]]
+    portal_W:
+      pts: [[596, -12, 58, 12], [590, 160, 60, 12], [585, 262, 62, 12]]
+    post_SW:
+      pts: [[985, -12, 56, 12], [985, 150, 62, 12], [975, 250, 66, 12]]

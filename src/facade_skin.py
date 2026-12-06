@@ -64,6 +64,26 @@ def guide(sk):
     return env, ring, g
 
 
+def sf_footprint():
+    """Built SF volume in plan: SF walls + glazing + enclosed rooms (terraces / landscape excluded),
+    closed. The `wrap` options lay the shell onto these walls above the SF floor."""
+    from export_glb import load_solids
+    from geom3d import to_shapely
+    S = load_solids(["SF"])
+    W = [to_shapely(s["profile"]).buffer(1) for s in S if s["layer"] in ("SF::Walls", "SF::Glazing", "SF::Frames")]
+    R = [to_shapely(s["profile"]) for s in S if s["layer"] == "SF::Rooms"
+         and not any(k in s["attrs"].get("room", "") for k in ("TERRACE", "LANDSCAPE"))]
+    U = unary_union(W + R).buffer(30, join_style=2).buffer(-30, join_style=2)
+    return unary_union([Polygon(g.exterior) for g in getattr(U, "geoms", [U]) if g.area > 50 * 144])
+
+
+def sf_slab():
+    """SF floor slab (the terraces the wrapped shell crosses), voids included."""
+    from export_glb import load_solids
+    from geom3d import to_shapely
+    return unary_union([to_shapely(s["profile"]) for s in load_solids(["MASSING"]) if s["layer"] == "SF::Slab"])
+
+
 def decks():
     """Balcony / terrace decks the plans draw but the base model does not: the area between
     each slab outline and its wavy FF / SF edge (internal voids excluded)."""
@@ -526,6 +546,97 @@ class Skin:
         else:
             self.standoff_g = self.standoff
         self.standoff_rise = L(sk.get("standoff_rise", "10'-0\""))
+        # WRAP (options E / F): the shell lies on the real walls of the stepped house - on the FF face up
+        # to the SF terrace parapet, then on the actual SF walls from the SF floor up - and never on a
+        # terrace or slab. Ribbons keep their elevation coordinates, so FF and SF parts line up.
+        self.wrap = sk.get("wrap") or None
+        if self.wrap:
+            w = self.wrap
+            self.w_cap = self.lv["SF"] + L(w.get("ff_cap", "0\""))           # top of the FF-face skin
+            self.w_rout = L(w.get("cap_round", "8\""))
+            self.w_reach = L(w.get("reach", "45'-0\""))
+            self.sf_foot = sf_footprint().buffer(L(sk["gap"]), join_style=1)
+            self.sf_slab = sf_slab().buffer(L(sk["gap"]), join_style=2)
+            self._terrace_map()
+            # s of the front (south) part of the FF line as a function of plan X, for the SF walls
+            smax_f = float(w.get("front_s_max", 1000))
+            ss = np.linspace(0, min(smax_f, self.L), 800)
+            xs = np.array([self.g.interpolate(v).x for v in ss])
+            o = np.argsort(xs)
+            xs, ss = xs[o], ss[o]
+            keep = np.concatenate([[True], np.diff(xs) > 1e-6])
+            self._fx, self._fs = xs[keep], ss[keep]
+            self.g_front = substring(self.g, 0, min(smax_f, self.L))
+
+    def _terrace_map(self, res=6.0):
+        """Elevation coordinate s across the SF terraces, for the wrap. s is fixed on the terrace lip
+        (= the FF line) and spread over the terrace as a harmonic field (Laplace, free edges elsewhere):
+        its level lines run from the lip back to the SF walls and meet them square, so a ribbon that
+        reaches the lip carries on across the terrace and lands on the wall without converging
+        (radial projection would pinch everything behind the drum into one point)."""
+        import scipy.sparse as sp
+        from scipy.sparse.linalg import spsolve
+        from scipy.ndimage import distance_transform_edt, label
+        x0, y0, x1, y1 = self.ring.bounds
+        xs, ys = np.arange(x0 - 12, x1 + 12, res), np.arange(y0 - 12, y1 + 12, res)
+        X, Y = np.meshgrid(xs, ys, indexing="ij")
+        x, y = X.ravel(), Y.ravel()
+        P = shapely.points(x, y)
+        inring = shapely.contains_xy(self.ring, x, y)
+        dg = shapely.distance(P, self.g)
+        sg = shapely.line_locate_point(self.g, P)
+        # the terrace, plus the strip between the FF line and the SF slab edge where the SF slab is set
+        # back from the FF balcony line (the ribbons bridge it)
+        terr = inring & (shapely.contains_xy(self.sf_slab.buffer(24.0), x, y) | (dg <= 120.0)) & \
+            ~shapely.contains_xy(self.sf_foot, x, y)
+        lip = inring & (dg <= 3.0 * res) & (sg > 0.5) & (sg < self.L - 0.5)
+        dom = (terr | lip).reshape(X.shape)
+        lab, _ = label(dom)
+        keep = np.unique(lab[lip.reshape(X.shape) & dom])
+        dom &= np.isin(lab, keep[keep > 0]) & (dg.reshape(X.shape) <= self.w_reach)
+        idx = -np.ones(X.shape, int)
+        ii = np.argwhere(dom)
+        idx[dom] = np.arange(len(ii))
+        fix = lip.reshape(X.shape)[dom]
+        sval = sg.reshape(X.shape)[dom]
+        rows, cols, vals = [], [], []
+        b = np.zeros(len(ii))
+        nx, ny = X.shape
+        for k, (i, j) in enumerate(ii):
+            if fix[k]:
+                rows.append(k); cols.append(k); vals.append(1.0); b[k] = sval[k]
+                continue
+            nb = [idx[a, c] for a, c in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1))
+                  if 0 <= a < nx and 0 <= c < ny and idx[a, c] >= 0]
+            rows.append(k); cols.append(k); vals.append(float(len(nb)) or 1.0)
+            for m in nb:
+                rows.append(k); cols.append(m); vals.append(-1.0)
+        A = sp.csr_matrix((vals, (rows, cols)), shape=(len(ii), len(ii)))
+        sol = spsolve(A, b)
+        S = np.full(X.shape, np.nan)
+        S[dom] = sol
+        # extend the values a short way past the domain (onto the SF wall faces) by nearest neighbour
+        d, (ai, aj) = distance_transform_edt(~dom, return_indices=True)
+        Sx = S[ai, aj]
+        self.tmap = dict(x0=xs[0], y0=ys[0], res=res, S=Sx, near=(d * res) <= 48.0, dom=dom)
+
+    def front_s(self, x):
+        out = np.interp(x, self._fx, self._fs)
+        return np.where((x < self._fx[0]) | (x > self._fx[-1]), np.nan, out)
+
+    def terrace_s(self, x, y):
+        tm = self.tmap
+        fi = (x - tm["x0"]) / tm["res"]
+        fj = (y - tm["y0"]) / tm["res"]
+        S = tm["S"]
+        i0 = np.clip(np.floor(fi).astype(int), 0, S.shape[0] - 2)
+        j0 = np.clip(np.floor(fj).astype(int), 0, S.shape[1] - 2)
+        u, v = np.clip(fi - i0, 0, 1), np.clip(fj - j0, 0, 1)
+        s = (S[i0, j0] * (1 - u) * (1 - v) + S[i0 + 1, j0] * u * (1 - v) + S[i0, j0 + 1] * (1 - u) * v
+             + S[i0 + 1, j0 + 1] * u * v)
+        ii = np.clip(np.rint(fi).astype(int), 0, S.shape[0] - 1)
+        jj = np.clip(np.rint(fj).astype(int), 0, S.shape[1] - 1)
+        return s, tm["near"][ii, jj]
 
     # 2D plan quantities
     def plan_fields(self, X, Y):
@@ -536,6 +647,32 @@ class Skin:
         dg = shapely.distance(P, self.g)
         s = shapely.line_locate_point(self.g, P)
         valid = (dg <= dring + 0.75) & (s > 0.5) & (s < self.L - 0.5)
+        self.nsf = None
+        if self.wrap:
+            # inside the FF line (the SF terraces and the SF wall faces): s from the terrace map
+            dsf = shapely.distance(P, self.sf_foot.boundary)
+            insf = shapely.contains_xy(self.sf_foot, X.ravel(), Y.ravel())
+            nsf = np.where(insf, -dsf, dsf)
+            _, near = self.terrace_s(X.ravel(), Y.ravel())
+            wall_band = L(self.sk["depth_out"]) + L(self.sk.get("rim_depth", "0'-8\"")) + 24.0
+            # only SF walls that face the street (outward normal within ~70 deg of south) and stand
+            # behind a front terrace carry the shell
+            G = nsf.reshape(X.shape)
+            dx = float(X[1, 0] - X[0, 0]) if X.shape[0] > 1 else 1.0
+            dy = float(Y[0, 1] - Y[0, 0]) if X.shape[1] > 1 else 1.0
+            gx, gy = np.gradient(G, dx, dy)
+            gn = np.hypot(gx, gy) + 1e-9
+            facing = (-(gy / gn)).ravel() >= float(self.wrap.get("facing", 0.35))
+            # elevation coordinate on the SF walls: the s of the FF line straight in front (same X, as
+            # seen from the street), so every SF part sits exactly above its FF ribbon in the front view
+            sx = self.front_s(X.ravel())
+            dfront = shapely.distance(P, self.g_front)                   # behind the FRONT line only
+            xmin = L(self.wrap.get("x_min", 0)) if isinstance(self.wrap.get("x_min"), str) else float(self.wrap.get("x_min", 0))
+            front_in = inside & near & facing & np.isfinite(sx) & (dfront <= self.w_reach) & (X.ravel() >= xmin) & \
+                (nsf > -L(self.sk["gap"]) - 12) & (nsf < wall_band)
+            s = np.where(front_in, sx, s)
+            valid = np.where(inside, front_in, valid)
+            self.nsf = nsf.reshape(X.shape)
         drive = np.zeros(len(n), bool)
         for d in self.drive:
             drive |= shapely.contains_xy(d, X.ravel(), Y.ravel())
@@ -562,7 +699,7 @@ class Skin:
             f = smax(f, -box, self.carve_blend)
         return f
 
-    def field(self, n, s, Z, drive, deck=None, valid=None, zones=None):
+    def field(self, n, s, Z, drive, deck=None, valid=None, zones=None, nsf=None):
         """SDF (negative = solid) for arrays n, s (per column) broadcast against Z."""
         sk = self.sk
         back = -(L(sk["gap"]) + L(sk["back_overlap"]))
@@ -647,6 +784,15 @@ class Skin:
         u = np.clip((Zb - roof) / np.maximum(top - roof, 60.0), 0.0, 1.0)
         nn = n - fl * u * u * (3 - 2 * u)                                # smoothstep lean-out
         slab = smax(back - nn, nn - F, er)
+        if self.wrap and nsf is not None:
+            # WRAP: two skins on the real walls, nothing on the terraces / slabs.
+            # FF face: the skin on the FF line stops at the top of the SF terrace parapet (rounded top).
+            # SF walls: the skin lies on the actual SF walls, from the SF floor up to the skyline, at the
+            # same elevation coordinates, so each ribbon reads as one band wrapping the stepped house.
+            slab = smax(slab, Zb - self.w_cap, self.w_rout)
+            ns = np.broadcast_to(nsf[:, None], slab.shape)
+            wall = smax(smax(back - ns, ns - F, er), self.lv["SF"] - Zb, er)
+            slab = np.minimum(slab, wall)
         skin = smax(slab, m2, er)
         for sel, dz, pr in bandsdf:                                      # legacy proud ribbons
             dn = np.abs(n[sel] - (back + dout + pr) / 2) - (dout + pr - back) / 2
@@ -770,7 +916,8 @@ def mesh_field(sk_obj, which="skin", res=2.5):
     zs = np.arange(-res * 6, zt + res, res)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     n, s, valid, drive = sk_obj.plan_fields(X, Y)
-    near = valid & (n > -L(sk_obj.sk["gap"]) - 30) & (n < 110 + np.clip(sk_obj.standoff(s), 0, None))
+    lo = sk_obj.w_reach + 30 if sk_obj.wrap else L(sk_obj.sk["gap"]) + 30
+    near = valid & (n > -lo) & (n < 110 + np.clip(sk_obj.standoff(s), 0, None))
     for dd in sk_obj.deck_d.values():
         near |= dd < 6
     vol = np.full((len(xs), len(ys), len(zs)), 50.0, np.float32)
@@ -781,7 +928,8 @@ def mesh_field(sk_obj, which="skin", res=2.5):
         dk = {F: d[ii[:, 0], ii[:, 1]] for F, d in sk_obj.deck_d.items()}
         zn = [(d[ii[:, 0], ii[:, 1]], z0, z1) for d, z0, z1 in sk_obj.zone_d]
         vv = valid[ii[:, 0], ii[:, 1]]
-        f = sk_obj.field(nn, ss, zs, dd, dk, vv, zn) if which == "skin" else sk_obj.soil_field(nn, ss, zs, zn)
+        nf = sk_obj.nsf[ii[:, 0], ii[:, 1]] if sk_obj.nsf is not None else None
+        f = sk_obj.field(nn, ss, zs, dd, dk, vv, zn, nf) if which == "skin" else sk_obj.soil_field(nn, ss, zs, zn)
         vol[ii[:, 0], ii[:, 1], :] = f
     # truncated distance field: the 1e3 "off-face" flags and hard jumps are clipped to a few voxels so
     # marching cubes never meets a cliff; then a light Gaussian on the field does the smoothing
