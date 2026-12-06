@@ -97,3 +97,17 @@ Feedback: the shell "protrudes out weirdly" - it read as a separate cage standin
 
 Backups of the stage-1c params: `build/backup_before_attach/`.
 | D6 | **Base model change (asked for by the user):** entrance door GF-020 gets a glazed transom (8'-0" to 19'-6") in place of the solid header strip | The door sits in the double-height drawing-room glass wall (GF-029); the solid 4'-0" header read as a stray wall. This is set by `config.yaml -> glazed_transom_openings`, built in `src/build.py`. Backups are in `build/backup_before_transom/`. |
+
+## Stage 1e - clean ends where the plan wins (all options A-D, 06-12-26 review)
+
+Review comment: options B and D looked unfinished. Ribbons were sliced off flat at window clear zones, and posts and planters were left floating. After the glazing changes (continuous GF + FF glass at the drum and the west bay, full-height SF lobby glass) the clear zones are larger, so these rules now apply to every option:
+
+| # | Rule | Parameter |
+|---|---|---|
+| E1 | **Bands are trimmed before meshing, not sliced by the carve.** In the unrolled elevation, a horizontal band narrows smoothly to the clear strip beside a window (ramp ~2'-6"). Where less than 1'-6" would remain, the band stops short of the zone with a **rounded end** (or a pointed tip with `trim.end: point`). Posts stop short in the same way. | `skin.trim` (`min_width`, `ramp`, `end`, `min_run`, `min_free`) |
+| E2 | **Nothing is left hanging.** Band pieces under 8'-0" are dropped, as are pieces under 25'-0" that touch nothing (ground, skin end, crown or another band). After meshing, loose shell pieces under 400 cu ft are dropped. | `trim.min_run`, `trim.min_free`, `skin.min_piece_cuft` |
+| E3 | **Planters never cross glass.** A planter ledge loses any stretch in front of an opening at its height. FF planters in front of the drum and the west bay are therefore removed: no ledge or "beam" across the double-height glass. | (always on) |
+| E4 | **Cuts get a proper rim.** Each clear zone is also cut out of the elevation as a rounded opening (corner radius 1'-6"), so the shell rolls its normal rim round the cut, like a designed lens. The 3D carve stays as the guarantee, with a 9" blend instead of 3", which removes thin horns. Cuts that nearly meet (within 2'-6") are joined, so no drip of shell is left between them. | `skin.cut_corner_radius`, `skin.carve_blend`, `skin.zone_bridge` |
+| E5 | **Double-height glass is protected on both floors.** The FF half of double-height glass faces a slab cutout (no FF room), so the outward-side test falls back to the room below. FF-026 / FF-027 / FF-028 now have clear zones. Before, the shell could sit in front of them. | `facade_checks.outward_openings` |
+
+Result for D: with E4 and E5, the veil now starts above the drum roof. The drum's double-height glass is fully open, in line with the "keep full glazing" comment.

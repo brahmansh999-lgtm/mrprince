@@ -221,6 +221,208 @@ def ribbon(name, P, follow=False, sky=None):
                 smin=float(C[:, 0].min() - hmax), smax=float(C[:, 0].max() + hmax))
 
 
+def _rect_dist(P, r):
+    """Distance from points P (n,2) in (s, z) to the rectangle r = (s0, s1, z0, z1); 0 inside."""
+    ds = np.maximum(np.maximum(r[0] - P[:, 0], P[:, 0] - r[1]), 0.0)
+    dz = np.maximum(np.maximum(r[2] - P[:, 1], P[:, 1] - r[3]), 0.0)
+    return np.hypot(ds, dz)
+
+
+def _arclen(C):
+    return np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(C, axis=0).T))])
+
+
+def _taper(H, t, at_start, at_end, Lt):
+    """Narrow H to a pointed tip over the last Lt inches at the chosen ends (smoothstep)."""
+    H = H.copy()
+    for on, d in ((at_start, t - t[0]), (at_end, t[-1] - t)):
+        if on:
+            u = np.clip(d / max(Lt, 1e-6), 0.0, 1.0)
+            H *= np.sqrt(u * u * (3 - 2 * u))
+    return H
+
+
+def trim_bands(bands, keep_out, sky, L_skin, prm_trim):
+    """Plan wins, cleanly: a ribbon that would run through an opening's clear zone is stopped short of it
+    and given a rounded end (or tapered to a point, trim.end: point) instead of being sliced off flat by
+    the carve. Ends left hanging in mid-air (e.g. a post whose wave was removed) are treated the same; scraps shorter than
+    `min_run`, and pieces shorter than `min_free` that touch nothing (ground, another band, the crown),
+    are dropped. Works in the unrolled elevation (s, z); the 3D carve still runs afterwards as the
+    guarantee. Returns the new band list and a log."""
+    pad = float(prm_trim.get("pad", 3.0))
+    Lt = float(prm_trim.get("taper", 48.0))
+    min_run = float(prm_trim.get("min_run", 96.0))
+    min_free = float(prm_trim.get("min_free", 300.0))
+    min_w = float(prm_trim.get("min_width", 18.0))
+    ramp = float(prm_trim.get("ramp", 30.0))
+    runs, log = [], []
+    from scipy.ndimage import gaussian_filter1d, maximum_filter1d, minimum_filter1d
+    for b in bands:
+        C, H, PR = b["C"].copy(), b["H"].copy(), b["PR"]
+        bad = np.zeros(len(C), bool)
+        if not b["follow"] and keep_out:                     # the crown follows the skyline: never trimmed
+            T = np.gradient(C, axis=0)
+            flat = np.abs(T[:, 1]) <= np.abs(T[:, 0])        # mostly horizontal samples
+            lo, hi = C[:, 1] - H / 2, C[:, 1] + H / 2
+            nlo, nhi = lo.copy(), hi.copy()
+            for k in np.where(flat)[0]:                      # horizontal: keep the largest clear strip
+                blk = [(r[2] - pad, r[3] + pad) for r in keep_out if r[0] - pad <= C[k, 0] <= r[1] + pad]
+                if not blk:
+                    continue
+                free = [(lo[k], hi[k])]
+                for z0, z1 in blk:
+                    free = [q for a, b_ in free for q in ((a, min(b_, z0)), (max(a, z1), b_)) if q[1] > q[0]]
+                if not free:
+                    bad[k] = True
+                    continue
+                a, b_ = max(free, key=lambda q: q[1] - q[0])
+                nlo[k], nhi[k] = a, b_
+            # smooth ramps that only ever narrow: widen the cut by the ramp, then soften it
+            w = max(3, int(ramp))
+            nlo = np.maximum(nlo, gaussian_filter1d(maximum_filter1d(nlo, w), w / 4))
+            nhi = np.minimum(nhi, gaussian_filter1d(minimum_filter1d(nhi, w), w / 4))
+            changed = (nlo > lo + 0.5) | (nhi < hi - 0.5)
+            narrow = flat & ((nhi - nlo) < np.minimum(min_w, H))
+            bad |= narrow & changed
+            keep = flat & ~bad
+            C[keep, 1] = (nlo[keep] + nhi[keep]) / 2
+            H[keep] = (nhi[keep] - nlo[keep])
+            for r in keep_out:                                # steep (posts): stop short of the zone
+                bad |= (~flat) & (_rect_dist(C, r) < H / 2 + pad)
+            if changed.any() or bad.any():
+                log.append(f"{b['name']}: narrowed over {int((changed & ~bad).sum())}\", "
+                           f"removed {int(bad.sum())}\" inside opening clear zones")
+        i = 0
+        while i < len(C):
+            if bad[i]:
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(C) and not bad[j + 1]:
+                j += 1
+            runs.append(dict(name=b["name"], C=C[i:j + 1], H=H[i:j + 1], PR=PR[i:j + 1], follow=b["follow"],
+                             cut=(i > 0, j < len(C) - 1)))
+            i = j + 1
+    for r in runs:
+        r["len"] = float(_arclen(r["C"])[-1]) if len(r["C"]) > 1 else 0.0
+    runs = [r for r in runs if r["len"] >= min_run or r["follow"]]
+
+    def anchored(r, k, others):
+        """Is sample k of run r held by the ground, the skin ends, the skyline or another run?"""
+        c, h = r["C"][k], r["H"][k]
+        if c[1] - h / 2 <= 6.0 or c[0] <= 6.0 or c[0] >= L_skin - 6.0:
+            return True
+        if c[1] + h / 2 >= float(sky(np.array([c[0]]))[0]) - 6.0:
+            return True
+        for o in others:
+            if o is r:
+                continue
+            d = np.hypot(*(o["C"] - c).T)
+            if (d < o["H"] / 2 + max(h / 4, 2.0)).any():
+                return True
+        return False
+
+    for _ in range(2):                                         # removing a run can free another one
+        keep = []
+        for r in runs:
+            if r["follow"]:
+                keep.append(r)
+                continue
+            hold = [anchored(r, k, runs) for k in range(0, len(r["C"]), 6)]
+            if not any(hold) and r["len"] < min_free:
+                log.append(f"{r['name']}: dropped a {r['len'] / 12:.0f}' piece that touches nothing")
+                continue
+            keep.append(r)
+        runs = keep
+    out = []
+    pointed = prm_trim.get("end", "round") == "point"
+    for r in runs:
+        if not r["follow"] and pointed:
+            t = _arclen(r["C"])
+            a0 = r["cut"][0] or not anchored(r, 0, runs)
+            a1 = r["cut"][1] or not anchored(r, len(r["C"]) - 1, runs)
+            r["H"] = _taper(r["H"], t, a0, a1, min(Lt, 0.4 * t[-1]))
+        out.append(ribbon_from_samples(r["name"], r["C"], r["H"], r["PR"], r["follow"]))
+    return out, log
+
+
+def ribbon_from_samples(name, C, H, PR, follow=False):
+    from scipy.spatial import cKDTree
+    hmax = float(H.max()) if len(H) else 0.0
+    return dict(name=name, C=C, H=H, PR=PR, tree=cKDTree(C), hmax=hmax, follow=follow,
+                smin=float(C[:, 0].min() - hmax), smax=float(C[:, 0].max() + hmax))
+
+
+def trim_planters(planters, ops, min_len=60.0, margin=12.0):
+    """Planter ledges never cross glass: each ledge loses the stretch in front of any opening whose
+    height overlaps the ledge (its band may have been trimmed there, so it would float across the
+    glass), and splits into separate ledges; pieces under `min_len` are dropped."""
+    out, log = {}, []
+    for name, p in planters.items():
+        zr = L(p["rim"]) if isinstance(p["rim"], str) else float(p["rim"])
+        za = zr - L(p["height"])
+        segs = [tuple(map(float, p["s"]))]
+        for o in ops:
+            if o["z1"] < za or o["z0"] > zr:
+                continue
+            a, b = o["s0"] - margin, o["s1"] + margin
+            segs = [q for s0, s1 in segs for q in ((s0, min(s1, a)), (max(s0, b), s1)) if q[1] - q[0] > 1]
+        segs = [q for q in segs if q[1] - q[0] >= min_len]
+        if segs != [tuple(map(float, p["s"]))]:
+            log.append(f"planter {name}: kept {[(round(a), round(b)) for a, b in segs]} of s {p['s']} (clear of glass)")
+        for k, (a, b) in enumerate(segs):
+            out[name if k == 0 else f"{name}_{k + 1}"] = dict(p, s=[a, b])
+    return out, log
+
+
+def keep_out_from_zones(zones, g, prm, margin):
+    """(s0, s1, z0, z1) of the exact 3D clearance zones the carve uses, where they reach the band of the
+    skin (guide line to front face + rim), projected onto the unrolled elevation."""
+    sk = prm["skin"]
+    reach = L(sk["depth_out"]) + L(sk.get("rim_depth", "0'-8\"")) + 6.0
+    band = g.buffer(reach, cap_style="flat").union(g.buffer(L(sk["gap"]) + L(sk["back_overlap"]) + 2))
+    out = []
+    for poly, z0, z1 in zones:
+        hit = poly.intersection(band)
+        if hit.is_empty or hit.area < 1:
+            continue
+        pts = []
+        for q in getattr(hit, "geoms", [hit]):
+            if hasattr(q, "exterior"):
+                pts += list(q.exterior.coords)
+        if not pts:
+            continue
+        ss = shapely.line_locate_point(g, shapely.points(np.array(pts)))
+        out.append((float(ss.min()) - margin, float(ss.max()) + margin, z0 - margin * 0.5, z1 + margin * 0.5))
+    # cuts that nearly meet side by side: bridge the gap at their common height, or the shell between
+    # them is left as a thin drip
+    gap = L(sk.get("zone_bridge", "2'-6\"")) + 2 * margin
+    extra = []
+    for i in range(len(out)):
+        for j in range(len(out)):
+            a, b = out[i], out[j]
+            z0, z1 = max(a[2], b[2]), min(a[3], b[3])
+            if i != j and z1 - z0 >= 12 and 0 < b[0] - a[1] < gap:
+                extra.append((a[1] - 6, b[0] + 6, z0, z1))
+    return out + extra
+
+
+def keep_out_rects(ops, prm):
+    """(s0, s1, z0, z1) of each opening's clear zone where it reaches the skin face, in the unrolled
+    elevation: the opening's width + side margin, its sill-to-head height (the same zones the carve uses)."""
+    r, sk = prm["rules"], prm["skin"]
+    tol = L(sk.get("carve_tolerance", "1'-0\""))
+    reach_face = L(sk["gap"]) + L(sk["depth_out"]) + L(sk.get("rim_depth", "0'-8\""))
+    m = 6.0 + float(prm["skin"].get("trim_margin", 6.0))
+    out = []
+    for o in ops:
+        c = (L(r["clear_door"]) if o["kind"] == "door" else L(r["clear_window"])) + tol
+        if o["dist"] - reach_face > c + 6.0:                   # zone stops short of the skin
+            continue
+        out.append((o["s0"] - m, o["s1"] + m, o["z0"] + 1.0, o["z1"] - 1.0))
+    return out
+
+
 class Curve:
     """z(s) or value(s) from control points; pointed (C0) at listed cusp indices, PCHIP elsewhere."""
 
@@ -287,12 +489,25 @@ class Skin:
                 cols = [np.interp(ss, P[:, 0], P[:, j]) for j in range(4)]
                 P = np.column_stack([ss, self.sky(ss) - cols[2] / 2 - cols[1], cols[2], cols[3]])
             self.bands.append(ribbon(name, P, follow=bool(b.get("follow_skyline")), sky=self.sky))
+        self.trim_log = []
+        self.ko_holes = []
+        if sk.get("trim_bands", True) and sk.get("carve_clearance", True):
+            ko = keep_out_rects(self.ops, prm) + keep_out_from_zones(
+                clearance_zones(prm), self.g, prm, L(sk.get("carve_blend", "9\"")))
+            self.ko_holes = keep_out_from_zones(clearance_zones(prm), self.g, prm, L(sk.get("carve_blend", "9\"")))
+            self.bands, self.trim_log = trim_bands(self.bands, ko, self.sky, self.L, sk.get("trim", {}))
         self.planters = sk.get("planters", {})
+        if sk.get("trim_bands", True) and sk.get("carve_clearance", True):
+            self.planters, plog = trim_planters(self.planters, self.ops)
+            self.trim_log += plog
         self.drive = [Polygon(p) for p in sk.get("drive_zones", [])]
         self.decks = decks() if sk.get("decks") else {}
         self.deck_t = {F: L(v) for F, v in (sk.get("decks") or {}).items()}
         self.drive_h = L(prm["rules"]["drive_headroom"])
         self.zones = clearance_zones(prm) if sk.get("carve_clearance", True) else []
+        # blend radius of the clearance carve: rounds every cut edge (a 3" blend left thin horns
+        # where two cuts nearly meet)
+        self.carve_blend = L(sk.get("carve_blend", "9\""))
         so = sk.get("standoff") or [[0, 0], [self.L, 0]]
         so = np.array([[float(a), L(b) if isinstance(b, str) else float(b)] for a, b in so])
         self.standoff = PchipInterpolator(so[:, 0], so[:, 1], extrapolate=True)
@@ -336,7 +551,7 @@ class Skin:
             if d.min() > 6:
                 continue
             box = smax(d[:, None] * np.ones((1, Z.size)), np.abs(Zb - (z0 + z1) / 2) - (z1 - z0) / 2, 2.0)
-            f = smax(f, -box, 3.0)
+            f = smax(f, -box, self.carve_blend)
         return f
 
     def field(self, n, s, Z, drive, deck=None, valid=None, zones=None):
@@ -368,6 +583,20 @@ class Skin:
             if not sel.any():
                 continue
             d = lens_sdf(np.broadcast_to(s2[sel], (sel.sum(), Z.size)), np.broadcast_to(Zb, (sel.sum(), Z.size)), ln)
+            holes[sel] = smin(holes[sel], d, bl * 0.5)
+        # opening clear zones cut out of the elevation too, as rounded openings: the shell then gets its
+        # normal rolled rim round every cut (the 3D carve below stays as the guarantee)
+        rc = L(sk.get("cut_corner_radius", "1'-6\""))
+        for r in self.ko_holes:
+            sel = (s > r[0] - 40) & (s < r[1] + 40)
+            if not sel.any():
+                continue
+            hs, hz = (r[1] - r[0]) / 2, (r[3] - r[2]) / 2
+            rr = min(rc, hs, hz)
+            qs = np.abs(s2[sel] - (r[0] + r[1]) / 2) - (hs - rr)
+            qz = np.abs(Zb - (r[2] + r[3]) / 2) - (hz - rr)
+            qs, qz = np.broadcast_arrays(qs, qz)
+            d = np.hypot(np.maximum(qs, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qs, qz), 0) - rr
             holes[sel] = smin(holes[sel], d, bl * 0.5)
         outer = m2.copy()                                                # skyline / ground / ends only
         m2 = smax(m2, -holes, er * 0.6)
@@ -502,7 +731,20 @@ def clearance_zones(prm):
             if not poly.is_valid or poly.area < 1:
                 poly = LineString(np.vstack([pts, pts + nrm * c])).buffer(6.0)
             out.append((poly, op["z0"] + 1.0, op["z1"] - 1.0))
-    return out
+    # zones that nearly meet (side by side, overlapping heights): clear the thin strip between them too,
+    # or the shell is left as a drip / sliver hanging between two cuts
+    gap = L(prm["skin"].get("zone_bridge", "2'-6\""))
+    bridges = []
+    for i in range(len(out)):
+        for j in range(i + 1, len(out)):
+            (pa, a0, a1), (pb, b0, b1) = out[i], out[j]
+            z0, z1 = max(a0, b0), min(a1, b1)
+            if z1 - z0 < 12 or pa.distance(pb) > gap or pa.intersects(pb):
+                continue
+            br = pa.buffer(gap / 2 + 1).intersection(pb.buffer(gap / 2 + 1)).buffer(gap / 2)
+            if not br.is_empty:
+                bridges.append((br, z0, z1))
+    return out + bridges
 
 
 # ----------------------------------------------------------------------------- meshing
@@ -572,6 +814,13 @@ def finish(tm, target, smooth_iter=8):
         except Exception as e:                                       # keep the full mesh
             print("  decimation skipped:", e)
     tm.fix_normals()
+    # loose scraps (left where the carve nearly cuts a ribbon through): drop pieces under 2 cu ft
+    parts = tm.split(only_watertight=False)
+    if len(parts) > 1:
+        big = [q for q in parts if abs(q.volume) >= 2 * 1728]
+        if big and len(big) < len(parts):
+            print(f"  dropped {len(parts) - len(big)} loose scrap(s) under 2 cu ft")
+            tm = trimesh.util.concatenate(big)
     # ground trim (nothing below z = 0) through manifold3d, which also re-validates the solid
     import manifold3d as m3d
     M = m3d.Manifold(m3d.Mesh(vert_properties=tm.vertices.astype(np.float32), tri_verts=tm.faces.astype(np.uint32)))
@@ -596,6 +845,19 @@ def build(dev=False):
         development_plot(S)
     res = L(S.sk["resolution"])
     shell = finish(mesh_field(S, "skin", res), int(S.sk["max_triangles"]))
+    # loose pieces: the shell keeps its main body and any separate piece of at least `min_piece`;
+    # smaller loose bits (a ribbon end left between two clear zones, a leg with nothing to meet)
+    # read as unfinished and are dropped
+    pieces = shell.split(only_watertight=False)
+    if len(pieces) > 1:
+        lim = float(S.sk.get("min_piece_cuft", 400)) * 1728
+        vol = [abs(q.volume) for q in pieces]
+        keep = [q for q, v in zip(pieces, vol) if v >= lim or v == max(vol)]
+        for q, v in zip(pieces, vol):
+            if v < lim and v != max(vol):
+                S.trim_log.append(f"dropped a loose piece of {v / 1728:.0f} cu ft at "
+                                  f"{[round(x) for x in q.bounds[0]]}..{[round(x) for x in q.bounds[1]]}")
+        shell = trimesh.util.concatenate(keep)
     parts = [("Shell", "shell_skin", shell)]
     soil = mesh_field(S, "soil", res)
     if soil is not None:
@@ -618,8 +880,11 @@ def build(dev=False):
     np.savez_compressed(opt_file("FACADE_A", ".npz"), **arrays)
     meta["parts"] = info
     meta["bands"] = {}
+    meta["band_trim"] = S.trim_log
     meta["planters"] = {}
     json.dump(meta, open(opt_file("FACADE_A_meta", ".json"), "w"), indent=1)
+    for line in S.trim_log:
+        print("  trim:", line)
     print(f"skin: length {S.L:.0f}\", {len(S.lenses)} lenses from {len(S.ops)} openings, "
           f"{sum(p['tris'] for p in info)} tris, watertight={all(p['watertight'] for p in info)} ({time.time() - t0:.0f}s)")
     return meta

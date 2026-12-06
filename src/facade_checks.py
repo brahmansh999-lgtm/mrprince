@@ -71,16 +71,27 @@ def outward_openings(face_dir):
         for s in json.load(open(BUILD / f"{F}_solids.json")):
             if s["layer"].endswith("Glazing") and s["name"].endswith("_glass"):
                 tall[s["name"][:-6]] = (s["z0"], s["z1"])
+    below = {"FF": "GF", "SF": "FF"}
+    room_sets = {}
     for F in ("GF", "FF", "SF"):
         plan = json.load(open(BUILD / f"{F}_plan.json"))
-        rooms = [prep(Polygon(r["poly"]["outer"]).buffer(0)) for r in plan["rooms"]]
-        inside = lambda p: any(r.contains(Point(p)) for r in rooms)
+        room_sets[F] = [prep(Polygon(r["poly"]["outer"]).buffer(0)) for r in plan["rooms"]]
+    for F in ("GF", "FF", "SF"):
+        plan = json.load(open(BUILD / f"{F}_plan.json"))
+        rooms = room_sets[F]
+        inside = lambda p, R=rooms: any(r.contains(Point(p)) for r in R)
         for o in plan["openings"]:
             pts, nrm = opening_samples(o)
             mid = len(pts) // 2
             # outward = the side whose test point (2'-0" out) is not inside a room
             s_pos = not inside(pts[mid] + 24 * nrm[mid])
             s_neg = not inside(pts[mid] - 24 * nrm[mid])
+            if s_pos and s_neg and F in below:
+                # upper half of double-height glass: the space behind it is a slab cutout (no room on
+                # this floor), so the double-height room below decides which side is outside
+                Rb = room_sets[below[F]]
+                s_pos = not inside(pts[mid] + 24 * nrm[mid], Rb)
+                s_neg = not inside(pts[mid] - 24 * nrm[mid], Rb)
             if s_pos == s_neg:
                 continue                              # internal, or ambiguous
             if not s_pos:
