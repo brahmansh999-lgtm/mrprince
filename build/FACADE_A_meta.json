@@ -573,25 +573,46 @@
    "i": 0,
    "layer": "FACADE::Shell",
    "name": "shell_skin",
-   "tris": 394022,
+   "tris": 447428,
    "watertight": true,
-   "volume_cuft": 5324.126438759281,
-   "genus": -2,
+   "volume_cuft": 9425.733418843003,
+   "genus": -20,
    "bbox": [
     [
-     29.300552368164062,
-     123.07794952392578,
-     258.0955810546875
+     29.37225914001465,
+     123.07210540771484,
+     0.0
     ],
     [
-     846.6581420898438,
-     1498.156005859375,
+     846.6580200195312,
+     1498.1585693359375,
      670.6416015625
     ]
    ]
   },
   {
    "i": 1,
+   "layer": "FACADE::Planters",
+   "name": "soil",
+   "tris": 16724,
+   "watertight": true,
+   "volume_cuft": 89.27432516294591,
+   "genus": 6,
+   "bbox": [
+    [
+     46.750938415527344,
+     115.8105239868164,
+     256.0470275878906
+    ],
+    [
+     673.8429565429688,
+     896.1878662109375,
+     278.9529724121094
+    ]
+   ]
+  },
+  {
+   "i": 2,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_1",
    "tris": 12,
@@ -612,7 +633,7 @@
    ]
   },
   {
-   "i": 2,
+   "i": 3,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_2",
    "tris": 12,
@@ -633,7 +654,7 @@
    ]
   },
   {
-   "i": 3,
+   "i": 4,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_3",
    "tris": 12,
@@ -656,18 +677,7 @@
  ],
  "bands": {},
  "band_trim": [
-  "ff_band: narrowed over 49\", removed 1320\" inside opening clear zones",
-  "right_sail: narrowed over 323\", removed 439\" inside opening clear zones",
-  "diagonal: narrowed over 538\", removed 420\" inside opening clear zones",
-  "portal_W: narrowed over 121\", removed 481\" inside opening clear zones",
-  "portal_E: narrowed over 269\", removed 324\" inside opening clear zones",
-  "left_sail: narrowed over 163\", removed 247\" inside opening clear zones",
-  "north_sail: narrowed over 211\", removed 101\" inside opening clear zones",
-  "ff_band: dropped a 19' piece that touches nothing",
-  "planter ff_front_a: kept [] of s [160, 250] (clear of glass)",
-  "planter ff_front_b: kept [] of s [610, 900] (clear of glass)",
-  "planter ff_west: kept [] of s [1180, 1600] (clear of glass)",
-  "dropped a loose piece of 186 cu ft at [102, 1420, 0]..[130, 1494, 234]"
+  "shell kept whole: ribbons bridge the opening clear zones (trim.mode: bridge)"
  ],
  "planters": {}
 }

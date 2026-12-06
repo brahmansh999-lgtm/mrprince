@@ -512,25 +512,46 @@
    "i": 0,
    "layer": "FACADE::Shell",
    "name": "shell_skin",
-   "tris": 366940,
+   "tris": 447088,
    "watertight": true,
-   "volume_cuft": 4855.263010716013,
-   "genus": 0,
+   "volume_cuft": 8884.803101205718,
+   "genus": -12,
    "bbox": [
     [
-     29.355445861816406,
-     123.2565689086914,
-     342.9947204589844
+     29.280731201171875,
+     122.02474975585938,
+     0.0
     ],
     [
-     846.656494140625,
-     1496.757080078125,
+     846.6575317382812,
+     1496.7568359375,
      695.314208984375
     ]
    ]
   },
   {
    "i": 1,
+   "layer": "FACADE::Planters",
+   "name": "soil",
+   "tris": 16724,
+   "watertight": true,
+   "volume_cuft": 89.27432516294591,
+   "genus": 6,
+   "bbox": [
+    [
+     46.750938415527344,
+     115.8105239868164,
+     256.0470275878906
+    ],
+    [
+     673.8429565429688,
+     896.1878662109375,
+     278.9529724121094
+    ]
+   ]
+  },
+  {
+   "i": 2,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_1",
    "tris": 12,
@@ -551,7 +572,7 @@
    ]
   },
   {
-   "i": 2,
+   "i": 3,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_2",
    "tris": 12,
@@ -572,7 +593,7 @@
    ]
   },
   {
-   "i": 3,
+   "i": 4,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_3",
    "tris": 12,
@@ -595,21 +616,7 @@
  ],
  "bands": {},
  "band_trim": [
-  "corner_sail: narrowed over 164\", removed 264\" inside opening clear zones",
-  "fan_front_1: narrowed over 864\", removed 331\" inside opening clear zones",
-  "fan_front_2: narrowed over 249\", removed 464\" inside opening clear zones",
-  "fan_front_3: narrowed over 0\", removed 332\" inside opening clear zones",
-  "fan_front_3e: narrowed over 79\", removed 229\" inside opening clear zones",
-  "portal_E: narrowed over 74\", removed 321\" inside opening clear zones",
-  "fan_west_1: narrowed over 1066\", removed 96\" inside opening clear zones",
-  "fan_west_2: narrowed over 452\", removed 780\" inside opening clear zones",
-  "post_SE: narrowed over 238\", removed 132\" inside opening clear zones",
-  "north_sail: narrowed over 458\", removed 175\" inside opening clear zones",
-  "fan_west_2: dropped a 19' piece that touches nothing",
-  "planter ff_front_a: kept [] of s [160, 250] (clear of glass)",
-  "planter ff_front_b: kept [] of s [610, 900] (clear of glass)",
-  "planter ff_west: kept [] of s [1180, 1600] (clear of glass)",
-  "dropped a loose piece of 182 cu ft at [102, 1422, 0]..[130, 1490, 234]"
+  "shell kept whole: ribbons bridge the opening clear zones (trim.mode: bridge)"
  ],
  "planters": {}
 }

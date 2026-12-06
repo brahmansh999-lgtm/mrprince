@@ -98,6 +98,19 @@ Feedback: the shell "protrudes out weirdly" - it read as a separate cage standin
 Backups of the stage-1c params: `build/backup_before_attach/`.
 | D6 | **Base model change (asked for by the user):** entrance door GF-020 gets a glazed transom (8'-0" to 19'-6") in place of the solid header strip | The door sits in the double-height drawing-room glass wall (GF-029); the solid 4'-0" header read as a stray wall. This is set by `config.yaml -> glazed_transom_openings`, built in `src/build.py`. Backups are in `build/backup_before_transom/`. |
 
+## Stage 1f - full facade coverage restored (all options A-D, 06-12-26 review)
+
+Review comment: after Stage 1e the shell "doesn't cover the full facade". The trim removed the FF band and
+the planters in front of the double-height glass, and the carve cut box-shaped holes in the west panels.
+Decision: **the shell is kept whole.** Every ribbon, panel, lens and planter runs as designed. Where a
+ribbon crosses an opening's clear zone, it passes in front of the glass as a continuous band, with no slice.
+
+| # | Rule | Parameter |
+|---|---|---|
+| F1 | `skin.trim.mode: bridge` (default). No band trimming, no planter trimming, no clearance carve on the shell or soil. The Stage 1e rules (E1-E4) stay in the code and come back with `trim.mode: stop`. | `skin.trim.mode` |
+| F2 | The clear zones (E5 included) are still **checked and reported**. The bands now in front of glass show as BLOCKED in `checks/FACADE_CHECKS_*.md`, mainly the drum / west-bay double-height glass (GF-029/032/034, FF-026/027/028) and the FF west openings (FF-008/011/050-052). They are design decisions to review, not model errors. | `facade_checks` |
+| F3 | Loose-piece clean-up (E2: under 2 cu ft after meshing, under 400 cu ft per shell piece) stays on. | `skin.min_piece_cuft` |
+
 ## Stage 1e - clean ends where the plan wins (all options A-D, 06-12-26 review)
 
 Review comment: options B and D looked unfinished. Ribbons were sliced off flat at window clear zones, and posts and planters were left floating. After the glazing changes (continuous GF + FF glass at the drum and the west bay, full-height SF lobby glass) the clear zones are larger, so these rules now apply to every option:

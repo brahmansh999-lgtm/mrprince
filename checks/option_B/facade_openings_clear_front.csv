@@ -1,38 +1,38 @@
 id,floor,type,rooms,side,x_from,x_to,sill,head,width,facing,hard_clearance,nearest_shell,rays,rays_blocked,screened_pct,status,nearest_part
 GF-006,GF,door,P.D.R. DRY LANDSCAPE ENTRANCE FOYER,front,"38'-8 3/8""","46'-6 3/8""","0'-0""","8'-0""","8'-0""",-90,"6'-0""",none,204,0,0,CLEAR,
 GF-020,GF,glazed_door,DOUBLE HTD. DRAWING ROOM,front,"30'-5 7/8""","34'-4 1/4""","0'-0""","8'-0""","4'-0 1/2""",-86,"6'-0""",none,108,0,0,CLEAR,
-GF-029,GF,window,PUJA ROOM | DOUBLE HTD. DRAWING ROOM,front,"11'-1 5/8""","30'-4""","0'-2""","20'-0""","39'-8""",-148,"4'-0""",none,2400,0,0,CLEAR,
-GF-031,GF,window,P.D.R. DRY LANDSCAPE ENTRANCE FOYER | FAMILY LOUNGE,front,"49'-9 3/4""","68'-8 7/8""","0'-6""","8'-0""","23'-7 1/2""",-105,"4'-0""",none,528,0,0,CLEAR,
-GF-032,GF,window,DRY LANDSCAPE LOBBY AREA | DINING AREA,front,"12'-1 3/8""","28'-2 1/2""","0'-2""","20'-0""","22'-9 7/8""",-129,"4'-0""",none,1380,0,0,CLEAR,
-GF-035,GF,window,DOUBLE HTD. DRAWING ROOM,front,"34'-6 1/4""","35'-3 3/4""","0'-2""","19'-4""","0'-11 3/4""",-79,"4'-0""",none,58,0,0,CLEAR,
+GF-029,GF,window,PUJA ROOM | DOUBLE HTD. DRAWING ROOM,front,"11'-1 5/8""","30'-4""","0'-2""","20'-0""","39'-8""",-148,"4'-0""","3'-10 7/8""",2400,1,14,BLOCKED,planter/plinth
+GF-031,GF,window,P.D.R. DRY LANDSCAPE ENTRANCE FOYER | FAMILY LOUNGE,front,"49'-9 3/4""","68'-8 7/8""","0'-6""","8'-0""","23'-7 1/2""",-105,"4'-0""","3'-8 1/4""",528,77,35,BLOCKED,planter/plinth
+GF-032,GF,window,DRY LANDSCAPE LOBBY AREA | DINING AREA,front,"12'-1 3/8""","28'-2 1/2""","0'-2""","20'-0""","22'-9 7/8""",-129,"4'-0""","0'-3""",1380,79,6,BLOCKED,planter/plinth
+GF-035,GF,window,DOUBLE HTD. DRAWING ROOM,front,"34'-6 1/4""","35'-3 3/4""","0'-2""","19'-4""","0'-11 3/4""",-79,"4'-0""","2'-9 7/8""",58,4,7,BLOCKED,planter/plinth
 GF-037,GF,sliding_door,DRY LANDSCAPE LOBBY AREA | DOUBLE HTD. DRAWING ROOM | P.D.R. DRY LANDSCAPE ENTRANCE FOYER,front,"35'-10 1/8""","36'-0 5/8""","0'-0""","8'-0""","0'-4 1/2""",-90,"6'-0""",none,24,0,0,CLEAR,
 GF-038,GF,window,FAMILY LOUNGE,front,"49'-9 7/8""","51'-9 3/8""","0'-6""","8'-0""","4'-0 5/8""",-150,"4'-0""",none,99,0,0,CLEAR,
-FF-003,FF,opening,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,front,"59'-9 1/2""","63'-0 1/2""","20'-0""","28'-0""","3'-5""",-90,"6'-0""",none,84,0,0,CLEAR,
-FF-021,FF,glazed_door,TOILET BATH TUB,front,"57'-0""","59'-4""","20'-0""","28'-0""","2'-6""",-90,"6'-0""",none,60,0,0,CLEAR,
-FF-022,FF,glazed_door,SON'S BEDROOM | TOILET BATH TUB,front,"48'-6 1/8""","53'-5 1/2""","20'-0""","28'-0""","5'-1 3/8""",-90,"6'-0""",none,132,0,0,CLEAR,
-FF-026,FF,window,DRAWING ROOM CUTOUT,front,"11'-1 5/8""","35'-3 5/8""","20'-0""","34'-4""","44'-8 1/8""",-141,"4'-0""",none,1890,0,0,CLEAR,
-FF-028,FF,window,STUDY,front,"11'-2 3/4""","28'-2 1/2""","20'-0""","34'-4""","27'-11 7/8""",-137,"4'-0""",none,1176,0,0,CLEAR,
-FF-029,FF,window,,front,"55'-8 5/8""","57'-9 1/8""","20'-6""","28'-0""","2'-2 3/8""",-90,"4'-0""",none,55,0,0,CLEAR,
-FF-030,FF,window,,front,"55'-8 5/8""","57'-9 1/8""","20'-6""","28'-0""","2'-2 3/8""",-90,"4'-0""",none,55,0,0,CLEAR,
-FF-031,FF,window,,front,"55'-8 5/8""","57'-9 1/8""","20'-6""","28'-0""","2'-2 3/8""",-90,"4'-0""",none,55,0,0,CLEAR,
-FF-032,FF,glass_partition,SON'S BEDROOM | TOILET BATH TUB,front,"54'-4 3/8""","56'-10""","20'-0""","28'-0""","2'-7 5/8""",-90,"6'-0""",none,72,0,0,CLEAR,
-FF-034,FF,window,DRY LANDSCAPE,front,"60'-0 1/2""","62'-9 1/2""","20'-6""","28'-0""","2'-11""",-90,"4'-0""",none,66,0,0,CLEAR,
-FF-035,FF,window_toilet,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,front,"60'-0 1/2""","62'-9 1/2""","25'-0""","28'-0""","2'-11""",-90,"4'-0""",none,24,0,0,CLEAR,
-FF-036,FF,window_toilet,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,front,"60'-0 1/2""","62'-9 1/2""","25'-0""","28'-0""","2'-11""",-90,"4'-0""",none,24,0,0,CLEAR,
-FF-039,FF,glass_partition,TOILET BATH TUB | SHOWER,front,"63'-7 1/4""","63'-8 1/4""","20'-0""","28'-0""","0'-3""",-90,"6'-0""",none,24,0,0,CLEAR,
-FF-040,FF,window_toilet,TOILET BATH TUB | SHOWER,front,"64'-10""","67'-7 3/8""","25'-0""","28'-0""","2'-11 1/2""",-90,"4'-0""",none,24,0,0,CLEAR,
-FF-041,FF,window_toilet,TOILET BATH TUB | SHOWER,front,"64'-10""","67'-7 3/8""","25'-0""","28'-0""","2'-11 1/2""",-90,"4'-0""",none,24,0,0,CLEAR,
-FF-042,FF,window_toilet,TOILET BATH TUB | SHOWER,front,"64'-10""","67'-7 3/8""","25'-0""","28'-0""","2'-11 1/2""",-90,"4'-0""",none,24,0,0,CLEAR,
-FF-047,FF,glass_partition,SON'S BEDROOM | DRAWING ROOM CUTOUT,front,"36'-10 1/8""","48'-4 1/8""","20'-0""","28'-0""","11'-8""",-90,"6'-0""",none,288,0,0,CLEAR,
-FF-048,FF,glass_partition,SON'S BEDROOM | DRAWING ROOM CUTOUT,front,"36'-10 1/8""","48'-4 1/8""","20'-0""","28'-0""","11'-8""",-90,"6'-0""",none,288,0,0,CLEAR,
-FF-054,FF,window,STUDY,front,"11'-6 3/4""","26'-3 1/2""","20'-6""","28'-0""","14'-10 5/8""",-90,"4'-0""",none,330,0,0,CLEAR,
+FF-003,FF,opening,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,front,"59'-9 1/2""","63'-0 1/2""","20'-0""","28'-0""","3'-5""",-90,"6'-0""","6'-4 5/8""",84,0,94,SCREENED,planter/plinth
+FF-021,FF,glazed_door,TOILET BATH TUB,front,"57'-0""","59'-4""","20'-0""","28'-0""","2'-6""",-90,"6'-0""","11'-7 3/4""",60,0,80,SCREENED,planter/plinth
+FF-022,FF,glazed_door,SON'S BEDROOM | TOILET BATH TUB,front,"48'-6 1/8""","53'-5 1/2""","20'-0""","28'-0""","5'-1 3/8""",-90,"6'-0""","7'-11 1/8""",132,0,79,SCREENED,planter/plinth
+FF-026,FF,window,DRAWING ROOM CUTOUT,front,"11'-1 5/8""","35'-3 5/8""","20'-0""","34'-4""","44'-8 1/8""",-141,"4'-0""","2'-9 1/2""",1890,47,53,BLOCKED,planter/plinth
+FF-028,FF,window,STUDY,front,"11'-2 3/4""","28'-2 1/2""","20'-0""","34'-4""","27'-11 7/8""",-137,"4'-0""","0'-0 1/8""",1176,550,49,BLOCKED,planter/plinth
+FF-029,FF,window,,front,"55'-8 5/8""","57'-9 1/8""","20'-6""","28'-0""","2'-2 3/8""",-90,"4'-0""","5'-5 1/4""",55,0,82,SCREENED,planter/plinth
+FF-030,FF,window,,front,"55'-8 5/8""","57'-9 1/8""","20'-6""","28'-0""","2'-2 3/8""",-90,"4'-0""","5'-9 3/4""",55,0,82,SCREENED,planter/plinth
+FF-031,FF,window,,front,"55'-8 5/8""","57'-9 1/8""","20'-6""","28'-0""","2'-2 3/8""",-90,"4'-0""","6'-2 3/8""",55,0,82,SCREENED,planter/plinth
+FF-032,FF,glass_partition,SON'S BEDROOM | TOILET BATH TUB,front,"54'-4 3/8""","56'-10""","20'-0""","28'-0""","2'-7 5/8""",-90,"6'-0""","10'-11 3/8""",72,0,79,SCREENED,planter/plinth
+FF-034,FF,window,DRY LANDSCAPE,front,"60'-0 1/2""","62'-9 1/2""","20'-6""","28'-0""","2'-11""",-90,"4'-0""","6'-2 1/8""",66,0,97,SCREENED,planter/plinth
+FF-035,FF,window_toilet,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,front,"60'-0 1/2""","62'-9 1/2""","25'-0""","28'-0""","2'-11""",-90,"4'-0""","6'-7 3/8""",24,0,100,SCREENED,planter/plinth
+FF-036,FF,window_toilet,TOILET BATH TUB | SHOWER | DRY LANDSCAPE,front,"60'-0 1/2""","62'-9 1/2""","25'-0""","28'-0""","2'-11""",-90,"4'-0""","6'-11 7/8""",24,0,100,SCREENED,planter/plinth
+FF-039,FF,glass_partition,TOILET BATH TUB | SHOWER,front,"63'-7 1/4""","63'-8 1/4""","20'-0""","28'-0""","0'-3""",-90,"6'-0""","11'-10 3/4""",24,0,100,SCREENED,planter/plinth
+FF-040,FF,window_toilet,TOILET BATH TUB | SHOWER,front,"64'-10""","67'-7 3/8""","25'-0""","28'-0""","2'-11 1/2""",-90,"4'-0""","4'-11 3/4""",24,0,100,SCREENED,planter/plinth
+FF-041,FF,window_toilet,TOILET BATH TUB | SHOWER,front,"64'-10""","67'-7 3/8""","25'-0""","28'-0""","2'-11 1/2""",-90,"4'-0""","5'-4 1/4""",24,0,100,SCREENED,planter/plinth
+FF-042,FF,window_toilet,TOILET BATH TUB | SHOWER,front,"64'-10""","67'-7 3/8""","25'-0""","28'-0""","2'-11 1/2""",-90,"4'-0""","4'-7 1/4""",24,0,100,SCREENED,planter/plinth
+FF-047,FF,glass_partition,SON'S BEDROOM | DRAWING ROOM CUTOUT,front,"36'-10 1/8""","48'-4 1/8""","20'-0""","28'-0""","11'-8""",-90,"6'-0""","5'-2 5/8""",288,37,45,BLOCKED,planter/plinth
+FF-048,FF,glass_partition,SON'S BEDROOM | DRAWING ROOM CUTOUT,front,"36'-10 1/8""","48'-4 1/8""","20'-0""","28'-0""","11'-8""",-90,"6'-0""","4'-8 3/8""",288,57,45,BLOCKED,planter/plinth
+FF-054,FF,window,STUDY,front,"11'-6 3/4""","26'-3 1/2""","20'-6""","28'-0""","14'-10 5/8""",-90,"4'-0""","5'-2 3/8""",330,0,62,SCREENED,planter/plinth
 SF-004,SF,opening,PDR,front,"60'-10 1/4""","63'-10""","35'-0""","43'-0""","3'-1 3/4""",-90,"6'-0""","28'-3 7/8""",84,0,99,SCREENED,planter/plinth
 SF-026,SF,glazed_door,CUTOUT LOBBY,front,"42'-10 1/8""","45'-2""","35'-0""","43'-0""","4'-0""",-143,"6'-0""",none,96,0,0,CLEAR,
 SF-027,SF,glazed_door,LIBRARY,front,"24'-11 3/4""","28'-1 1/2""","35'-0""","43'-0""","3'-6""",-110,"6'-0""",none,96,0,0,CLEAR,
-SF-033,SF,window_toilet,CUTOUT LOBBY | PDR,front,"45'-1 3/8""","53'-9 7/8""","40'-0""","43'-0""","10'-2 5/8""",-117,"4'-0""","23'-6""",84,0,43,SCREENED,planter/plinth
+SF-033,SF,window_toilet,CUTOUT LOBBY | PDR,front,"45'-1 3/8""","53'-9 7/8""","40'-0""","43'-0""","10'-2 5/8""",-117,"4'-0""","23'-6""",84,0,46,SCREENED,planter/plinth
 SF-034,SF,window,CUTOUT LOBBY | LIBRARY,front,"29'-8 3/4""","40'-1 3/4""","35'-2""","49'-4""","16'-7 5/8""",-136,"4'-0""",none,714,0,0,CLEAR,
-SF-035,SF,window_toilet,CUTOUT LOBBY | PDR,front,"45'-9 3/8""","53'-7 1/4""","40'-0""","43'-0""","10'-4""",-117,"4'-0""","23'-2""",84,0,26,SCREENED,planter/plinth
-SF-037,SF,window,LIBRARY,front,"11'-4""","24'-10 1/2""","35'-6""","43'-0""","26'-0 7/8""",-146,"4'-0""","5'-7 5/8""",583,0,13,SCREENED,planter/plinth
+SF-035,SF,window_toilet,CUTOUT LOBBY | PDR,front,"45'-9 3/8""","53'-7 1/4""","40'-0""","43'-0""","10'-4""",-117,"4'-0""","23'-2""",84,0,29,SCREENED,planter/plinth
+SF-037,SF,window,LIBRARY,front,"11'-4""","24'-10 1/2""","35'-6""","43'-0""","26'-0 7/8""",-146,"4'-0""","0'-0""",583,396,70,BLOCKED,planter/plinth
 SF-047,SF,window_toilet,PDR,front,"61'-1 3/8""","63'-7""","40'-0""","43'-0""","2'-7 5/8""",-90,"4'-0""","28'-4""",24,0,100,SCREENED,planter/plinth
 SF-048,SF,window_toilet,PDR,front,"61'-1 3/8""","63'-7""","40'-0""","43'-0""","2'-7 5/8""",-90,"4'-0""","28'-8 1/2""",24,0,100,SCREENED,planter/plinth
 SF-049,SF,glass_partition,PDR,front,"61'-1 3/8""","63'-7""","35'-0""","43'-0""","2'-7 5/8""",-90,"6'-0""","28'-10 5/8""",72,0,100,SCREENED,planter/plinth

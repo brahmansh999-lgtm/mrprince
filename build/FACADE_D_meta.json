@@ -669,25 +669,46 @@
    "i": 0,
    "layer": "FACADE::Shell",
    "name": "shell_skin",
-   "tris": 424750,
+   "tris": 447296,
    "watertight": true,
-   "volume_cuft": 5579.014265391731,
-   "genus": -8,
+   "volume_cuft": 9678.217682220202,
+   "genus": -26,
    "bbox": [
     [
-     31.16795539855957,
-     125.57333374023438,
-     258.163818359375
+     31.158124923706055,
+     122.03868103027344,
+     0.0
     ],
     [
      846.6001586914062,
-     1496.6444091796875,
+     1496.6490478515625,
      675.177001953125
     ]
    ]
   },
   {
    "i": 1,
+   "layer": "FACADE::Planters",
+   "name": "soil",
+   "tris": 16724,
+   "watertight": true,
+   "volume_cuft": 89.27432516294591,
+   "genus": 6,
+   "bbox": [
+    [
+     46.750938415527344,
+     115.8105239868164,
+     256.0470275878906
+    ],
+    [
+     673.8429565429688,
+     896.1878662109375,
+     278.9529724121094
+    ]
+   ]
+  },
+  {
+   "i": 2,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_1",
    "tris": 12,
@@ -708,7 +729,7 @@
    ]
   },
   {
-   "i": 2,
+   "i": 3,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_2",
    "tris": 12,
@@ -729,7 +750,7 @@
    ]
   },
   {
-   "i": 3,
+   "i": 4,
    "layer": "FACADE::Plinth",
    "name": "entrance_step_3",
    "tris": 12,
@@ -752,19 +773,7 @@
  ],
  "bands": {},
  "band_trim": [
-  "ff_band: narrowed over 42\", removed 1770\" inside opening clear zones",
-  "leg_SE: narrowed over 63\", removed 212\" inside opening clear zones",
-  "portal_E: narrowed over 67\", removed 209\" inside opening clear zones",
-  "portal_W: narrowed over 0\", removed 275\" inside opening clear zones",
-  "leg_SW: narrowed over 87\", removed 211\" inside opening clear zones",
-  "north_leg: narrowed over 212\", removed 62\" inside opening clear zones",
-  "ff_band: dropped a 19' piece that touches nothing",
-  "planter ff_front_a: kept [] of s [160, 250] (clear of glass)",
-  "planter ff_front_b: kept [] of s [610, 900] (clear of glass)",
-  "planter ff_west: kept [] of s [1180, 1600] (clear of glass)",
-  "dropped a loose piece of 172 cu ft at [104, 1417, 0]..[129, 1487, 233]",
-  "dropped a loose piece of 34 cu ft at [579, 146, 258]..[641, 196, 312]",
-  "dropped a loose piece of 29 cu ft at [778, 136, 258]..[846, 184, 293]"
+  "shell kept whole: ribbons bridge the opening clear zones (trim.mode: bridge)"
  ],
  "planters": {}
 }

@@ -491,13 +491,21 @@ class Skin:
             self.bands.append(ribbon(name, P, follow=bool(b.get("follow_skyline")), sky=self.sky))
         self.trim_log = []
         self.ko_holes = []
-        if sk.get("trim_bands", True) and sk.get("carve_clearance", True):
+        tmode = (sk.get("trim") or {}).get("mode", "bridge")
+        self.bridge = tmode == "bridge" and sk.get("carve_clearance", True)
+        if self.bridge:
+            # full coverage (architect, 06-12-26): every ribbon, panel and planter is kept whole and runs
+            # its full length, passing in front of the glass where it crosses an opening's clear zone.
+            # The clear zones are still checked and reported (facade_checks: BLOCKED / SCREENED).
+            # trim.mode: stop  -> the earlier behaviour (ribbons stopped short of every clear zone)
+            self.trim_log.append("shell kept whole: ribbons bridge the opening clear zones (trim.mode: bridge)")
+        elif sk.get("trim_bands", True) and sk.get("carve_clearance", True):
             ko = keep_out_rects(self.ops, prm) + keep_out_from_zones(
                 clearance_zones(prm), self.g, prm, L(sk.get("carve_blend", "9\"")))
             self.ko_holes = keep_out_from_zones(clearance_zones(prm), self.g, prm, L(sk.get("carve_blend", "9\"")))
             self.bands, self.trim_log = trim_bands(self.bands, ko, self.sky, self.L, sk.get("trim", {}))
         self.planters = sk.get("planters", {})
-        if sk.get("trim_bands", True) and sk.get("carve_clearance", True):
+        if not self.bridge and sk.get("trim_bands", True) and sk.get("carve_clearance", True):
             self.planters, plog = trim_planters(self.planters, self.ops)
             self.trim_log += plog
         self.drive = [Polygon(p) for p in sk.get("drive_zones", [])]
@@ -599,7 +607,7 @@ class Skin:
             d = np.hypot(np.maximum(qs, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qs, qz), 0) - rr
             holes[sel] = smin(holes[sel], d, bl * 0.5)
         outer = m2.copy()                                                # skyline / ground / ends only
-        m2 = smax(m2, -holes, er * 0.6)
+        m2 = smax(m2, -holes, er * 0.6)                                  # lenses (+ clear-zone holes when trimming)
         flush = sk.get("ribbon_mode", "flush") == "flush"
         bandsdf = []
         rib = np.full(m2.shape, 1e3)
@@ -677,7 +685,8 @@ class Skin:
             zc = self.lv[F] - t / 2
             dk = smax(dd[:, None] * np.ones((1, Z.size)), np.abs(Zb - zc) - t / 2, 1.0)
             skin = smin(skin, dk, bl * 0.6)
-        skin = self.carve(skin, Z, zones)
+        if not self.bridge:                                             # bridge: shell kept whole (the clear
+            skin = self.carve(skin, Z, zones)                            #   zones are only checked / reported)
         # drive / turning platform: keep headroom
         if drive.any():
             cut = Zb - self.drive_h
@@ -685,7 +694,8 @@ class Skin:
         return skin
 
     def soil_field(self, n, s, Z, zones=None):
-        return self.carve(self._soil_field(n, s, Z), Z, zones)
+        soil = self._soil_field(n, s, Z)
+        return soil if self.bridge else self.carve(soil, Z, zones)
 
     def _soil_field(self, n, s, Z):
         sk = self.sk

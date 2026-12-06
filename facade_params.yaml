@@ -283,6 +283,9 @@ skin:
   rim_width: "1'-6\""             #   ... over this distance from the edge (the thick rolled lips)
   flare: "0'-0\""                 # sails stay in the wall plane (stage 1c leaned out 1'-6") by this much at the skyline (from roof level up)
   field_smoothing: 1.2           # Gaussian smoothing of the field before meshing (voxels)
+  trim:
+    mode: bridge                 # bridge = shell kept whole, ribbons pass in front of glass (clear zones only
+                                 #   reported); stop = Stage 1e trim + carve (ribbons stopped short of glass)
   carve_tolerance: "1'-0\""      # plan wins: the skin is carved clear of every real opening out to
                                  #   rules.clear_window / clear_door + this margin (smoothing allowance)
   drive_zones:                   # west driveway + turning platform: 10'-0" headroom
