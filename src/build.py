@@ -60,7 +60,8 @@ def along(p0, p1, t0, t1):
     return (p0[0] + u[0] * t0, p0[1] + u[1] * t0), (p0[0] + u[0] * t1, p0[1] + u[1] * t1)
 
 
-def frame_and_glass(F, op, base, sill, head, p0=None, p1=None, depth=None, sector=None, glazed=True, rail_bottom=True):
+def frame_and_glass(F, op, base, sill, head, p0=None, p1=None, depth=None, sector=None, glazed=True, rail_bottom=True,
+                    rail_top=True):
     """Frame members (2") + glass pane (3/8") for a straight or curved opening."""
     out = []
     z_s, z_h = base + sill, base + head
@@ -73,12 +74,13 @@ def frame_and_glass(F, op, base, sill, head, p0=None, p1=None, depth=None, secto
         jamb = lambda a, b: {"type": "sector", "c": c, "r0": rm - fd, "r1": rm + fd, "a0": a, "a1": b}
         out.append((f"{op['id']}_jambL", f"{F}::Frames", z_s, z_h, jamb(a0, a0 + da)))
         out.append((f"{op['id']}_jambR", f"{F}::Frames", z_s, z_h, jamb(a1 - da, a1)))
-        out.append((f"{op['id']}_head", f"{F}::Frames", z_h - fw, z_h, jamb(a0 + da, a1 - da)))
+        if rail_top:
+            out.append((f"{op['id']}_head", f"{F}::Frames", z_h - fw, z_h, jamb(a0 + da, a1 - da)))
         if rail_bottom:
             out.append((f"{op['id']}_sill", f"{F}::Frames", z_s, z_s + fw, jamb(a0 + da, a1 - da)))
         if glazed:
             g = {"type": "sector", "c": c, "r0": rm - GLASS_T / 2, "r1": rm + GLASS_T / 2, "a0": a0 + da, "a1": a1 - da}
-            out.append((f"{op['id']}_glass", f"{F}::Glazing", z_s + (fw if rail_bottom else 0), z_h - fw, g))
+            out.append((f"{op['id']}_glass", f"{F}::Glazing", z_s + (fw if rail_bottom else 0), z_h - (fw if rail_top else 0), g))
         return out
     w = math.dist(p0, p1)
     if w <= 2 * fw + 0.5:
@@ -87,11 +89,13 @@ def frame_and_glass(F, op, base, sill, head, p0=None, p1=None, depth=None, secto
     a, b = along(p0, p1, 0, fw); out.append((f"{op['id']}_jambL", f"{F}::Frames", z_s, z_h, rect(a, b, fd)))
     a, b = along(p0, p1, w - fw, w); out.append((f"{op['id']}_jambR", f"{F}::Frames", z_s, z_h, rect(a, b, fd)))
     a, b = along(p0, p1, fw, w - fw)
-    out.append((f"{op['id']}_head", f"{F}::Frames", z_h - fw, z_h, rect(a, b, fd)))
+    if rail_top:
+        out.append((f"{op['id']}_head", f"{F}::Frames", z_h - fw, z_h, rect(a, b, fd)))
     if rail_bottom:
         out.append((f"{op['id']}_sill", f"{F}::Frames", z_s, z_s + fw, rect(a, b, fd)))
     if glazed:
-        out.append((f"{op['id']}_glass", f"{F}::Glazing", z_s + (fw if rail_bottom else 0), z_h - fw, rect(a, b, GLASS_T)))
+        out.append((f"{op['id']}_glass", f"{F}::Glazing", z_s + (fw if rail_bottom else 0), z_h - (fw if rail_top else 0),
+                    rect(a, b, GLASS_T)))
     return out
 
 
@@ -113,7 +117,30 @@ def full_height_ids():
             P = Polygon(o["poly"]["outer"])
             if o["type"].startswith("window") and P.intersection(U).area > 0.5 * P.area:
                 ids.add(o["id"])
-    return ids
+    return ids | continuous_ids()
+
+
+def continuous_ids():
+    """config `continuous_glazing_openings`: GF + FF glass stacked as one curtain wall."""
+    return set(CFG.get("continuous_glazing_openings", []))
+
+
+def sill_head(F, op, FULL=None, CONT=None):
+    """As-built sill / head (inches above FFL) and the rails kept at the bottom / top.
+    Continuous glazing: the lower floor's glass runs up through the slab zone to the FFL above,
+    and the upper floor's glass starts there with no sill rail, so nothing crosses the glass."""
+    FULL = full_height_ids() if FULL is None else FULL
+    CONT = continuous_ids() if CONT is None else CONT
+    base, top = L[F], ceiling(F)
+    sill, head = (0.0, top - base) if op["id"] in FULL else (op["sill"], op["head"])
+    rail_bottom = rail_top = True
+    if op["id"] in CONT:
+        nxt = NEXT[F]
+        if F == "GF" and nxt in L:
+            head, rail_top = L[nxt] - base, False
+        else:
+            rail_bottom = False
+    return sill, head, rail_bottom, rail_top
 
 
 def build_floor(plan):
@@ -122,6 +149,7 @@ def build_floor(plan):
     top = ceiling(F)
     solids = []
     FULL = full_height_ids()
+    CONT = continuous_ids()
 
     def add(name, layer, z0, z1, prof, **attrs):
         if z1 - z0 > 0.01:
@@ -132,16 +160,15 @@ def build_floor(plan):
 
     for op in plan["openings"]:
         t = op["type"]
-        sill, head = op["sill"], op["head"]
-        if op["id"] in FULL:
-            sill, head = 0.0, top - base
+        sill, head, rb, rt = sill_head(F, op, FULL, CONT)
         g = op.get("geom")
-        attrs = dict(opening=op["id"], type=t, width=op["width"], sill=sill, head=head, full_height=op["id"] in FULL)
+        attrs = dict(opening=op["id"], type=t, width=op["width"], sill=sill, head=head, full_height=op["id"] in FULL,
+                     continuous=op["id"] in CONT)
         if g and g["kind"] == "arc":
             sec = {"type": "sector", "c": g["c"], "r0": g["r0"], "r1": g["r1"], "a0": g["a0"], "a1": g["a1"]}
             add(f"{op['id']}_header", f"{F}::Walls", base + head, top, sec, **attrs)
             add(f"{op['id']}_sillwall", f"{F}::Walls", base, base + sill, sec, **attrs)
-            for n, lay, z0, z1, prof in frame_and_glass(F, op, base, sill, head, sector=g):
+            for n, lay, z0, z1, prof in frame_and_glass(F, op, base, sill, head, sector=g, rail_bottom=rb, rail_top=rt):
                 add(n, lay, z0, z1, prof, **attrs)
             continue
         if g and g["kind"] == "straight":
@@ -163,8 +190,9 @@ def build_floor(plan):
         if t == "opening":
             continue
         glazed = t not in ("door",)
-        rail = t not in ("door", "glazed_door", "sliding_door", "glass_partition")
-        for n, lay, z0, z1, pr in frame_and_glass(F, op, base, sill, head, p0, p1, depth, glazed=glazed, rail_bottom=rail):
+        rail = rb and t not in ("door", "glazed_door", "sliding_door", "glass_partition")
+        for n, lay, z0, z1, pr in frame_and_glass(F, op, base, sill, head, p0, p1, depth, glazed=glazed,
+                                                  rail_bottom=rail, rail_top=rt):
             add(n, lay, z0, z1, pr, **attrs)
 
     # rooms: floor finish surfaces + raised platforms

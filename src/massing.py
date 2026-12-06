@@ -59,6 +59,35 @@ def building_outline(plan, close_r=18.0):
     return unary_union([Polygon(P.exterior) for P in polys_of(U) if P.area > 30 * 144])
 
 
+def glass_zone(plans, ids, setback, reach=48.0):
+    """Plan zone the FF slab must stay out of for continuous GF + FF glazing: from `setback`
+    inside the glass line out to `reach` beyond it, over the opening's length. Arc openings use
+    their exact sector; the room side is found from the GF + FF room polygons."""
+    import numpy as np
+    parts = []
+    # room side: GF + FF rooms together (an FF room polygon can stop short of its curved glass)
+    rooms = unary_union([Polygon(r["poly"]["outer"]).buffer(0) for F in ("GF", "FF") for r in plans[F]["rooms"]])
+    for F in ("GF", "FF"):
+        for o in plans[F]["openings"]:
+            if o["id"] not in ids:
+                continue
+            g = o.get("geom") or {}
+            if g.get("kind") == "arc":
+                c, rm = g["c"], (g["r0"] + g["r1"]) / 2
+                pad = 3.0 / rm
+                a0, a1 = g["a0"] - pad, g["a1"] + pad
+                am = (a0 + a1) / 2
+                inward = rooms.contains(Point(c[0] + (rm - 24) * math.cos(am), c[1] + (rm - 24) * math.sin(am)))
+                r_in, r_out = (rm - setback, rm + reach) if inward else (rm - reach, rm + setback)
+                A = np.linspace(a0, a1, 96)
+                ring = [(c[0] + r_out * math.cos(t), c[1] + r_out * math.sin(t)) for t in A] + \
+                       [(c[0] + max(r_in, 0) * math.cos(t), c[1] + max(r_in, 0) * math.sin(t)) for t in A[::-1]]
+                parts.append(Polygon(ring).buffer(0))
+            else:
+                parts.append(Polygon(o["poly"]["outer"]).buffer(setback, join_style="mitre"))
+    return unary_union(parts) if parts else Polygon()
+
+
 def clean(g, min_sqin=36.0, opening=0.0):
     g = g.buffer(0.01, join_style="mitre").buffer(-0.01, join_style="mitre")
     if opening:      # drop slivers narrower than 2*opening
@@ -103,6 +132,13 @@ def main():
     sx0, sy0, sx1, sy1 = roof_stair.bounds
     landing = box(sx0, sy1, sx1, sy1 + 42)
     slab["ROOF"] = foot["SF"].difference(courtyard).difference(lift_all).difference(roof_stair).union(landing)
+    # continuous GF + FF glazing (config `continuous_glazing_openings`): no slab edge in front of
+    # or inside the glass line, so nothing crosses the glass between GF and FF
+    cont = set(CFG.get("continuous_glazing_openings", []))
+    if cont:
+        zone = glass_zone(plans, cont, parse_len(CFG.get("glass_slab_setback", "3\"")))
+        slab["FF"] = slab["FF"].difference(zone)
+        notes.append(("FF", "slab cut behind continuous glazing", round(zone.area / 144, 1), 0))
     for F in slab:
         slab[F] = unary_union(clean(slab[F], opening=3.0))
     for F, P in slab.items():
@@ -146,6 +182,6 @@ if __name__ == "__main__":
     from collections import Counter
     print(len(S), "solids", Counter(s["layer"] for s in S))
     for n in sm["slabs"]:
-        print("  %-5s slab %7.1f sf   voids %6.1f sf" % (n[0], n[2], n[3]))
+        print("  %-5s %s %7.1f sf   voids %6.1f sf" % (n[0], n[1], n[2], n[3]))
     print("  courtyard", sm["courtyard_sqft"], "sf")
     print("  voids log", sm["voids_log"])

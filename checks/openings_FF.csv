@@ -24,9 +24,9 @@ FF-022,FF,glazed_door,"5'-1 3/8""","8'-0""","0'-0""","8'-0""",straight,SON'S BED
 FF-023,FF,glazed_door,"4'-2 5/8""","8'-0""","0'-0""","8'-0""",straight,STUDY,
 FF-024,FF,glazed_door,"4'-5""","8'-0""","0'-0""","8'-0""",straight,BATH TUB TOILET | WALK-IN WARDROBE,
 FF-025,FF,glazed_door,"5'-2 3/4""","8'-0""","0'-0""","8'-0""",straight,,
-FF-026,FF,window (full height),"44'-8 1/8""","14'-6""","0'-0""","14'-6""",arc,DRAWING ROOM CUTOUT,True
-FF-027,FF,window (full height),"17'-9""","14'-6""","0'-0""","14'-6""",arc,DRAWING ROOM CUTOUT,True
-FF-028,FF,window,"27'-11 7/8""","7'-6""","0'-6""","8'-0""",arc,STUDY,True
+FF-026,FF,window (continuous GF+FF glazing),"44'-8 1/8""","14'-6""","0'-0""","14'-6""",arc,DRAWING ROOM CUTOUT,True
+FF-027,FF,window (continuous GF+FF glazing),"17'-9""","14'-6""","0'-0""","14'-6""",arc,DRAWING ROOM CUTOUT,True
+FF-028,FF,window (continuous GF+FF glazing),"27'-11 7/8""","14'-6""","0'-0""","14'-6""",arc,STUDY,True
 FF-029,FF,window,"2'-2 3/8""","7'-6""","0'-6""","8'-0""",straight,,True
 FF-030,FF,window,"2'-2 3/8""","7'-6""","0'-6""","8'-0""",straight,,True
 FF-031,FF,window,"2'-2 3/8""","7'-6""","0'-6""","8'-0""",straight,,True

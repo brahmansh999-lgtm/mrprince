@@ -46,13 +46,14 @@ def room_audit(F):
 
 def openings(F):
     """As built: full-height glazing overrides sill/head (see build.full_height_ids)."""
-    from build import full_height_ids, ceiling, L
-    FULL = full_height_ids()
+    from build import full_height_ids, continuous_ids, sill_head
+    FULL, CONT = full_height_ids(), continuous_ids()
     plan = json.loads((BUILD / f"{F}_plan.json").read_text())
     out = []
     for o in plan["openings"]:
-        sill, head = (0.0, ceiling(F) - L[F]) if o["id"] in FULL else (o["sill"], o["head"])
-        out.append(dict(id=o["id"], floor=F, type=o["type"] + (" (full height)" if o["id"] in FULL else ""),
+        sill, head, _, _ = sill_head(F, o, FULL, CONT)
+        tag = " (continuous GF+FF glazing)" if o["id"] in CONT else " (full height)" if o["id"] in FULL else ""
+        out.append(dict(id=o["id"], floor=F, type=o["type"] + tag,
                         width=fmt(o["width"]), height=fmt(head - sill), sill=fmt(sill), head=fmt(head),
                         shape=(o.get("geom") or {}).get("kind", "straight"),
                         rooms=" | ".join(o["rooms"]), external=o.get("external", "")))

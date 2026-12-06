@@ -55,7 +55,7 @@
    "cut_z": 48.0,
    "n_pdf_pts": 8973,
    "pdf_to_model_max": 0.22488424052688605,
-   "pdf_to_model_p99": 7.499204170341048e-14,
+   "pdf_to_model_p99": 7.524841910457063e-14,
    "model_to_pdf_max": 1.7744486509364496e-13,
    "pdf_wall_edges_max": 0.18742973766532844,
    "area_pdf_sqft": 202.45774744605984,
@@ -68,13 +68,13 @@
    "floor": "FF",
    "cut_z": 288.0,
    "n_pdf_pts": 11226,
-   "pdf_to_model_max": 1.96714342930855e-13,
-   "pdf_to_model_p99": 2.872488634469846e-14,
-   "model_to_pdf_max": 1.7393991329370056e-13,
+   "pdf_to_model_max": 1.7258100772109274e-13,
+   "pdf_to_model_p99": 3.0484504594818133e-14,
+   "model_to_pdf_max": 1.775246648062509e-13,
    "pdf_wall_edges_max": 1.3561399046784472e-13,
    "area_pdf_sqft": 225.87529950851786,
    "area_expected_sqft": 235.2581437184067,
-   "area_model_sqft": 235.25814371840676,
+   "area_model_sqft": 235.2581437184067,
    "n_sillwalls_in_cut": 19,
    "pass": true
   },
@@ -83,10 +83,10 @@
    "cut_z": 468.0,
    "n_pdf_pts": 6290,
    "pdf_to_model_max": 1.316539892810925e-13,
-   "pdf_to_model_p99": 5.248536436856952e-14,
+   "pdf_to_model_p99": 5.297344443464217e-14,
    "model_to_pdf_max": 1.2985684201734784e-13,
    "pdf_wall_edges_max": 1.4989351771418958e-13,
-   "area_pdf_sqft": 135.50271039720124,
+   "area_pdf_sqft": 135.5027103972012,
    "area_expected_sqft": 143.8586122924985,
    "area_model_sqft": 143.85861229249846,
    "n_sillwalls_in_cut": 4,
@@ -136,7 +136,7 @@
    "GF": "597.47",
    "FF": "597.08",
    "SF": "597.09",
-   "spread_in": 0.3857793651425254,
+   "spread_in": 0.3857793651427528,
    "result": "drawn 0.39\" apart on the sheets; modelled once (aligned in 3D)"
   },
   {
@@ -145,7 +145,7 @@
    "GF": "851.16",
    "FF": "851.15",
    "SF": "851.14",
-   "spread_in": 0.011567140376541829,
+   "spread_in": 0.011567140376769203,
    "result": "OK"
   },
   {
@@ -154,7 +154,7 @@
    "GF": "380.25",
    "FF": "379.79",
    "SF": "379.75",
-   "spread_in": 0.5010534346704958,
+   "spread_in": 0.5010534346715758,
    "result": "drawn 0.50\" apart on the sheets; modelled once (aligned in 3D)"
   },
   {
@@ -244,7 +244,7 @@
    "expected_top": "20'-0\"",
    "model_top": "20'-0\"",
    "thickness": "0'-6\"",
-   "area_sqft": 3952.9,
+   "area_sqft": 3876.8,
    "result": "OK"
   },
   {
@@ -276,7 +276,7 @@
   }
  ],
  "readback": {
-  "objects": 1566,
+  "objects": 1555,
   "invalid": 0,
   "not_closed": 0,
   "layers": 37,

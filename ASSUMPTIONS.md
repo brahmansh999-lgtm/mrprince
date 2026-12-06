@@ -37,7 +37,8 @@ Every value below is a named input in `config.yaml` unless marked *(code)*. Chan
 | Kitchen / utility / pantry / washing windows | 3'-6" | 8'-0" | my default (counter height) |
 | Toilet / shower / bath / P.D.R. windows | 5'-0" | 8'-0" | my default (privacy) |
 | Internal glass partitions | 0" | 8'-0" | treated like doors |
-| Double-height drawing-room curved glazing (GF-032/033/038 and FF-026 above) | 0" | underside of slab | full-height curtain wall (`full_height_glazing_rooms`) |
+| Double-height drawing-room curved glazing (GF-029/030/034/035 and FF-026/027 above) | 0" | underside of slab | full-height curtain wall (`full_height_glazing_rooms`) |
+| Continuous GF + FF glazing: drawing-room drum (GF-029/030/034 + FF-026/027) and west curved bay (GF-032 + FF-028) | 0" (GF) | FF ceiling | architect's mark-up 06-12-26: double-height areas, no beam, full glazing. One glass wall from GF floor to the FF ceiling: no header, slab edge, head or sill rail at FF level. The FF slab stops 3" behind the glass (`continuous_glazing_openings`, `glass_slab_setback`) |
 
 - **Kitchen or toilet window:** decided by the room the window mainly opens onto (largest overlap within 14"). Voids, terraces and landscape don't count.
 - **External vs internal:** a window is external if it touches the outside or the open-to-sky courtyard.

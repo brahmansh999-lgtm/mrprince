@@ -61,7 +61,7 @@ Door swings that fall in a glazed opening become glazed doors; a swing can share
 | Slab | Level | Expected top | Model top | Thickness | Area (sq ft) | Result |
 |---|---|---|---|---|---|---|
 | GF_SLAB | GF | 0'-0" | 0'-0" | 0'-6" | 5527.4 | OK |
-| FF_SLAB | FF | 20'-0" | 20'-0" | 0'-6" | 3952.9 | OK |
+| FF_SLAB | FF | 20'-0" | 20'-0" | 0'-6" | 3876.8 | OK |
 | SF_SLAB | SF | 35'-0" | 35'-0" | 0'-6" | 5042.9 | OK |
 | ROOF_SLAB | ROOF | 50'-0" | 50'-0" | 0'-6" | 2802.6 | OK |
 | ROOF_SLAB_2 | ROOF | 50'-0" | 50'-0" | 0'-6" | 2802.6 | OK |
@@ -78,7 +78,7 @@ Door swings that fall in a glazed opening become glazed doors; a swing can share
 
 ## 7. Rhino file readback (rhino3dm)
 
-- objects: 1566
+- objects: 1555
 - invalid: 0
 - not_closed: 0
 - layers: 37

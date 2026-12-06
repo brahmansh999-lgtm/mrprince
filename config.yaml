@@ -58,6 +58,15 @@ stairs:
 # glazing that runs full height (sill 0, head = underside of slab above) – double-height spaces
 full_height_glazing_rooms: ["DRAWING ROOM", "DRAWING ROOM CUTOUT"]
 
+# continuous GF + FF glazing (architect's mark-up, 06-12-26: "double ht areas - avoid beam and keep
+# full glazing"). Listed openings run full height on their floor AND the GF glass carries on up
+# through the FF slab zone into the FF glass above: no header, no head / sill rails, no slab edge
+# in front. The FF slab is held back behind the glass (glass_slab_setback).
+#   GF-029 / GF-030 / GF-034 + FF-026 / FF-027 : double-height drawing-room drum
+#   GF-032 + FF-028                             : west curved bay (dining GF, study FF)
+continuous_glazing_openings: ["GF-029", "GF-030", "GF-034", "FF-026", "FF-027", "GF-032", "FF-028"]
+glass_slab_setback: "3\""        # FF slab edge stops this far inside the glass line
+
 # doors in a full-height glass wall: the zone above the door head is a glazed transom (not a
 # solid header). GF-020 = entrance door into the double-height drawing room.
 glazed_transom_openings: ["GF-020"]
