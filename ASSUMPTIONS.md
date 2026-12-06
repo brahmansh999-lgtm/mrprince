@@ -40,6 +40,8 @@ Every value below is a named input in `config.yaml` unless marked *(code)*. Chan
 | Double-height drawing-room curved glazing (GF-029/030/034/035 and FF-026/027 above) | 0" | underside of slab | full-height curtain wall (`full_height_glazing_rooms`) |
 | SF lobby curved wall behind the drum terrace (SF-034 / SF-036 / SF-038; door SF-026 with glazed transom) | 0" | underside of roof slab | architect's mark-up 06-12-26 ("I" = full height, "G" = glazing). PDR toilet windows on the same wall keep the 5'-0" sill (`full_height_openings`) |
 | Continuous GF + FF glazing: drawing-room drum (GF-029/030/034 + FF-026/027) and west curved bay (GF-032 + FF-028) | 0" (GF) | FF ceiling | architect's mark-up 06-12-26: double-height areas, no beam, full glazing. One glass wall from GF floor to the FF ceiling: no header, slab edge, head or sill rail at FF level. The FF slab stops 3" behind the glass (`continuous_glazing_openings`, `glass_slab_setback`) |
+| Main entrance door into the entrance foyer (GF-006, 8'-0" wide) | 0" | 18'-0" | architect 06-12-26: main door lintel raised to 18'-0" (`doors.head_main_entrance`, `main_entrance_openings`) |
+| Glazed door into the double-height drawing room (GF-020) | 0" | underside of FF slab | architect 06-12-26 ("remove these grills"): one frameless glass pane, floor to slab. No jambs, head, transom bar or header (`frameless_openings`) |
 
 - **Kitchen or toilet window:** decided by the room the window mainly opens onto (largest overlap within 14"). Voids, terraces and landscape don't count.
 - **External vs internal:** a window is external if it touches the outside or the open-to-sky courtyard.

@@ -1,5 +1,5 @@
 {
- "built": "06 Dec 2026 08:35",
+ "built": "06 Dec 2026 12:16",
  "downloads": [
   {
    "label": "Rhino model (.3dm, inches, layered)",
@@ -28,7 +28,7 @@
   {
    "label": "Assumptions (.md)",
    "href": "../ASSUMPTIONS.md",
-   "size": "8.8 KB",
+   "size": "9.1 KB",
    "for": "everything assumed or not drawn"
   }
  ]

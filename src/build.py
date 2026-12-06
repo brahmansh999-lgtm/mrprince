@@ -61,9 +61,14 @@ def along(p0, p1, t0, t1):
 
 
 def frame_and_glass(F, op, base, sill, head, p0=None, p1=None, depth=None, sector=None, glazed=True, rail_bottom=True,
-                    rail_top=True):
-    """Frame members (2") + glass pane (3/8") for a straight or curved opening."""
+                    rail_top=True, frameless=False):
+    """Frame members (2") + glass pane (3/8") for a straight or curved opening.
+    frameless: one clear glass pane over the whole opening, no jambs or rails."""
     out = []
+    if frameless and sector is None and glazed:
+        w = math.dist(p0, p1)
+        a, b = along(p0, p1, 0, w)
+        return [(f"{op['id']}_glass", f"{F}::Glazing", base + sill, base + head, rect(a, b, GLASS_T))]
     z_s, z_h = base + sill, base + head
     fw = FRAME
     if sector is not None:
@@ -133,6 +138,10 @@ def sill_head(F, op, FULL=None, CONT=None):
     CONT = continuous_ids() if CONT is None else CONT
     base, top = L[F], ceiling(F)
     sill, head = (0.0, top - base) if op["id"] in FULL else (op["sill"], op["head"])
+    if op["id"] in CFG.get("main_entrance_openings", []):
+        head = parse_len(CFG["doors"]["head_main_entrance"])
+    if op["id"] in CFG.get("frameless_openings", []):
+        sill, head = 0.0, top - base
     rail_bottom = rail_top = True
     if op["id"] in CONT:
         nxt = NEXT[F]
@@ -177,7 +186,10 @@ def build_floor(plan):
         else:
             p0, p1, depth = rect_from_poly(op["poly"]["outer"])
             prof = poly_profile(op["poly"])
-        if op["id"] in CFG.get("glazed_transom_openings", []):
+        frameless = op["id"] in CFG.get("frameless_openings", [])
+        if frameless:
+            pass                     # frameless glass runs floor to slab: no header, no transom
+        elif op["id"] in CFG.get("glazed_transom_openings", []):
             # glazed transom: the zone above the door is glass (framed), continuous with the
             # curtain wall beside it, instead of a solid header strip
             for n, lay, z0, z1, pr in frame_and_glass(F, op, base, head, top - base, p0, p1, depth,
@@ -192,7 +204,7 @@ def build_floor(plan):
         glazed = t not in ("door",)
         rail = rb and t not in ("door", "glazed_door", "sliding_door", "glass_partition")
         for n, lay, z0, z1, pr in frame_and_glass(F, op, base, sill, head, p0, p1, depth, glazed=glazed,
-                                                  rail_bottom=rail, rail_top=rt):
+                                                  rail_bottom=rail, rail_top=rt, frameless=frameless):
             add(n, lay, z0, z1, pr, **attrs)
 
     # rooms: floor finish surfaces + raised platforms

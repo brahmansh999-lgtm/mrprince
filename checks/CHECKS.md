@@ -79,7 +79,7 @@ Door swings that fall in a glazed opening become glazed doors; a swing can share
 
 ## 7. Rhino file readback (rhino3dm)
 
-- objects: 1519
+- objects: 1511
 - invalid: 0
 - not_closed: 0
 - layers: 37

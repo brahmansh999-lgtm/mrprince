@@ -30,7 +30,8 @@ raised_platform: "1'-6\""        # LVL +1'-6" rooms on GF
 doors:                          # user: ALL door openings 8'-0" high
   head_GF: "8'-0\""
   head_upper: "8'-0\""
-  head_main_entrance: "8'-0\""
+  head_main_entrance: "18'-0\""     # architect 06-12-26: main door lintel raised to 18'-0"
+main_entrance_openings: ["GF-006"]   # main entrance door into the entrance foyer (8'-0" wide)
 windows:                        # user: sill 6", head 8'-0"
   sill: "6\""
   head: "8'-0\""
@@ -86,6 +87,9 @@ full_height_openings: ["FF-044", "SF-034", "SF-036", "SF-038"]
 # solid header). GF-020 = entrance door into the double-height drawing room.
 # SF-026 = glazed door in the full-height glazed SF lobby wall behind the drum terrace.
 glazed_transom_openings: ["GF-020", "SF-026"]
+# frameless glass (architect 06-12-26: "remove these grills"): one clear pane floor to slab, no
+# jambs, rails, transom bar or header. GF-020 = glazed door into the double-height drawing room.
+frameless_openings: ["GF-020"]
 
 tolerances:
   scale_residual: "1\""
